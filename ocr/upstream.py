@@ -1,18 +1,9 @@
 """Nạp nguồn đã chốt; chỉ nối cấu hình, đường dẫn và split hiện có."""
 
-import importlib
 import importlib.util
 from pathlib import Path
-import sys
 
 from .config import ROOT
-
-
-def v1_modules():
-    root = str(ROOT / "third_party/VietLPR_v1")
-    if root not in sys.path:
-        sys.path.insert(0, root)
-    return importlib.import_module("vietlpr.datasets"), importlib.import_module("vietlpr.train")
 
 
 def v2_config(cfg):

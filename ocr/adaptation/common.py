@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 from pathlib import Path
 
 from ocr.config import ROOT, save_json
@@ -9,10 +10,19 @@ from ocr.config import ROOT, save_json
 CONFIG = ROOT / "configs/ocr/adaptation.json"
 
 
+def config_path():
+    """Notebook mới chọn profile riêng; mặc định vẫn là hồ sơ v2 cũ."""
+    path = Path(os.environ.get("VN_LPR_OCR_CONFIG", CONFIG))
+    return path if path.is_absolute() else ROOT / path
+
+
 def settings():
-    cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
+    cfg = json.loads(config_path().read_text(encoding="utf-8"))
     if cfg["precision"] != "FP32":
         raise ValueError("Lượt này chỉ dùng FP32")
+    if cfg.get("profile") == "vnlp_seven_fp32_v1":
+        if cfg["run_dir"] != "runs/ocr_vnlp" or len(cfg["models"]) != 7 or not all(m["train"] for m in cfg["models"]):
+            raise ValueError("Profile VNLP cần thư mục riêng và train đủ bảy OCR")
     return cfg
 
 
@@ -49,7 +59,10 @@ def code_signature():
             "public_vn_runtime.py",
         )
     ]
-    return hashlib.sha256(CONFIG.read_bytes() + b"".join(p.read_bytes() for p in paths)).hexdigest()
+    if settings().get("profile") == "vnlp_seven_fp32_v1":
+        paths += [ROOT / "ocr" / n for n in ("train_torch.py", "export.py", "upstream.py", "torch_models.py")]
+        paths += sorted((ROOT / "third_party/VietLPR_v2").glob("*.py"))
+    return hashlib.sha256(config_path().read_bytes() + b"".join(p.read_bytes() for p in paths)).hexdigest()
 
 
 def check_fp32(path):

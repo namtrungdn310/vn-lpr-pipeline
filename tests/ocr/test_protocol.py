@@ -14,6 +14,13 @@ from ocr.runtime import Pipeline, decode_ctc
 
 
 class ProtocolTests(unittest.TestCase):
+    def test_retired_v1_architecture_cannot_reenter_runtime(self):
+        cfg = load_config("vietlpr_v1")
+        self.assertEqual(cfg["name"], "vietlpr_v2")
+        retired = {**cfg, "name": "vietlpr_v1"}
+        with self.assertRaisesRegex(ValueError, "nguồn V2"):
+            Pipeline(retired, lambda x: x, lambda x: x)
+
     def test_pipeline_batches_one_and_keeps_both_lines_in_order(self):
         cfg = load_config("vietlpr_v2")
         blank = np.zeros((1, 32, len(cfg["chars"]) + 1), np.float32)

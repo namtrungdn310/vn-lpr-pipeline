@@ -1,0 +1,519 @@
+{
+  "schema": 1,
+  "source_sha256": "f9da66c4cb443375ff40be140628ccfb3dc35f22755d82e341299e05b07a4a21",
+  "corrections": [
+    {
+      "source": "detection/two_rows_label_xe_may/6_2127_0_29m154715n_237_63_371_182.jpg",
+      "image_sha256": "081640f71e175e04e646a298f66fa7405f04854666015bd86bb3b9d13475a04e",
+      "original_text": "29M154715N",
+      "text": "29M154716",
+      "reason": "Doi chieu ky tu tren crop anh goc va anh cung bien; prefix/suffix ten file sai",
+      "reviewer": "Codex visual source review",
+      "text_reviewed": true
+    },
+    {
+      "source": "detection/two_rows/1_1958_0_BC36C23990_237_250_397_331.jpg",
+      "image_sha256": "5e6d3ba3d0e7c61ae7b2f504a31d706ef79b611a318e34aab371522425ac6fad",
+      "original_text": "BC36C23990",
+      "text": "36C23990",
+      "reason": "Doi chieu ky tu tren crop anh goc va anh cung bien; prefix/suffix ten file sai",
+      "reviewer": "Codex visual source review",
+      "text_reviewed": true
+    },
+    {
+      "source": "detection/one_row/1_1959_1_BC36C26957_61_230_607_319.jpg",
+      "image_sha256": "4ddd3c68b408d786b408c7b50f1cf1fc3fb265bbff01686dfa0c130867df68f7",
+      "original_text": "BC36C26957",
+      "text": "36C26957",
+      "reason": "Doi chieu ky tu tren crop anh goc va anh cung bien; prefix/suffix ten file sai",
+      "reviewer": "Codex visual source review",
+      "text_reviewed": true
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/7_2701_0_29y545051_303_70_462_196.jpg",
+      "image_sha256": "7c02f2a251cc36cadb8fb79d283a4156286d7e99f4d0bc5eb6842edb4a79c3c8",
+      "original_text": "29Y545051",
+      "text": "29V545051",
+      "reason": "Ky tu nhin thay trung anh cung bien; nhan ten file nham",
+      "reviewer": "Codex visual source review",
+      "text_reviewed": true
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/5_991_0_18R208465_401_1_541_108.jpg",
+      "image_sha256": "ce0fb97e7b3e7ce7d9a47625e356ba8ff00910a288b6f1b04acf38c46c9f75bd",
+      "original_text": "18R208465",
+      "text": "18B208465",
+      "reason": "Ky tu nhin thay trung anh cung bien; nhan ten file nham",
+      "reviewer": "Codex visual source review",
+      "text_reviewed": true
+    },
+    {
+      "source": "detection/two_rows/3_994_0_36B10110_429_340_497_415.jpg",
+      "image_sha256": "e5d564c23e4fa8fb07ede9430b6a8928e0f9bf1a3fcc54808fcf5035b2dc122e",
+      "original_text": "36B10110",
+      "text": "36A10110",
+      "reason": "Ky tu nhin thay trung anh cung bien; nhan ten file nham",
+      "reviewer": "Codex visual source review",
+      "text_reviewed": true
+    }
+  ],
+  "identity_aliases": [
+    {
+      "labels": [
+        "29M154715N",
+        "29M154716"
+      ],
+      "reason": "Cung danh tinh theo crop da xem; gom bao thu truoc chia tap"
+    },
+    {
+      "labels": [
+        "98B123357N",
+        "98B123357"
+      ],
+      "reason": "Cung danh tinh theo crop da xem; gom bao thu truoc chia tap"
+    },
+    {
+      "labels": [
+        "BC36C23990",
+        "36C23990"
+      ],
+      "reason": "Cung danh tinh theo crop da xem; gom bao thu truoc chia tap"
+    },
+    {
+      "labels": [
+        "BC36C26957",
+        "36C26957"
+      ],
+      "reason": "Cung danh tinh theo crop da xem; gom bao thu truoc chia tap"
+    },
+    {
+      "labels": [
+        "29V545051",
+        "29Y545051"
+      ],
+      "reason": "Cung bien da doi chieu truc quan, khac goc/khac nhan ten file"
+    },
+    {
+      "labels": [
+        "18B208465",
+        "18R208465"
+      ],
+      "reason": "Cung bien da doi chieu truc quan, khac goc/khac nhan ten file"
+    },
+    {
+      "labels": [
+        "36A10110",
+        "36B10110"
+      ],
+      "reason": "Cung bien da doi chieu truc quan, khac goc/khac nhan ten file"
+    },
+    {
+      "labels": [
+        "98M12575",
+        "29M41472"
+      ],
+      "decision_type": "conservative_visual_family_not_text_correction",
+      "reason": "Đã xem toàn cảnh và crop: giữ chung nhóm các cảnh rất gần để tránh tách họ ảnh; không khẳng định hai chuỗi là cùng biển.",
+      "reviewer": "Codex visual source review",
+      "evidence": [
+        {
+          "source": "detection/two_rows_label_xe_may/4_636_0_98M12575_312_10_472_127.jpg",
+          "image_sha256": "f14d3be2c6e5dc0e52ccc21a14c6cbaf1324c66ada368b8ec0243980309feaa4"
+        },
+        {
+          "source": "detection/two_rows_label_xe_may/5_953_0_29M41472_306_16_459_137.jpg",
+          "image_sha256": "e0f7a7ca160c8fa981054c9cbb86f2d47953043710f1997017fd9e3754fcd1ee"
+        }
+      ],
+      "original_pair_id": "37244abd3eb4fb27d0c3f547"
+    },
+    {
+      "labels": [
+        "98M12575",
+        "18F90751"
+      ],
+      "decision_type": "conservative_visual_family_not_text_correction",
+      "reason": "Đã xem toàn cảnh và crop: giữ chung nhóm các cảnh rất gần để tránh tách họ ảnh; không khẳng định hai chuỗi là cùng biển.",
+      "reviewer": "Codex visual source review",
+      "evidence": [
+        {
+          "source": "detection/two_rows_label_xe_may/4_636_0_98M12575_312_10_472_127.jpg",
+          "image_sha256": "f14d3be2c6e5dc0e52ccc21a14c6cbaf1324c66ada368b8ec0243980309feaa4"
+        },
+        {
+          "source": "detection/two_rows_label_xe_may/5_872_0_18F90751_314_13_482_136.jpg",
+          "image_sha256": "4f4b47e5b6e0b69f42c2a94fcc7911504e5d13504a4fbc0b5632a0167c786766"
+        }
+      ],
+      "original_pair_id": "13ab86529d4e2855f4d6ae65"
+    },
+    {
+      "labels": [
+        "29E158115",
+        "98B236898"
+      ],
+      "decision_type": "conservative_visual_family_not_text_correction",
+      "reason": "Đã xem toàn cảnh và crop: giữ chung nhóm các cảnh rất gần để tránh tách họ ảnh; không khẳng định hai chuỗi là cùng biển.",
+      "reviewer": "Codex visual source review",
+      "evidence": [
+        {
+          "source": "detection/two_rows_label_xe_may/4_621_0_29E158115_485_93_621_240.jpg",
+          "image_sha256": "a006a356c23f5d002bd4ef73ca45bdff9708b985758c5953dec4a3343a8fcdea"
+        },
+        {
+          "source": "detection/two_rows_label_xe_may/6_1135_0_98B236898_484_83_621_216.jpg",
+          "image_sha256": "ba32401f21167ddb3c8d51a6eb06edfac8095dff393783c31bb822de1513fbae"
+        }
+      ],
+      "original_pair_id": "ef81c474d8b6cdf2bcd73687"
+    },
+    {
+      "labels": [
+        "29G134824",
+        "29F126087"
+      ],
+      "decision_type": "conservative_visual_family_not_text_correction",
+      "reason": "Đã xem toàn cảnh và crop: giữ chung nhóm các cảnh rất gần để tránh tách họ ảnh; không khẳng định hai chuỗi là cùng biển.",
+      "reviewer": "Codex visual source review",
+      "evidence": [
+        {
+          "source": "detection/two_rows_label_xe_may/5_1602_0_29g134824_245_129_380_241.jpg",
+          "image_sha256": "01f7695ca328849fc8b22e18558cb2eca49a9b649dbb25e6305f8b48258598dc"
+        },
+        {
+          "source": "detection/two_rows_label_xe_may/9_3623_0_29f126087_254_131_379_247.jpg",
+          "image_sha256": "4fce64b7e8f6798ea455b35a2c505a6a9578f600f2724e970490486499602b0f"
+        }
+      ],
+      "original_pair_id": "f2e13a83a7bba26f095bacc2"
+    },
+    {
+      "labels": [
+        "36B155843",
+        "36B105283"
+      ],
+      "decision_type": "conservative_visual_family_not_text_correction",
+      "reason": "Đã xem toàn cảnh và crop: giữ chung nhóm các cảnh rất gần để tránh tách họ ảnh; không khẳng định hai chuỗi là cùng biển.",
+      "reviewer": "Codex visual source review",
+      "evidence": [
+        {
+          "source": "detection/two_rows_label_xe_may/7_1325_0_36B155843_274_116_420_238.jpg",
+          "image_sha256": "3560ba1cab12910277ed0a5aebbd3d29ee6d35bac655c1031eae1184b3a107cc"
+        },
+        {
+          "source": "detection/two_rows_label_xe_may/9_1708_0_36B105283_284_121_423_239.jpg",
+          "image_sha256": "1b4628c5933f0e633a38d877e0b4956e40911bf8ab6f6f30ea920b5a5b8904e1"
+        }
+      ],
+      "original_pair_id": "aa91bee207dc5a304c3c6194"
+    },
+    {
+      "labels": [
+        "36A40913",
+        "36A40769"
+      ],
+      "decision_type": "conservative_visual_family_not_text_correction",
+      "reason": "Đã xem toàn cảnh và crop: giữ chung nhóm các cảnh rất gần để tránh tách họ ảnh; không khẳng định hai chuỗi là cùng biển.",
+      "reviewer": "Codex visual source review",
+      "evidence": [
+        {
+          "source": "detection/two_rows/5_775_0_36A40913_456_211_522_287.jpg",
+          "image_sha256": "b04f923b75e4ac8dcf7c4ad2f90103f6e39f9ed0230cc942ede548cd4135b1dd"
+        },
+        {
+          "source": "detection/two_rows/5_757_0_36A40769_460_223_522_296.jpg",
+          "image_sha256": "27a7efd91b07f79439f42838b31afc02ea2f3bc6de56f3facb97e0f508f0fd7b"
+        }
+      ],
+      "original_pair_id": "b38d83a0796e6eff65dac94b"
+    },
+    {
+      "labels": [
+        "36A42700",
+        "36A42591"
+      ],
+      "decision_type": "conservative_visual_family_not_text_correction",
+      "reason": "Đã xem toàn cảnh và crop: giữ chung nhóm các cảnh rất gần để tránh tách họ ảnh; không khẳng định hai chuỗi là cùng biển.",
+      "reviewer": "Codex visual source review",
+      "evidence": [
+        {
+          "source": "detection/two_rows/7_982_0_36A42700_115_224_169_293.jpg",
+          "image_sha256": "c01f6089fc8a0904ab3db4c018ce01233b21f8925014307c0f5e8543295f4c72"
+        },
+        {
+          "source": "detection/two_rows/7_904_0_36A42591_102_231_157_301.jpg",
+          "image_sha256": "c713b3020946bb258f69cbe558efc71cdc88c55e93ee01e4ed4988a79a1d9e7c"
+        }
+      ],
+      "original_pair_id": "f2cba7c3e9ab043f304d6c80"
+    },
+    {
+      "labels": [
+        "36C09514",
+        "36A12000"
+      ],
+      "decision_type": "conservative_visual_family_not_text_correction",
+      "reason": "Đã xem toàn cảnh và crop: giữ chung nhóm các cảnh rất gần để tránh tách họ ảnh; không khẳng định hai chuỗi là cùng biển.",
+      "reviewer": "Codex visual source review",
+      "evidence": [
+        {
+          "source": "detection/one_row/1_1465_1_36C09514_458_312_535_375.jpg",
+          "image_sha256": "d3fa78dbb0f97e0b9df266f570159ce6bf5202f17b648f8887f30b2bce475a02"
+        },
+        {
+          "source": "detection/one_row/1_391_1_36A12000_446_318_527_379.jpg",
+          "image_sha256": "87c32d053192feac08046bf825a65a50d3becc4424ac0f40d20a2ec9fb790c96"
+        }
+      ],
+      "original_pair_id": "3a6907c1540baf32ecb3248a"
+    }
+  ],
+  "review_flags": [
+    {
+      "source": "detection/two_rows_label_xe_may/2_782_0_34md124073_347_77_472_167.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/4_1070_0_17md302103_298_32_419_111.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/8_3101_0_15md138783_325_147_461_249.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/8_2855_0_29636nn479_308_3_432_100.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/7_2513_0_29md222383_317_134_451_234.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/9_3468_0_29md152462_303_72_427_162.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/1_361_0_18md701752_399_67_520_124.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/2_542_0_29md132283_330_82_457_165.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/6_2127_0_29m154715n_237_63_371_182.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/6_1995_0_14md102074_215_187_351_293.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/1_394_0_29md222383_246_124_393_248.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/1_69_0_29md393840_383_231_502_330.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/4_1050_0_29md222383_329_79_432_165.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/2_833_0_29md152462_368_87_492_174.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/5_1565_0_18md701752_333_36_450_98.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/5_1421_0_98b123357n_199_79_378_215.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/4_1388_0_34md143403_196_203_343_329.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/7_2585_0_29md371566_359_248_488_336.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/8_3045_0_14md102074_250_185_394_299.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/9_3694_0_15636nn401_472_57_612_173.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/1_439_0_14md102074_189_187_328_291.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/4_1144_0_37md120312_203_223_354_345.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/4_1020_0_14md102074_252_185_380_295.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/3_922_0_29md371566_283_211_405_321.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/9_3469_0_34md143403_188_206_334_319.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/2_531_0_29md188963_396_153_517_243.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/4_1252_0_29md152462_353_69_487_157.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/4_1033_0_34md143403_286_181_420_286.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/4_1013_0_36md501190_228_190_360_312.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/6_1987_0_29md132283_271_63_408_150.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/8_2914_0_29md180258_327_75_460_144.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/8_2912_0_15636nn401_422_35_559_137.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/9_3343_0_17md509448_270_135_427_266.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/8_3295_0_29md120107_296_194_436_311.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/5_1470_0_29md102772_293_56_425_134.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/2_853_0_29md101686_413_199_516_284.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/1_400_0_29md101686_183_171_301_272.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/8_3231_0_29md188963_387_107_507_201.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/8_2951_0_29md152462_393_64_507_153.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows/1_1958_0_BC36C23990_237_250_397_331.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/one_row/1_1959_1_BC36C26957_61_230_607_319.jpg",
+      "reason": "Nhom nhan dai10 ky tu da xem; nhieu bien MD/NN hop le, khong tu loai theo do dai"
+    },
+    {
+      "source": "detection/two_rows_label_xe_may/8_3295_0_29md120107_296_194_436_311.jpg",
+      "reason": "Can xem lai ky tu cuoi dong tren MD1/MD5; chua sua GT"
+    }
+  ],
+  "reviewed_different_identity_pairs": [
+    {
+      "left": "detection/one_row/1_3358_1_36A38905_101_212_486_275.jpg",
+      "right": "detection/one_row/1_3364_1_36A38925_142_206_533_275.jpg",
+      "reason": "Ky tu tren bien khac nhau; hash gan khong du de gop"
+    },
+    {
+      "left": "detection/one_row/3_2496_1_36A40190_105_225_590_303.jpg",
+      "right": "detection/one_row/3_2497_1_36A40198_98_221_575_293.jpg",
+      "reason": "Ky tu tren bien khac nhau; hash gan khong du de gop"
+    },
+    {
+      "left": "detection/one_row/5_2801_1_36A41239_136_177_491_245.jpg",
+      "right": "detection/one_row/5_2808_1_36A41249_101_153_546_232.jpg",
+      "reason": "Ky tu tren bien khac nhau; hash gan khong du de gop"
+    },
+    {
+      "left": "detection/one_row/7_750_1_36A42016_103_284_196_335.jpg",
+      "right": "detection/one_row/7_752_1_36A42019_56_312_178_383.jpg",
+      "reason": "Ky tu tren bien khac nhau; hash gan khong du de gop"
+    },
+    {
+      "left": "detection/two_rows/7_587_0_36A24720_149_217_203_277.jpg",
+      "right": "detection/two_rows/9_218_0_36A24728_107_202_168_267.jpg",
+      "reason": "Ky tu tren bien khac nhau; hash gan khong du de gop"
+    },
+    {
+      "left": "detection/one_row/3_2190_1_36A39474_88_217_563_293.jpg",
+      "right": "detection/one_row/3_2198_1_36A39494_109_235_586_318.jpg",
+      "reason": "Ky tu tren bien khac nhau; hash gan khong du de gop"
+    },
+    {
+      "left": "detection/one_row/7_1304_1_36A43170_99_258_199_321.jpg",
+      "right": "detection/one_row/7_1306_1_36A43171_125_286_211_338.jpg",
+      "reason": "Ky tu tren bien khac nhau; hash gan khong du de gop"
+    },
+    {
+      "left": "detection/one_row/4_2096_1_36A40054_179_225_496_288.jpg",
+      "right": "detection/one_row/4_2182_1_36A40354_151_211_518_287.jpg",
+      "reason": "Ky tu tren bien khac nhau; hash gan khong du de gop"
+    },
+    {
+      "left": "detection/two_rows_label_xe_may/5_1769_0_29g173511_255_78_405_206.jpg",
+      "right": "detection/two_rows_label_xe_may/1_36_0_29g177511_287_89_430_210.jpg",
+      "reason": "Ky tu tren bien khac nhau; hash gan khong du de gop"
+    },
+    {
+      "left": "detection/two_rows/5_635_0_36A24167_427_204_495_276.jpg",
+      "right": "detection/two_rows/6_637_0_36A24197_437_209_501_281.jpg",
+      "reason": "Ky tu tren bien khac nhau; hash gan khong du de gop"
+    },
+    {
+      "left": "detection/one_row/4_2292_1_36A40587_87_225_565_322.jpg",
+      "right": "detection/one_row/4_2296_1_36A40597_66_199_567_303.jpg",
+      "reason": "Ky tu tren bien khac nhau; hash gan khong du de gop"
+    },
+    {
+      "left": "detection/one_row/7_808_1_36A42380_48_262_147_337.jpg",
+      "right": "detection/one_row/7_812_1_36A42385_110_252_192_312.jpg",
+      "reason": "Ky tu tren bien khac nhau; hash gan khong du de gop"
+    },
+    {
+      "left": "detection/two_rows/6_1156_0_36B02378_155_410_196_450.jpg",
+      "right": "detection/two_rows/6_1164_0_36B02578_217_343_255_380.jpg",
+      "reason": "Ky tu tren bien khac nhau; hash gan khong du de gop"
+    },
+    {
+      "left": "detection/one_row/4_2210_1_36A40416_148_225_562_308.jpg",
+      "right": "detection/one_row/5_2600_1_36A40418_127_215_468_279.jpg",
+      "reason": "Ky tu tren bien khac nhau; hash gan khong du de gop"
+    },
+    {
+      "left": "detection/two_rows/7_1373_0_36A43270_176_305_234_370.jpg",
+      "right": "detection/two_rows/7_1379_0_36A43276_157_312_209_379.jpg",
+      "reason": "Ky tu tren bien khac nhau; hash gan khong du de gop"
+    }
+  ],
+  "policy": "Chi sua nhung anh cu the da doi chieu, khong sua hang loat theo chuoi gan giong. Duyet chu khong dong nghia da duyet box."
+}

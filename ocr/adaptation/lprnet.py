@@ -12,7 +12,7 @@ from ocr.data import image
 from ocr.metrics import text_scores
 from ocr.public_vn_runtime import model_input, decode_lprnet
 from ocr.public_vn_export import definitions, explicit_pools
-from .common import settings, directory, read_json, digest, freeze
+from .common import settings, entry, directory, read_json, digest, freeze
 from .data import rows
 
 
@@ -22,10 +22,13 @@ def source_model():
     source = next(s for s in catalog["source_files"] if s["filename"] == "lprnet/LPRNet.py")
     folder = directory("LPRNet_VN") / "source"
     folder.mkdir(parents=True, exist_ok=True)
-    for spec, filename in [
-        (source, "LPRNet.py"),
-        (variant["weights"], variant["weights"]["filename"]),
-    ]:
+    initialization = entry("LPRNet_VN").get("initialization", "pretrained")
+    if initialization not in ("random", "pretrained"):
+        raise ValueError("Khởi tạo LPRNet không hợp lệ")
+    assets = [(source, "LPRNet.py")]
+    if initialization == "pretrained":
+        assets.append((variant["weights"], variant["weights"]["filename"]))
+    for spec, filename in assets:
         path = folder / filename
         if not path.exists():
             with urllib.request.urlopen(spec["url"], timeout=90) as response:
@@ -37,10 +40,11 @@ def source_model():
     model = namespace["build_lprnet"](
         lpr_max_len=9, phase="train", class_num=len(variant["chars"]), dropout_rate=0.5
     )
-    model.load_state_dict(
-        torch.load(folder / variant["weights"]["filename"], map_location="cpu", weights_only=True),
-        strict=True,
-    )
+    if initialization == "pretrained":
+        model.load_state_dict(
+            torch.load(folder / variant["weights"]["filename"], map_location="cpu", weights_only=True),
+            strict=True,
+        )
     return model, variant
 
 
@@ -203,6 +207,6 @@ def export():
             "best_val": state["best_val"],
             "conversion_checks": checks,
             "source_revision": variant["revision"],
-            "initialization": variant["weights"],
+            "initialization": variant["weights"] if entry("LPRNet_VN").get("initialization", "pretrained") == "pretrained" else "random; public architecture only",
         },
     )

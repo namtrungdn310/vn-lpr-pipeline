@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import torch
 
-from .config import load_config
+from .config import ROOT, load_config
 from .data import image, read_split
 from .export import export
 from .runtime import onnx_pipeline
@@ -16,14 +16,28 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=("vietlpr_v1", "vietlpr_v2", "all"), default="all")
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    parser.add_argument("--vnlp", action="store_true", help="Kiểm nguồn V2 trên dataset VNLP mới")
     parser.add_argument(
         "--full-size", action="store_true", help="Giữ input DET theo cấu hình train"
     )
     args = parser.parse_args()
-    names = ("vietlpr_v1", "vietlpr_v2") if args.model == "all" else (args.model,)
+    # Hai tên là alias của cùng kiến trúc; không train smoke hai lần.
+    names = ("vietlpr_v1",) if args.model == "all" else (args.model,)
+    base = ROOT / "runs/smoke"
+    base.mkdir(parents=True, exist_ok=True)
     for name in names:
-        with tempfile.TemporaryDirectory(prefix=f"{name}-smoke-") as directory:
-            cfg = load_config(name)
+        with tempfile.TemporaryDirectory(prefix=f"{name}-smoke-", dir=base) as directory:
+            if args.vnlp:
+                from .adaptation.vnlp_notebook import with_profile
+                from .adaptation.vietlpr import native_config
+                from .adaptation.data import verify_dataset
+                with_profile(verify_dataset)()
+                cfg = with_profile(native_config)()
+                if args.device == "cuda":
+                    from .adaptation.preflight import check_torch
+                    check_torch()
+            else:
+                cfg = load_config(name)
             cfg["run_dir"] = str(Path(directory))
             # Giảm kích thước DET riêng lượt kiểm code; cấu hình train chính giữ nguyên.
             if not args.full_size:
@@ -33,7 +47,7 @@ def main():
             for task in ("det", "rec"):
                 train(cfg, task, device=args.device, epochs=1, limit=4)
                 train(cfg, task, device=args.device, epochs=1, limit=4, resume=True)
-            if name == "vietlpr_v2":
+            if cfg["name"] == "vietlpr_v2":
                 for task in ("det", "rec"):
                     native = torch.load(
                         Path(directory) / "native" / f"{task}_best.pth",

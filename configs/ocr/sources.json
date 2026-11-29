@@ -23,6 +23,12 @@
   },
   "adaptation": {
     "models_config": "configs/ocr/adaptation.json",
-    "notes": "Luồng chính: giữ VietLPR đã chốt, train sáu OCR trên cùng dataset, export FP32, benchmark i5-14600KF."
+    "notes": "Historical v2 run: frozen VietLPR and six trained adapters; notebooks02/03."
+  },
+  "vnlp": {
+    "models_config": "configs/ocr/vnlp_training.json",
+    "train_notebook": "notebooks/09_train_vnlp_models.ipynb",
+    "benchmark_notebook": "notebooks/10_evaluate_vnlp_models.ipynb",
+    "notes": "Current VNLP run: retrain all seven OCR models, FP32 export, fixed-CPU benchmark."
   }
 }

@@ -8,7 +8,7 @@ import random
 import cv2
 import numpy as np
 import torch
-from torch.utils.data import ConcatDataset, DataLoader, Subset
+from torch.utils.data import ConcatDataset, DataLoader
 
 from .config import load_config, save_json, same_training_config
 from .data import read_split, split_signature

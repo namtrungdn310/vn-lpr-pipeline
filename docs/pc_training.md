@@ -1,5 +1,10 @@
 # Train sáu OCR trên PC Windows 11
 
+Đây là **profile v2 cũ**. Lượt VNLP mới chọn phương án A, cần train lại cả bảy OCR
+sau khi [notebook 08](../notebooks/08_prepare_vnlp_dataset.ipynb) chốt dữ liệu.
+Không dùng config/lệnh của hồ sơ này rồi gọi là kết quả VNLP.
+Xem [dataset VNLP](vnlp_dataset.md) và [bàn giao PC](vnlp_pc_handoff.md).
+
 Máy train: RTX 5070 12 GB. Máy benchmark: cùng PC, CPU Intel Core i5-14600KF.
 Đầu ra **ONNX FP32**. Không lượng tử hoá trong lượt này. Không train lại YOLO26n-OBB hoặc VietLPR đã chốt.
 
@@ -14,7 +19,7 @@ cd vn-lpr-pipeline
 # Nếu đã clone:
 # git pull origin main
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
-.\scripts\setup_pc.ps1
+.\scripts\setup_pc.ps1 -Profile legacy
 ```
 
 Setup tạo ba môi trường độc lập:
@@ -144,17 +149,3 @@ Cùng split không xoá khác biệt nguồn pretrained. Không tuyên bố so s
 Đây là benchmark CPU trên ảnh biển đã crop, chưa phải camera → YOLO → OCR hoặc kết quả Pi5.
 YOLO giữ nguyên model; muốn báo tốc độ cả pipeline cần text GT toàn cảnh và lượt đo riêng.
 Kết quả lượng tử hoá notebook 06/07 thuộc lượt ThinkPad trước đây, không trộn vào bảng FP32 trên PC.
-
-## 7. Dọn baseline cũ trên ThinkPad
-
-Code đã bỏ config/nhánh train kiến trúc VietLPR cũ, chuyển bảng chính sang bảy OCR và không tải lại repo cũ.
-Trước khi về PC, có thể dọn các model pretrained cũ, clone VietLPR cũ và file kiểm tra tạm:
-
-```powershell
-.\scripts\cleanup_retired_local.ps1
-.\scripts\cleanup_retired_local.ps1 -Apply
-```
-
-Script mặc định chỉ xem trước; khi Apply kiểm VietLPR mới, gói transfer và khả năng đọc hai bảng lượng tử cũ trước/sau xoá.
-Giữ dataset, `runs/ocr_adaptation/`, `runs/pc_transfer/`, model YOLO và model lượng tử đã chốt.
-Các file mã nguồn còn được fingerprint của hồ sơ lượng tử dùng sẽ giữ nguyên để kiểm chứng số đo, không còn là danh sách OCR chính.

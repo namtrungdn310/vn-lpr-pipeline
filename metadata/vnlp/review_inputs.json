@@ -1,0 +1,5383 @@
+{
+  "schema": 1,
+  "source_sha256": "f9da66c4cb443375ff40be140628ccfb3dc35f22755d82e341299e05b07a4a21",
+  "assessment_inputs": {
+    "ce04cf62a3ba0b62c5179428": {
+      "action": "approve",
+      "image_sha256": "14cfc2544466d081a63351ad2bbe20e1336769cfd0d4cd64fff5ec59dc97a5df",
+      "objects": [
+        {
+          "transcription": "17K2",
+          "points": [
+            [
+              21.791889190673828,
+              19.180891036987305
+            ],
+            [
+              102.04647827148438,
+              7.652902603149414
+            ],
+            [
+              121.25439453125,
+              47.59531021118164
+            ],
+            [
+              42.437652587890625,
+              62.11325454711914
+            ]
+          ]
+        },
+        {
+          "transcription": "6432",
+          "points": [
+            [
+              37.31449508666992,
+              67.7735824584961
+            ],
+            [
+              124.06047058105469,
+              51.14453887939453
+            ],
+            [
+              142.42506408691406,
+              93.4312744140625
+            ],
+            [
+              57.305850982666016,
+              113.80612182617188
+            ]
+          ]
+        }
+      ]
+    },
+    "e986023f1d58127e73f9b6f5": {
+      "action": "approve",
+      "image_sha256": "4304b2d87412af01ee02f45effca6a912f857d30eb23cf009892d09d94c9ce0c",
+      "objects": [
+        {
+          "transcription": "36A",
+          "points": [
+            [
+              16.565448760986328,
+              2.5013656616210938
+            ],
+            [
+              47.269798278808594,
+              9.783027648925781
+            ],
+            [
+              46.186424255371094,
+              35.936058044433594
+            ],
+            [
+              15.502921104431152,
+              28.151262283325195
+            ]
+          ]
+        },
+        {
+          "transcription": "39079",
+          "points": [
+            [
+              4.613368034362793,
+              28.019317626953125
+            ],
+            [
+              59.60143280029297,
+              42.9328498840332
+            ],
+            [
+              58.038692474365234,
+              69.25747680664062
+            ],
+            [
+              3.1781492233276367,
+              52.19584274291992
+            ]
+          ]
+        }
+      ]
+    },
+    "2f01ddfb327418c8b132c9f4": {
+      "action": "approve",
+      "image_sha256": "df86e754805ea740ed5f363f26e681d6201aa422aedb4f1a057824309ca2bd00",
+      "objects": [
+        {
+          "transcription": "36A42428",
+          "points": [
+            [
+              2.880340576171875,
+              0.0
+            ],
+            [
+              403.0,
+              20.969287872314453
+            ],
+            [
+              403.0,
+              80.28768920898438
+            ],
+            [
+              5.874647617340088,
+              61.28266143798828
+            ]
+          ]
+        }
+      ]
+    },
+    "f136f1c601e0e9fe3c21cf83": {
+      "action": "approve",
+      "image_sha256": "720910aea536373bd99b6473f01b38e1bb8a6d004b732b15d1e1316fb9cf2e2b",
+      "objects": [
+        {
+          "transcription": "34A06924",
+          "points": [
+            [
+              17.541791915893555,
+              17.055641174316406
+            ],
+            [
+              380.7633056640625,
+              15.074431419372559
+            ],
+            [
+              379.5345458984375,
+              65.68462371826172
+            ],
+            [
+              16.240453720092773,
+              70.65379333496094
+            ]
+          ]
+        }
+      ]
+    },
+    "a323af0b5fc58a5f75e882e7": {
+      "action": "approve",
+      "image_sha256": "6e799739eeec82707399fa5d8a05c2b2c50cb74a615a512945cbda85db870df7",
+      "objects": [
+        {
+          "transcription": "36C17190",
+          "points": [
+            [
+              14.804128646850586,
+              0.0
+            ],
+            [
+              521.366943359375,
+              7.4712629318237305
+            ],
+            [
+              517.0467529296875,
+              67.98164367675781
+            ],
+            [
+              10.624604225158691,
+              58.38068389892578
+            ]
+          ]
+        }
+      ]
+    },
+    "1eb6322c5ce99e95dab40c2c": {
+      "action": "approve",
+      "image_sha256": "53d143bde81dbc89292f0de348202f33df5c99d2fd091b3beb9009063c17af00",
+      "objects": [
+        {
+          "transcription": "30A24740",
+          "points": [
+            [
+              9.83065414428711,
+              12.886319160461426
+            ],
+            [
+              435.4593200683594,
+              15.602516174316406
+            ],
+            [
+              434.9355773925781,
+              58.10604476928711
+            ],
+            [
+              9.242851257324219,
+              60.58511734008789
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "visual_reviews": {
+    "35a8ce3842fd7a0ed944d4d1": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "f8d78dd06c26a91c3a12d1538a9ef9a3dec2e9f493dee338fa028385df832c34",
+      "proposal_signature": "1fa2cfc7115d418d094aed9e51ba1894105095e12aa3169d98b44a0af1a96237",
+      "objects": [
+        {
+          "transcription": "30K6300",
+          "points": [
+            [
+              15.200401306152344,
+              9.442608833312988
+            ],
+            [
+              386.4908752441406,
+              13.152993202209473
+            ],
+            [
+              386.0281677246094,
+              68.03398895263672
+            ],
+            [
+              14.73769760131836,
+              64.32360076904297
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410172+00:00"
+    },
+    "4b142e709cc73150b86bc392": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "11496745dea9d32e2f2d6809f3b23078e2c3850ca396f19f870b194d7d2b283f",
+      "proposal_signature": "0ca108d539fad35f7c062fb5a09b788a286661d88425924e6dfdb1a520b5e1c4",
+      "objects": [
+        {
+          "transcription": "36C21540",
+          "points": [
+            [
+              3.612818479537964,
+              2.942847967147827
+            ],
+            [
+              416.31988525390625,
+              10.180807113647461
+            ],
+            [
+              415.3256530761719,
+              60.31045913696289
+            ],
+            [
+              2.6185975074768066,
+              53.07250213623047
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410205+00:00"
+    },
+    "cd3e0deba218e48c713609d3": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "669a706b4acfc0ad86d261beb08c6b6521fe6c80da55e59c837981a5eceb6a07",
+      "proposal_signature": "bd529e5dcf13cd63c2925460b3f763cdc76365d98ca907637bcf73e0c656c9de",
+      "objects": [
+        {
+          "transcription": "36A21009",
+          "points": [
+            [
+              26.15892219543457,
+              3.3248374462127686
+            ],
+            [
+              463.7867736816406,
+              3.3248374462127686
+            ],
+            [
+              463.7867736816406,
+              53.71169662475586
+            ],
+            [
+              26.15892219543457,
+              53.71169662475586
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410215+00:00"
+    },
+    "b5ef6b690652ac05efb7afe9": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "a80363f1005dca1e9a6af7d0b2d1ff2ce1286c4f1e64ea6ce531ee194951bc7e",
+      "proposal_signature": "359db3b1e194a282375e66e8a38ec0d5a4e20ee7a7da598b3205d3fc024d84db",
+      "objects": [
+        {
+          "transcription": "36A07343",
+          "points": [
+            [
+              6.159109592437744,
+              13.572693824768066
+            ],
+            [
+              435.7481384277344,
+              5.200638771057129
+            ],
+            [
+              436.7823486328125,
+              57.26730728149414
+            ],
+            [
+              7.193297863006592,
+              65.63935852050781
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410222+00:00"
+    },
+    "c07b10e550db154f8ee72be9": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "957ec02b5c473264ef5d6c0748aa7dcd4b22651f218e18442f011c1c35a1f319",
+      "proposal_signature": "69c3ae538d02a720416b2d49a380acdaddefc264be37f8d2dbecbadc27d01158",
+      "objects": [
+        {
+          "transcription": "36M0388",
+          "points": [
+            [
+              13.241127014160156,
+              15.246668815612793
+            ],
+            [
+              301.09906005859375,
+              15.246668815612793
+            ],
+            [
+              301.09906005859375,
+              62.0
+            ],
+            [
+              13.241127014160156,
+              62.0
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410229+00:00"
+    },
+    "0bb78605aca6fc3c1b240018": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "5db85ac083a1bdb37877e5f5eeb03512e1b920ea85f2b2dce8fbebc7ccd6d502",
+      "proposal_signature": "2a32d6575ef7acee2e0d8b1fe9f221aca0d11d44ef809dffb0fd581eaf87ae0b",
+      "objects": [
+        {
+          "transcription": "36A42018",
+          "points": [
+            [
+              2.3004157543182373,
+              16.276147842407227
+            ],
+            [
+              393.2044677734375,
+              16.276147842407227
+            ],
+            [
+              393.2044677734375,
+              61.88458251953125
+            ],
+            [
+              2.3004157543182373,
+              61.88458251953125
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410235+00:00"
+    },
+    "e14763b8ee33ad9627e7a980": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "478edee9769e640ce23e7149fde13f76f2eecaae851d11446897d1ba54e46b37",
+      "proposal_signature": "657e2a8e1992fefb504968c301def986261162da3acf44e7a5c25cbd355f6e0a",
+      "objects": [
+        {
+          "transcription": "36A41281",
+          "points": [
+            [
+              7.6887993812561035,
+              6.757421970367432
+            ],
+            [
+              463.3739929199219,
+              14.38279914855957
+            ],
+            [
+              462.15673828125,
+              104.41328430175781
+            ],
+            [
+              6.471519470214844,
+              96.78790283203125
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410242+00:00"
+    },
+    "f9c83a34f1f33e51ce41eb74": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "4b89b4a7e9ea49a6ff170a03e6e58883d875eabba48e69d085d4cefb80b57723",
+      "proposal_signature": "7ba454049358fa086a5025f132bba1a7fcf24258c939ac5f351a23e97fead302",
+      "objects": [
+        {
+          "transcription": "36C03484",
+          "points": [
+            [
+              11.579878807067871,
+              18.400537490844727
+            ],
+            [
+              293.068359375,
+              9.299785614013672
+            ],
+            [
+              294.32965087890625,
+              55.440860748291016
+            ],
+            [
+              12.841172218322754,
+              64.54161071777344
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410247+00:00"
+    },
+    "694f03ca2d21526480cd1943": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "5f67f4a3f896e99892f3e215a8452d5fa3fca2d0ee0360b5057bcd6d30e97335",
+      "proposal_signature": "cb428ccd0257ca986c5dfe5fe1d43d38b415cf54e42c1d1a433218004d7e70b0",
+      "objects": [
+        {
+          "transcription": "36A",
+          "points": [
+            [
+              14.74169635772705,
+              5.027584075927734
+            ],
+            [
+              43.68696975708008,
+              7.197432518005371
+            ],
+            [
+              41.69340515136719,
+              32.104984283447266
+            ],
+            [
+              12.74813175201416,
+              29.93513298034668
+            ]
+          ]
+        },
+        {
+          "transcription": "42525",
+          "points": [
+            [
+              6.9301910400390625,
+              28.878664016723633
+            ],
+            [
+              56.72282791137695,
+              37.23488235473633
+            ],
+            [
+              52.65016555786133,
+              60.42555236816406
+            ],
+            [
+              2.857527256011963,
+              52.069332122802734
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410254+00:00"
+    },
+    "6b92183907e3ba9378205456": {
+      "action": "exclude",
+      "reason": "Đã đối chiếu chữ; crop không qua kiểm nét độc lập, loại bảo thủ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "2367072bcd4cca730fdae0bdd46b19539ac9687a35f83d976eda0abd153d4556",
+      "proposal_signature": "6cf25cbb4f7e78a37758417d388c5f38732d250da470dd18b57cbc983645c485",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410258+00:00"
+    },
+    "ca5f6d060c5f3ecda801b055": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "b69a45124e7a3216cab8c28f1dab235ec88cba16b133d708284da6ff8cf05d54",
+      "proposal_signature": "89510283a63953f01466e433b68c894e48e953dced7137e7aeb61f93397a953b",
+      "objects": [
+        {
+          "transcription": "36C26028",
+          "points": [
+            [
+              24.251108169555664,
+              8.782909393310547
+            ],
+            [
+              394.5081787109375,
+              16.542627334594727
+            ],
+            [
+              393.6514892578125,
+              73.85430908203125
+            ],
+            [
+              23.394390106201172,
+              66.09459686279297
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410265+00:00"
+    },
+    "88b90b7b4b342420cda8c30c": {
+      "action": "exclude",
+      "reason": "Đã đối chiếu chữ; crop không qua kiểm nét độc lập, loại bảo thủ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "eaeca1e2713a9e5b2803747588243de6de16f8b56c234ffa1842a58d23f887da",
+      "proposal_signature": "471c822ce7c0281557823dc3afe873f8d21fc23fe42f2e6f254b26add41b31ba",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410270+00:00"
+    },
+    "2be723fdecd58e102ee67615": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "f6203797a85c111ce2d237ef5c06ca9164995f6beda2f80c7a4da7380fe8168e",
+      "proposal_signature": "924b9c3ce42d1a59e9ccc6694e3c5cd2f1bcfad0177c67cd273f244ed3dc19f9",
+      "objects": [
+        {
+          "transcription": "36B01923",
+          "points": [
+            [
+              2.200897455215454,
+              15.649197578430176
+            ],
+            [
+              385.46160888671875,
+              6.1129150390625
+            ],
+            [
+              386.3427429199219,
+              56.09296417236328
+            ],
+            [
+              3.0820343494415283,
+              65.6292495727539
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410276+00:00"
+    },
+    "4f3b3549b8f8381574c06549": {
+      "action": "exclude",
+      "reason": "Box dòng trên còn lấy viền biển và ốc bên phải; không giữ crop này",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "6ad6890eb539f335d3b4e2c17b32a9c7bbe08a81fc0b64bb837fe7ca72212119",
+      "proposal_signature": "bcf855a68a0513688048f088b24d1d43c10250b3f08509e814d01a813db600c2",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410280+00:00"
+    },
+    "a16c5ea7b0bbf6cb2e1b56c2": {
+      "action": "exclude",
+      "reason": "Đã đối chiếu chữ; crop không qua kiểm nét độc lập, loại bảo thủ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "2bd84d388b7c1695d4c5ba08c3516292d7a851176efe41b3adfee6b1c8257349",
+      "proposal_signature": "1591bfa4b7b3d7df4f9ecde85791954eda832af4e6d761eea22877b1458a51e3",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410286+00:00"
+    },
+    "5c8d54de0a16c77348f11491": {
+      "action": "exclude",
+      "reason": "Đã đối chiếu chữ; crop không qua kiểm nét độc lập, loại bảo thủ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "7067cf5f02813d334a0ff4498bda5387330df429cccfb2d295e7c21cf550e04c",
+      "proposal_signature": "7fd0b29f2717d086e6d5199d2eee83c1b22342e0c33f236630f1760039650fb3",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410290+00:00"
+    },
+    "14c7901536cc296836a40916": {
+      "action": "exclude",
+      "reason": "Đã đối chiếu chữ; crop không qua kiểm nét độc lập, loại bảo thủ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "9865920892526de90f7399e9d2e9bf1a40655782b54d21c7abf3834393be456e",
+      "proposal_signature": "1953e13a78ac54ef9263d1102155f7c073d5df84997827ccc381453dde40ffd4",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410293+00:00"
+    },
+    "6902b6585a77d03292d7547e": {
+      "action": "exclude",
+      "reason": "Đã đối chiếu chữ; crop không qua kiểm nét độc lập, loại bảo thủ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "1881033e54f4b6ea01f305617eb6823e7fdb27ee41d6fc223906154c9c6acb44",
+      "proposal_signature": "d753e8aea042670da28971bb1d19c6bc06ac3929d47cfdcf83e7515ce10cd0b1",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410297+00:00"
+    },
+    "898e561239d718a5e3bfeb9a": {
+      "action": "exclude",
+      "reason": "Crop cuối dòng dưới cắt vào nét số 4; OCR đọc được nhưng không giữ ảnh bị cắt nét",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "f2777a4e1a04df4af9ff71dc0dae300249c6b2fc1734149e2444e61964c8b2a5",
+      "proposal_signature": "95739801336d5048dbfae4472c7bc953f89abd71e3c3a1cdc7e7cef89c04d688",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410301+00:00"
+    },
+    "35e2eac7766ce7bc26425357": {
+      "action": "exclude",
+      "reason": "Đã đối chiếu chữ; crop không qua kiểm nét độc lập, loại bảo thủ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "2a6b0a7615df8f8baee10884e4336cc94243b34d527ad3caaf2a13f7253ba677",
+      "proposal_signature": "6bab253b023043877b1a5442014f25d709f9b53f67703714e8f908a0b30c1802",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410305+00:00"
+    },
+    "ea67a44d70a386bcee316257": {
+      "action": "exclude",
+      "reason": "Đã đối chiếu chữ; crop không qua kiểm nét độc lập, loại bảo thủ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "e82420578867da8a8df246d5da105a29da2f52c0e2aa9873580f3ae8f6be7959",
+      "proposal_signature": "46fb717faf0e7d057ae146b2d32e7710805ccf412c0d3664a8575963231e8174",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410313+00:00"
+    },
+    "327f7b7c8826f2ccad56694c": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "fb82cab37bdf0d110bbc631f6a594d0dc9edb397b62578d790c7089760806068",
+      "proposal_signature": "1dc97b19abe9c8278f02c6d02cfb995781a6720bde28485ee78f33f729b65648",
+      "objects": [
+        {
+          "transcription": "36HC",
+          "points": [
+            [
+              8.048136711120605,
+              2.609825849533081
+            ],
+            [
+              35.11318588256836,
+              7.33164119720459
+            ],
+            [
+              32.43505096435547,
+              23.272634506225586
+            ],
+            [
+              5.370002269744873,
+              18.55082130432129
+            ]
+          ]
+        },
+        {
+          "transcription": "00527",
+          "points": [
+            [
+              4.737020492553711,
+              18.40007209777832
+            ],
+            [
+              38.49421310424805,
+              24.625961303710938
+            ],
+            [
+              35.84172439575195,
+              40.534786224365234
+            ],
+            [
+              2.084538459777832,
+              34.30889892578125
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410319+00:00"
+    },
+    "54ded8cd875b3e2edc0a3732": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "6ae97f05b5720c58c8f0c9c913b38602915bf3e914e1e67a6ab53d70f01fab56",
+      "proposal_signature": "f25944261dc07cccc7f8bff781050c682dde2a681d8e90f77c74d4097d07b55a",
+      "objects": [
+        {
+          "transcription": "29Y",
+          "points": [
+            [
+              12.72369384765625,
+              16.480281829833984
+            ],
+            [
+              54.39642333984375,
+              3.9823129177093506
+            ],
+            [
+              61.48188781738281,
+              26.488895416259766
+            ],
+            [
+              19.809165954589844,
+              38.98686981201172
+            ]
+          ]
+        },
+        {
+          "transcription": "2262",
+          "points": [
+            [
+              4.685796737670898,
+              45.630859375
+            ],
+            [
+              56.49317169189453,
+              30.026168823242188
+            ],
+            [
+              63.79731750488281,
+              53.04571533203125
+            ],
+            [
+              11.989944458007812,
+              68.6504135131836
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410329+00:00"
+    },
+    "c6e591688ed994ce9a68e068": {
+      "action": "exclude",
+      "reason": "Đã đối chiếu chữ; crop không qua kiểm nét độc lập, loại bảo thủ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "b7b8875cb9a82203d0823814c3edb0c64fd2fb704a84ec026bf39ae0adc15771",
+      "proposal_signature": "9aa08acb118aa94b2e08950505b467d39ac9a6b7d83bd9de042468880dba654a",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410334+00:00"
+    },
+    "14e4a56bebc403be24f5250f": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "1218e6af90fef11ece491fd5781d143593682006ba841ca54584f3395fca594f",
+      "proposal_signature": "b703d320b9cf19b25e643d0968c4ec4830b1e45ba8547b7aca5d718d625e38b1",
+      "objects": [
+        {
+          "transcription": "29M1",
+          "points": [
+            [
+              40.95796203613281,
+              10.160719871520996
+            ],
+            [
+              115.69129943847656,
+              34.432823181152344
+            ],
+            [
+              103.3798828125,
+              70.0929946899414
+            ],
+            [
+              28.646554946899414,
+              45.82088851928711
+            ]
+          ]
+        },
+        {
+          "transcription": "19166",
+          "points": [
+            [
+              23.456466674804688,
+              46.33033752441406
+            ],
+            [
+              113.21214294433594,
+              77.27776336669922
+            ],
+            [
+              100.62681579589844,
+              112.24971771240234
+            ],
+            [
+              10.87114429473877,
+              81.30229949951172
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410340+00:00"
+    },
+    "f7bfe83a3cc543f58fd12535": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "7c124f3901447226c1d332f7358349636d457a3f587b98ab622db6bcf26879ea",
+      "proposal_signature": "460e87f93942f80379e09f00436012c66d2b057035f0b5aaa27c3dfa95a22d8b",
+      "objects": [
+        {
+          "transcription": "29X1",
+          "points": [
+            [
+              27.364002227783203,
+              6.472496032714844
+            ],
+            [
+              90.20571899414062,
+              22.59825325012207
+            ],
+            [
+              82.65422058105469,
+              52.03493881225586
+            ],
+            [
+              19.812501907348633,
+              35.909183502197266
+            ]
+          ]
+        },
+        {
+          "transcription": "37726",
+          "points": [
+            [
+              12.140493392944336,
+              37.12118148803711
+            ],
+            [
+              91.36972045898438,
+              56.93648147583008
+            ],
+            [
+              83.8922348022461,
+              86.11044311523438
+            ],
+            [
+              4.663008689880371,
+              66.2951431274414
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410347+00:00"
+    },
+    "6e407815f072ef059997b17a": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "af498e70d6ec9171583df5e108b46e942d8aa65498bdf4b1115e9e9222b17277",
+      "proposal_signature": "48125eb769f0d3f793404357ab679c8188e7736b75ad12654a8a9ca9e8b9aec1",
+      "objects": [
+        {
+          "transcription": "29H1",
+          "points": [
+            [
+              15.880840301513672,
+              13.79401969909668
+            ],
+            [
+              85.7977523803711,
+              9.639883995056152
+            ],
+            [
+              87.94086456298828,
+              46.61451721191406
+            ],
+            [
+              18.023962020874023,
+              50.76865768432617
+            ]
+          ]
+        },
+        {
+          "transcription": "84504",
+          "points": [
+            [
+              8.217141151428223,
+              56.86053466796875
+            ],
+            [
+              96.41036987304688,
+              46.83699417114258
+            ],
+            [
+              100.4129638671875,
+              81.86515808105469
+            ],
+            [
+              12.2197265625,
+              91.8886947631836
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410354+00:00"
+    },
+    "0830c2f9f206ea47f1139f07": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "cb7ceeb2503c4373d8f6796aa7b8c24c7dd252e9f084b9d18f1d9070cf853d78",
+      "proposal_signature": "3b63af897c45f2fe3f5c81f03af6b5ce11429d76c7a26dc7d93b66287546723d",
+      "objects": [
+        {
+          "transcription": "29L1",
+          "points": [
+            [
+              41.3498420715332,
+              9.665043830871582
+            ],
+            [
+              122.42787170410156,
+              33.21232223510742
+            ],
+            [
+              110.84817504882812,
+              72.57836151123047
+            ],
+            [
+              29.770143508911133,
+              49.03108596801758
+            ]
+          ]
+        },
+        {
+          "transcription": "48086",
+          "points": [
+            [
+              19.106441497802734,
+              46.82563400268555
+            ],
+            [
+              118.9625015258789,
+              79.34663391113281
+            ],
+            [
+              106.26530456542969,
+              117.34349060058594
+            ],
+            [
+              6.409236431121826,
+              84.8224868774414
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410360+00:00"
+    },
+    "767d3006f4c67aad5016528f": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "e51f173509b9bdb6da664427a41daa4bff88b2db8d991b5b9821bb56392b54ff",
+      "proposal_signature": "63526ca0107a86977fac51422afa4b55c2245592392ddce989c655d21c5f2996",
+      "objects": [
+        {
+          "transcription": "29X1",
+          "points": [
+            [
+              39.30531311035156,
+              8.630720138549805
+            ],
+            [
+              117.52145385742188,
+              29.11576271057129
+            ],
+            [
+              108.24986267089844,
+              65.5609130859375
+            ],
+            [
+              30.033723831176758,
+              45.075870513916016
+            ]
+          ]
+        },
+        {
+          "transcription": "04617",
+          "points": [
+            [
+              16.555349349975586,
+              45.82802963256836
+            ],
+            [
+              115.54560852050781,
+              68.15777587890625
+            ],
+            [
+              107.01577758789062,
+              107.48979187011719
+            ],
+            [
+              8.025516510009766,
+              85.16004180908203
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410367+00:00"
+    },
+    "5df22d2d67223178b6f8e833": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "1163e1d12389bed579271176efbd38a9e0e33dd4d768f498f1428a70f2df936c",
+      "proposal_signature": "9b4a362fbb68aa044bc3303bf6115bf0f22f4a8fde85b6f7d1a3ad09ec170978",
+      "objects": [
+        {
+          "transcription": "30N9",
+          "points": [
+            [
+              39.65685272216797,
+              6.56620979309082
+            ],
+            [
+              110.97230529785156,
+              30.054899215698242
+            ],
+            [
+              100.00712585449219,
+              65.35726928710938
+            ],
+            [
+              28.691679000854492,
+              41.86857604980469
+            ]
+          ]
+        },
+        {
+          "transcription": "6605",
+          "points": [
+            [
+              25.4078311920166,
+              43.410743713378906
+            ],
+            [
+              94.99315643310547,
+              67.4287338256836
+            ],
+            [
+              83.55900573730469,
+              102.335693359375
+            ],
+            [
+              13.973671913146973,
+              78.31770324707031
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410372+00:00"
+    },
+    "b145a8163c04e16c01bf4a76": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "1e5e890cdab5b3dcf8ecd3cfd9ade1b5211116352d1b26800efb26738a00e3e5",
+      "proposal_signature": "c40519fbc98e54e977083bef8321f21f3cc5e2c0a3dbb341e62d98099f8c6e07",
+      "objects": [
+        {
+          "transcription": "29D1",
+          "points": [
+            [
+              18.449146270751953,
+              27.320859909057617
+            ],
+            [
+              101.48009490966797,
+              10.890901565551758
+            ],
+            [
+              111.18598937988281,
+              58.77156066894531
+            ],
+            [
+              28.15504264831543,
+              75.2015151977539
+            ]
+          ]
+        },
+        {
+          "transcription": "87521",
+          "points": [
+            [
+              17.235071182250977,
+              83.36428833007812
+            ],
+            [
+              118.93350219726562,
+              58.44395065307617
+            ],
+            [
+              130.8977813720703,
+              105.79913330078125
+            ],
+            [
+              29.1993408203125,
+              130.71945190429688
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410379+00:00"
+    },
+    "3c26b7fdcb5a143ccbcb59df": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "76b98c2f016f0a25b009d5319f660baaf73f8db3a77e5165b7b48b7a25519994",
+      "proposal_signature": "807c3017d7ea27afee1590c574bee7e06f1d040117ac2bd463fb9723f3ab41bb",
+      "objects": [
+        {
+          "transcription": "29E1",
+          "points": [
+            [
+              34.563777923583984,
+              6.97813081741333
+            ],
+            [
+              101.88475799560547,
+              29.020545959472656
+            ],
+            [
+              92.28968048095703,
+              59.888370513916016
+            ],
+            [
+              24.96869659423828,
+              37.84595489501953
+            ]
+          ]
+        },
+        {
+          "transcription": "69459",
+          "points": [
+            [
+              14.833263397216797,
+              38.177452087402344
+            ],
+            [
+              98.3819580078125,
+              64.94692993164062
+            ],
+            [
+              88.86497497558594,
+              96.6019515991211
+            ],
+            [
+              5.316277503967285,
+              69.83245849609375
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410386+00:00"
+    },
+    "ca02e470e1d9d706d6eff249": {
+      "action": "exclude",
+      "reason": "Nhãn nguồn 30A85068 không khớp chữ trên ảnh và REC là 30A80568; loại mẫu sai nhãn",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "f5639941d8ff4bd88f8aa3464fb412175a2c09e8c3ee4f6005b07a62926506f1",
+      "proposal_signature": "39cb00f15d885a34f31012b09785ae50976ef23bc82a89a28972eb52cb46a8cf",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410391+00:00"
+    },
+    "17482f1b4a70c859d5a70402": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "930e3dc450b5170e8ad430628273dcb52d89cce2f4bb5f2875bd857732270c42",
+      "proposal_signature": "7ec9d8d0b475fbf7481ec9019992f5705ead1847c713e264313f08f93a1b45ca",
+      "objects": [
+        {
+          "transcription": "29C28800",
+          "points": [
+            [
+              6.652511119842529,
+              0.0
+            ],
+            [
+              354.024658203125,
+              42.01304244995117
+            ],
+            [
+              348.6051330566406,
+              81.6445083618164
+            ],
+            [
+              1.2330000400543213,
+              38.24519729614258
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410396+00:00"
+    },
+    "651371c6f335b5a014885ad8": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "22025f8665c203b500624ea480f04479910543b6c0481ae8654a1145ebbf5cee",
+      "proposal_signature": "59e522e55b04d45e2c9b0365e51cf30813325525bf62ec8cdbd6db320f28eb81",
+      "objects": [
+        {
+          "transcription": "29E2",
+          "points": [
+            [
+              42.45117950439453,
+              9.594755172729492
+            ],
+            [
+              118.58493041992188,
+              32.847774505615234
+            ],
+            [
+              107.68270111083984,
+              67.13337707519531
+            ],
+            [
+              31.548961639404297,
+              43.88035202026367
+            ]
+          ]
+        },
+        {
+          "transcription": "28514",
+          "points": [
+            [
+              19.09499740600586,
+              43.08335876464844
+            ],
+            [
+              111.81952667236328,
+              71.6181640625
+            ],
+            [
+              100.20407104492188,
+              107.69612884521484
+            ],
+            [
+              7.479524612426758,
+              79.16132354736328
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410402+00:00"
+    },
+    "80bdf83c817a949062a48d7b": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "17cc0b356039daecda43c1b7e7a8c8c37fca0032883f7b388e9130b4b93eb55d",
+      "proposal_signature": "c0e0a8c6c3900319ad3887fb9b1e797ea39b33b270ee5d90af2850e809d9d21e",
+      "objects": [
+        {
+          "transcription": "29E2",
+          "points": [
+            [
+              49.678749084472656,
+              10.28724479675293
+            ],
+            [
+              135.08099365234375,
+              31.55559539794922
+            ],
+            [
+              125.67388916015625,
+              69.91159057617188
+            ],
+            [
+              40.271644592285156,
+              48.64324188232422
+            ]
+          ]
+        },
+        {
+          "transcription": "11302",
+          "points": [
+            [
+              29.978225708007812,
+              49.87973403930664
+            ],
+            [
+              129.51449584960938,
+              74.84064483642578
+            ],
+            [
+              119.67887115478516,
+              115.24112701416016
+            ],
+            [
+              20.142597198486328,
+              90.28021240234375
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410408+00:00"
+    },
+    "4eca46079e0f5ce6457ac8f2": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "89747989f79887255a58493f2c2ee95ea48a93d387cbdb9d8e4a5e796a9e29b4",
+      "proposal_signature": "82d796f8628566ee105b033d6cc157a356ee09bca87756d1ee77ae9c56c57d95",
+      "objects": [
+        {
+          "transcription": "29L5",
+          "points": [
+            [
+              40.59632110595703,
+              10.214747428894043
+            ],
+            [
+              119.50611114501953,
+              33.513370513916016
+            ],
+            [
+              109.3262710571289,
+              67.97161102294922
+            ],
+            [
+              30.41649627685547,
+              44.6729850769043
+            ]
+          ]
+        },
+        {
+          "transcription": "32188",
+          "points": [
+            [
+              17.82463264465332,
+              44.363399505615234
+            ],
+            [
+              113.95326232910156,
+              73.34969329833984
+            ],
+            [
+              103.12295532226562,
+              109.16758728027344
+            ],
+            [
+              6.994337558746338,
+              80.18128967285156
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410414+00:00"
+    },
+    "e23fffd9c00e4ac2ad98520e": {
+      "action": "exclude",
+      "reason": "Đã đối chiếu chữ; crop không qua kiểm nét độc lập, loại bảo thủ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "4803c63754b373c713c81d6ef54e2451c65c8881a216878dea72895c5abc28fb",
+      "proposal_signature": "329269f724767cbca962ff3f5ad761d01b65d528d2e8c0211b0fc273c64bf84d",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410419+00:00"
+    },
+    "9f3c9bfc07954736b71146df": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "f22f064850ddf98c462b9199f5c66fdb7a206410c787dffe5a4f6c5d5330ae44",
+      "proposal_signature": "3b8221abb81602a5aaab625ea2ca0e9d0b935d53bfc0689fb165e3b34d7a6434",
+      "objects": [
+        {
+          "transcription": "30F4",
+          "points": [
+            [
+              22.691333770751953,
+              11.401180267333984
+            ],
+            [
+              103.16162872314453,
+              12.480422973632812
+            ],
+            [
+              102.6092300415039,
+              49.737613677978516
+            ],
+            [
+              22.138917922973633,
+              48.65837097167969
+            ]
+          ]
+        },
+        {
+          "transcription": "1891",
+          "points": [
+            [
+              27.746356964111328,
+              51.3515739440918
+            ],
+            [
+              104.52516174316406,
+              51.3515739440918
+            ],
+            [
+              104.52516174316406,
+              89.62409210205078
+            ],
+            [
+              27.746356964111328,
+              89.62409210205078
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410427+00:00"
+    },
+    "7e6d3f265b6be9a71eca27df": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "c2b4ae40a7649e0348d636139113863f8fcbcb1fa3900f28b8c8d61b9f52b9f3",
+      "proposal_signature": "846362bf5935a620ac4b0b3f6bc1ef678ea1360382e8086318f5ef885b48c4ef",
+      "objects": [
+        {
+          "transcription": "29S7675",
+          "points": [
+            [
+              1.1290817260742188,
+              7.432310104370117
+            ],
+            [
+              431.1976623535156,
+              16.44142723083496
+            ],
+            [
+              430.19207763671875,
+              78.76388549804688
+            ],
+            [
+              0.123465895652771,
+              69.75476837158203
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410433+00:00"
+    },
+    "f80f19b355e9a512500f8ccb": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "0d556ca1c6f01ad6c009ad36a5280d6f303bc95a47772d1525acbb8b27bc913b",
+      "proposal_signature": "d1a60b81a1a98d5adc0930703e67b5588ad1349604d5bd6f5985f03916c0b082",
+      "objects": [
+        {
+          "transcription": "36C13526",
+          "points": [
+            [
+              7.716858863830566,
+              1.989648461341858
+            ],
+            [
+              598.7863159179688,
+              0.0
+            ],
+            [
+              598.7863159179688,
+              104.65646362304688
+            ],
+            [
+              7.716858863830566,
+              107.25360870361328
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410440+00:00"
+    },
+    "2bfc427ea9f81dc4459392d8": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "afdb0dc350f55db8aeb137cb954e3813d78c824885af864011bee35e96f5c11f",
+      "proposal_signature": "ee1c49ab0c52946f189a936b4dc8d1cc09d5b8a2b85c7a439154c24b5bb7e3fa",
+      "objects": [
+        {
+          "transcription": "36A01532",
+          "points": [
+            [
+              8.410494804382324,
+              7.805301666259766
+            ],
+            [
+              352.2174072265625,
+              13.836386680603027
+            ],
+            [
+              351.3944396972656,
+              65.07897186279297
+            ],
+            [
+              7.587525844573975,
+              59.047889709472656
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410447+00:00"
+    },
+    "f77a3a11b263c91f6f828e01": {
+      "action": "exclude",
+      "reason": "Crop nghiêng sát mép và không bảo đảm giữ trọn nét; loại bảo thủ",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "0e52b79ac3df25f0bbed6592fe506c441483f74c369e10afd3b7e568c7e1da0a",
+      "proposal_signature": "f53833994e11148293b28349d92fda36b45e378ee42371bc1af55c7b6850e8be",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410453+00:00"
+    },
+    "84b2bacb450daca1d11e4445": {
+      "action": "exclude",
+      "reason": "Chữ thấp và mờ, crop sát nét trên dưới; không đủ chắc chắn để giữ",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "852d6077d343f816c7e4e5982c9b5129eca37a67bfd132168fdeb9db0a97c785",
+      "proposal_signature": "77c737396553bafc78108e6be33e6ddce6b002997d758f5a7cca4194c9c6923f",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410461+00:00"
+    },
+    "640e8c48e4a24c66ded45785": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "321b1d57e74dc42a2a49971ee81e33df21508746f5640171669d2fe8f11662f2",
+      "proposal_signature": "fedd1936da78558eecffca5bb84c01bb75192b50935eff378c5a1f5ee8545dfa",
+      "objects": [
+        {
+          "transcription": "36B02223",
+          "points": [
+            [
+              3.217977523803711,
+              12.487936019897461
+            ],
+            [
+              280.65380859375,
+              9.414810180664062
+            ],
+            [
+              281.32989501953125,
+              55.755943298339844
+            ],
+            [
+              3.8940584659576416,
+              58.82907485961914
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410468+00:00"
+    },
+    "41373209147d09ebaa0d822d": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "683a1d44aa6d13b51fb9974aaff70d57e1c2fee5fc108108d5e50cf459c71999",
+      "proposal_signature": "e6ec90e98aaf5e87df2b2a8d2f3a1853dc32fe690c8a55fc19e770907facd9cb",
+      "objects": [
+        {
+          "transcription": "36A16954",
+          "points": [
+            [
+              3.139342784881592,
+              16.92645263671875
+            ],
+            [
+              422.26202392578125,
+              14.599934577941895
+            ],
+            [
+              422.26202392578125,
+              72.8510971069336
+            ],
+            [
+              3.139342784881592,
+              75.1776123046875
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410474+00:00"
+    },
+    "acc4ed3a99ff18b370ae409b": {
+      "action": "exclude",
+      "reason": "Nhãn nguồn 36C02628 nhưng ký tự trên ảnh là B; loại mẫu sai nhãn",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "2914925b4028e71f88a19d1cfde035adec81861394f0f244b8004ce85bb14312",
+      "proposal_signature": "922b375f766b11a0351f48eb880bb0b2c9de53ec719be0d8a76d4307578f302b",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410479+00:00"
+    },
+    "bd88f41d0a2a7f8c08fbf504": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "1be4adba4ffc9cc46bfc7542054e7b938ac34abee9df4692f170cfbf6cea36c2",
+      "proposal_signature": "2eae48bac46e49d9d4dbfcfc8d60291f61b95d278ee249a8e3e1ac971bf09e33",
+      "objects": [
+        {
+          "transcription": "36C01913",
+          "points": [
+            [
+              17.16593360900879,
+              7.832543849945068
+            ],
+            [
+              402.0687561035156,
+              5.774817943572998
+            ],
+            [
+              402.0687561035156,
+              49.2819938659668
+            ],
+            [
+              17.16593360900879,
+              51.3397216796875
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410486+00:00"
+    },
+    "6a45a0c5118ebb9dea78aa09": {
+      "action": "exclude",
+      "reason": "Box dòng dưới bỏ mất chữ số đầu 3",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "286349e78d1bd23eb39d8c840edbffe776b532928d631b5e249745ff86db2133",
+      "proposal_signature": "a677c549f4e779b8c7518ea9f91ebf7ddb5834794cc0e71009623e3e884ec434",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410491+00:00"
+    },
+    "e9407ce9e0ed9b24508aa832": {
+      "action": "exclude",
+      "reason": "Chữ nhòe và nét dính, không xác nhận chắc chắn toàn bộ ký tự",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "1f020f0343f9cb25f57ed1877a7f02ba66174eab90d08ed58ddb440cf50389aa",
+      "proposal_signature": "185119cf6a65b524df0905e9bf5cc60c39001b10aa7879253c6551dba8b5a608",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410496+00:00"
+    },
+    "064d89c9bd74d18a6671436c": {
+      "action": "exclude",
+      "reason": "Nhãn nguồn có chữ số thừa và box không bảo đảm trọn dòng dưới",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "8b1b49d55e75ba96dc173ceab693be5b4e7acc499e34d2be725a08fabf200fad",
+      "proposal_signature": "6b1c74484bdfa22c4cbf91e33cfebc501c3a189dd5bad9c91e973b44525e2b55",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410500+00:00"
+    },
+    "2eef4c8c78ef6c66ab245e53": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "0c957774464c2b9b220db3cca1bd5e4ffa7be3dabba231907767553a0ada4cf6",
+      "proposal_signature": "7363eac7fc67421490cf860219a19c45dea89fe040cf9d43638d72bdec2486cb",
+      "objects": [
+        {
+          "transcription": "36C",
+          "points": [
+            [
+              50.47878646850586,
+              10.187743186950684
+            ],
+            [
+              161.4256134033203,
+              4.438700199127197
+            ],
+            [
+              164.16839599609375,
+              60.157493591308594
+            ],
+            [
+              53.22156524658203,
+              65.90653991699219
+            ]
+          ]
+        },
+        {
+          "transcription": "15089",
+          "points": [
+            [
+              19.809036254882812,
+              70.33146667480469
+            ],
+            [
+              199.2397918701172,
+              64.48133087158203
+            ],
+            [
+              200.6715545654297,
+              104.2198715209961
+            ],
+            [
+              21.240793228149414,
+              110.07000732421875
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410505+00:00"
+    },
+    "6dae6387eb9a332ddd67ac02": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "8f92a94714902b01372e79395f538b7ca00c4b207587cf34d7b1b386de02125b",
+      "proposal_signature": "ee59751f12c12bb1df8d886af534443e75e0be9c81a2260afa3da136a984df5c",
+      "objects": [
+        {
+          "transcription": "36N",
+          "points": [
+            [
+              13.295867919921875,
+              6.931392192840576
+            ],
+            [
+              45.25309753417969,
+              4.693896770477295
+            ],
+            [
+              46.576812744140625,
+              25.011320114135742
+            ],
+            [
+              14.668878555297852,
+              28.00557518005371
+            ]
+          ]
+        },
+        {
+          "transcription": "1421",
+          "points": [
+            [
+              14.074508666992188,
+              28.47064971923828
+            ],
+            [
+              43.78429412841797,
+              25.584060668945312
+            ],
+            [
+              47.58664321899414,
+              46.22134017944336
+            ],
+            [
+              17.97373390197754,
+              49.633731842041016
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410512+00:00"
+    },
+    "6cb7ab04e9f83d1ae51ebe8b": {
+      "action": "exclude",
+      "reason": "Box dòng dưới cắt mất chữ số cuối 5",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "1cc9bd244bba7abc0d89785cbec64e94ce895971c46a15f1d9cb2c4f893c8a01",
+      "proposal_signature": "3e4cdd6489cea1a6e8a150558ed2f960553bc11da43149a50007a99102135f6c",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410518+00:00"
+    },
+    "7565acfdf5a7654f8e5de20f": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "c3a22b2c562a9cda09165d53957e89d5b38e50e88e10f8632ff7cdaec5bf541d",
+      "proposal_signature": "390461c588c0073e983c421f0879983010f65c65c130224173768d7b2687b6ee",
+      "objects": [
+        {
+          "transcription": "37B",
+          "points": [
+            [
+              17.065027236938477,
+              6.1858930587768555
+            ],
+            [
+              46.26959991455078,
+              11.192327499389648
+            ],
+            [
+              41.64777374267578,
+              33.43627166748047
+            ],
+            [
+              12.443199157714844,
+              28.42983627319336
+            ]
+          ]
+        },
+        {
+          "transcription": "01978",
+          "points": [
+            [
+              5.1694135665893555,
+              28.1514949798584
+            ],
+            [
+              56.0,
+              38.3602180480957
+            ],
+            [
+              50.71804428100586,
+              60.399131774902344
+            ],
+            [
+              0.0,
+              50.19041442871094
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410525+00:00"
+    },
+    "3dc68751a75ccde74c367427": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "0b26af965d1b8715f4a2cc93bfd5e86f3ed0d854204a8efe1e7b1716b9d88aa3",
+      "proposal_signature": "e437f0930cee42bfeff9db8a0364a5988e9a47f4abc1358dbcaec0adeaef7aa9",
+      "objects": [
+        {
+          "transcription": "36C",
+          "points": [
+            [
+              79.22626495361328,
+              15.708379745483398
+            ],
+            [
+              233.47537231445312,
+              23.242053985595703
+            ],
+            [
+              231.2310333251953,
+              78.04306030273438
+            ],
+            [
+              76.98194122314453,
+              70.50939178466797
+            ]
+          ]
+        },
+        {
+          "transcription": "19023",
+          "points": [
+            [
+              38.721744537353516,
+              73.91680145263672
+            ],
+            [
+              270.6625671386719,
+              81.28421783447266
+            ],
+            [
+              269.4179382324219,
+              122.91603088378906
+            ],
+            [
+              37.47710037231445,
+              115.54862213134766
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410531+00:00"
+    },
+    "ec957aec4941c5dc6009ea04": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "94020b9ef1e137bd5be92a6fccc7461ddb4204de166664a82a2bb5f773c99811",
+      "proposal_signature": "8a9fced662362357a609f1104442dee81ac3b17f3de2990558a74838ab0a9a81",
+      "objects": [
+        {
+          "transcription": "21B1",
+          "points": [
+            [
+              33.18964385986328,
+              6.400193214416504
+            ],
+            [
+              109.32913208007812,
+              9.471324920654297
+            ],
+            [
+              107.87556457519531,
+              46.72169494628906
+            ],
+            [
+              31.736087799072266,
+              43.65055847167969
+            ]
+          ]
+        },
+        {
+          "transcription": "20429",
+          "points": [
+            [
+              11.908699989318848,
+              43.52667999267578
+            ],
+            [
+              107.91313934326172,
+              50.335262298583984
+            ],
+            [
+              105.29492950439453,
+              87.815185546875
+            ],
+            [
+              9.290491104125977,
+              81.00660705566406
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410537+00:00"
+    },
+    "7b8b9c1bb7f63e84321223fb": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "f3d91254b31b3e738825d82af40e6a2a06756f29d233ceb8565644ac7e812c5d",
+      "proposal_signature": "f00b9cd85bcdd5bc7f3b0134c1f3c4a692aa06a12d4a560978a7d67af0d3b297",
+      "objects": [
+        {
+          "transcription": "29Z6",
+          "points": [
+            [
+              26.760887145996094,
+              5.169301986694336
+            ],
+            [
+              80.93470001220703,
+              18.21541976928711
+            ],
+            [
+              72.56855010986328,
+              44.30989456176758
+            ],
+            [
+              18.741474151611328,
+              30.182323455810547
+            ]
+          ]
+        },
+        {
+          "transcription": "7194",
+          "points": [
+            [
+              19.7620906829834,
+              31.0810489654541
+            ],
+            [
+              71.81143188476562,
+              46.29579162597656
+            ],
+            [
+              65.44841766357422,
+              72.94286346435547
+            ],
+            [
+              13.288583755493164,
+              58.19084167480469
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410544+00:00"
+    },
+    "bd2bc12415e3aad0e1ee413d": {
+      "action": "exclude",
+      "reason": "Đã đối chiếu chữ; crop không qua kiểm nét độc lập, loại bảo thủ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "2e7ae8aebecf4fa540ea02640b68357b1043182e44a5c6ff1e154033885425fc",
+      "proposal_signature": "3c86a6bd5d41977ddaba9bdb7d13a26eed66f9a4fed0d28008fae6ffd3f3aaaf",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410548+00:00"
+    },
+    "071f6ef5c8ba3047bf502ef3": {
+      "action": "exclude",
+      "reason": "Đã đối chiếu chữ; crop không qua kiểm nét độc lập, loại bảo thủ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "3385e1bb806ed4db38a6829fa1a08edbe93216c3537205506b8026796d006f6e",
+      "proposal_signature": "49aca215567f2594c8c03554c2e45e4a7eaa12c27658f1b4a173b580b6323c22",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410552+00:00"
+    },
+    "666d073acc480c213835429b": {
+      "action": "exclude",
+      "reason": "Lóa sáng và nhòe nét, loại bảo thủ",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "632ccc1cd5bd5cffcbf95cb41ce688cdab664ff54f985e7adbd563ad7c713007",
+      "proposal_signature": "b5c9a8d4b4458d54f6600f72dfa485e4b63bc96d7b48444ae152f7980d699756",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410557+00:00"
+    },
+    "b41488140ca38f7671c335f3": {
+      "action": "exclude",
+      "reason": "Dòng trên quá sát mép ảnh và có nguy cơ thiếu nét ký tự đầu",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "ec8486f405961e48e60934fbba49220f36c829f2817631df600b7fa31cc8a86d",
+      "proposal_signature": "c8e7593e294c8c3d18f1b50462b474a5559f3440b6a9639f3fea476ebce01e6f",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410562+00:00"
+    },
+    "9895014df95fa888134d2bab": {
+      "action": "exclude",
+      "reason": "Ảnh trắng lóa, không đủ rõ để xác nhận đầy đủ nét chữ",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "2b9ddec184019db0872355580eabffa98fbe37e382a1dbfbd2b54017fe8a821a",
+      "proposal_signature": "97a295563da48bb2a66d61fb5a914d8c9c6c401276eb2416b040717ab1298877",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410567+00:00"
+    },
+    "ed15ec58570c30d7c5769010": {
+      "action": "exclude",
+      "reason": "Chữ số cuối trên ảnh giống 3 thay vì nhãn 9; loại vì nhãn không chắc chắn",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "4c277249cf0081474588aaf525ef4a1fd4c3662b0a2caa21c4ea018f7d839964",
+      "proposal_signature": "978eb36088d4c88e29e17760ce97c24d19dbb451d308dd21f62743658c47f40b",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410572+00:00"
+    },
+    "527a9658a0b693658f2c5a61": {
+      "action": "exclude",
+      "reason": "Dòng dưới nhòe và sát mép, không bảo đảm đủ nét",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "4a76679bdd1e5bfff77109f46d7c4c54d1f5d6458aacfa03438a0b49f1302c8b",
+      "proposal_signature": "a47ee6d67f9e1fbae438a9bb95c9ef09d215f39472289627569250ff66bc366f",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410576+00:00"
+    },
+    "64011a79947f42d9e069092a": {
+      "action": "exclude",
+      "reason": "Đã đối chiếu chữ; crop không qua kiểm nét độc lập, loại bảo thủ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "47521cc2d9e3460e4f692a761d8797071ff4a31a4265e487dae4b02373d6a6ee",
+      "proposal_signature": "27027690b7194d83648e7716eb65becaacb5a54b4005b8a497be97171052d913",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410580+00:00"
+    },
+    "c06c6f010660df38b1dbb7c1": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "8f8cbc22acaa132aa607351499cc33aa2d1d8f51da01a1a8f13c7e4d8ebd0af7",
+      "proposal_signature": "6afdb1bebc6389be67e98aa2d3a949925aeb5c0d96fe68f83bc971158b9f22ed",
+      "objects": [
+        {
+          "transcription": "29G1",
+          "points": [
+            [
+              41.51580047607422,
+              11.207401275634766
+            ],
+            [
+              112.41914367675781,
+              39.128719329833984
+            ],
+            [
+              99.36116790771484,
+              75.61024475097656
+            ],
+            [
+              28.968463897705078,
+              46.26225662231445
+            ]
+          ]
+        },
+        {
+          "transcription": "43487",
+          "points": [
+            [
+              19.740440368652344,
+              46.10008239746094
+            ],
+            [
+              106.29917907714844,
+              81.81637573242188
+            ],
+            [
+              91.049560546875,
+              118.17169189453125
+            ],
+            [
+              5.633293151855469,
+              79.73176574707031
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410586+00:00"
+    },
+    "9a1e647ce1e1a3e32f15a45b": {
+      "action": "exclude",
+      "reason": "Crop dòng dưới quá sát cạnh trái ký tự đầu, loại bảo thủ",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "12785123f2e652f2d0df8592969afa92ca19c92e7d0797ac12b70f5e97ba1ff0",
+      "proposal_signature": "c9c4ab47c24c1aeeea31e2c5b30c4aa668e6786a4006af41da78a15a82170c58",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410591+00:00"
+    },
+    "cf2f0a09c10ae9388add4a67": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC; nhãn khớp, không thấy mất nét; qua kiểm nét độc lập.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "3c97a3b948933799b2fe98136723131dcbbe3849f91460e918d42cdc3b2de0b3",
+      "proposal_signature": "90f80d0105430f7bca87f891667240e88a50c1be050427f8ce4170c8699d9220",
+      "objects": [
+        {
+          "transcription": "29M1",
+          "points": [
+            [
+              15.187243461608887,
+              22.55256462097168
+            ],
+            [
+              77.57955932617188,
+              12.294756889343262
+            ],
+            [
+              82.75502014160156,
+              44.2412109375
+            ],
+            [
+              20.362707138061523,
+              54.499019622802734
+            ]
+          ]
+        },
+        {
+          "transcription": "55900",
+          "points": [
+            [
+              19.476280212402344,
+              56.57149124145508
+            ],
+            [
+              95.97578430175781,
+              44.43244171142578
+            ],
+            [
+              101.43250274658203,
+              79.60908508300781
+            ],
+            [
+              24.93300437927246,
+              91.74813079833984
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:35:58.410597+00:00"
+    },
+    "cd22e08a322a82b09096c287": {
+      "action": "exclude",
+      "reason": "Dòng dưới mờ nhòe, không đủ chắc chắn để giữ",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "4694653192bb305e307c8b1a0c1253ef57212207a379f78445348fdb53900871",
+      "proposal_signature": "972c7efb87832ab633a9dadfba8e7683e91435b0407e6883325862afbd232690",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410601+00:00"
+    },
+    "fb6890b450c851fe34735694": {
+      "action": "exclude",
+      "reason": "Đã đối chiếu chữ; crop không qua kiểm nét độc lập, loại bảo thủ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "a2be109d1fe7f02f816648ea8312af6ad1f92b19a7e4ddbe447d3052480067ec",
+      "proposal_signature": "436f2fc9e0d37cf42bb7e9b55130b29272f0c877127c6f7a7759ec71ba7971e0",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410605+00:00"
+    },
+    "e05c5d11d56181b2c72a1cf9": {
+      "action": "exclude",
+      "reason": "Đã đối chiếu chữ; crop không qua kiểm nét độc lập, loại bảo thủ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "e8360ac0555c0d94f942c9de98f453a7aa5909cea6061490a9df302a20b1906c",
+      "proposal_signature": "7dfb3ff091107b06add2910eacf5c1ae9fff3328e1f54513878dac857963398e",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:35:58.410609+00:00"
+    },
+    "4b4c0dbc67d48da97b951472": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "3f1d743d333b79f8cdc19de4148e4ea6b5220bb2f2bf435c0291aac854173655",
+      "proposal_signature": "396fdf497cab9e3075f576beb526e32f9fdd643328c0d195bf32a126aa90d783",
+      "objects": [
+        {
+          "transcription": "36A42579",
+          "points": [
+            [
+              3.2905526161193848,
+              12.78941535949707
+            ],
+            [
+              344.6098327636719,
+              7.060824871063232
+            ],
+            [
+              345.44061279296875,
+              63.40829086303711
+            ],
+            [
+              4.121356010437012,
+              69.13687896728516
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051195+00:00"
+    },
+    "50d94710ab2e97fcf2777cb8": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "6d67563f94f64d0b06cbc858999e3c00822096d268854015234f1f01cb2f006d",
+      "proposal_signature": "4888bd3f44bc972a2cccfd1085fd4746ac710db509fa66e8aded6226e6528441",
+      "objects": [
+        {
+          "transcription": "36A07677",
+          "points": [
+            [
+              8.874231338500977,
+              5.387259006500244
+            ],
+            [
+              360.70489501953125,
+              18.258628845214844
+            ],
+            [
+              359.2018127441406,
+              62.15904998779297
+            ],
+            [
+              7.371150016784668,
+              49.28767776489258
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051228+00:00"
+    },
+    "3c67d2086ae750fd41b01183": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "f15d9218877465599d1481136f46be18cae08d16b83b7bb1af8c45693d32d435",
+      "proposal_signature": "02649cc45529f1d7fdb9b7ce80e2de87106afe7208d2033baf0dba13454524a3",
+      "objects": [
+        {
+          "transcription": "36A43789",
+          "points": [
+            [
+              5.164867401123047,
+              4.304488182067871
+            ],
+            [
+              366.69525146484375,
+              20.90451431274414
+            ],
+            [
+              364.599365234375,
+              60.83571243286133
+            ],
+            [
+              3.069017171859741,
+              44.235687255859375
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051240+00:00"
+    },
+    "06c76c5cd6e81552720adc50": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "34a2d353b4d92dd326f644955f4d0eaf94af9e456152b4d230f88c585fa84e30",
+      "proposal_signature": "b13f1b69ba4c3d119780b48a533cf62d89c1a00c32e20e81f5cecc6b7237bc58",
+      "objects": [
+        {
+          "transcription": "36HC00432",
+          "points": [
+            [
+              27.795446395874023,
+              12.079466819763184
+            ],
+            [
+              447.7139892578125,
+              12.079466819763184
+            ],
+            [
+              447.7139892578125,
+              59.59157943725586
+            ],
+            [
+              27.795446395874023,
+              59.59157943725586
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051249+00:00"
+    },
+    "188f99759d2c76e6ac577dcf": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "fedb1dc41f84f4c013710713db2617fd131f6096c44b9e43e7cd230c2c78f2a0",
+      "proposal_signature": "1488761f018bb1874338f09c5ad44912cda2f8acd73dce8138822636aadd66a9",
+      "objects": [
+        {
+          "transcription": "36A42980",
+          "points": [
+            [
+              8.278944969177246,
+              6.469589710235596
+            ],
+            [
+              446.5528869628906,
+              9.806574821472168
+            ],
+            [
+              446.5528869628906,
+              54.10853958129883
+            ],
+            [
+              8.278944969177246,
+              50.771549224853516
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051256+00:00"
+    },
+    "2dc4fd4f91bd500d6d06393b": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "087523fcd3687677282e6e98f39862a34a8274ae2922a3058e06e049e5783ed6",
+      "proposal_signature": "da15db033e56323ad5e56aba6e9f1d197a33a7547f12d9adcf270e75862a3142",
+      "objects": [
+        {
+          "transcription": "36B03405",
+          "points": [
+            [
+              5.161388397216797,
+              7.107818126678467
+            ],
+            [
+              361.9579772949219,
+              0.0
+            ],
+            [
+              362.0,
+              46.12286376953125
+            ],
+            [
+              6.0036091804504395,
+              54.693992614746094
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051263+00:00"
+    },
+    "1af3b7f333553feb05fd1b34": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "a344e4288857fc74ce2abfddeac83638bee5d141bb649886c9650912dd875ad7",
+      "proposal_signature": "3ad2053d867b5e6faa65fcf5faadcc08f70c281b3cc591052fc24d74b1101a9d",
+      "objects": [
+        {
+          "transcription": "36A40629",
+          "points": [
+            [
+              13.723393440246582,
+              8.633461952209473
+            ],
+            [
+              527.171142578125,
+              8.633461952209473
+            ],
+            [
+              527.171142578125,
+              102.18913269042969
+            ],
+            [
+              13.723393440246582,
+              102.18913269042969
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051270+00:00"
+    },
+    "171de0aa31252b9bcf112b4a": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "c18b89ad10b64301e81059cc43993bf0ed3a1d4fb8fd212b17f8831a6a101261",
+      "proposal_signature": "652b7b74ea8f48548285f77e19ff9802cc86dc7eaf3022d36aa5a59824b8abc9",
+      "objects": [
+        {
+          "transcription": "36A06433",
+          "points": [
+            [
+              2.3582119941711426,
+              7.8954033851623535
+            ],
+            [
+              379.0,
+              5.426883220672607
+            ],
+            [
+              379.0,
+              63.64118194580078
+            ],
+            [
+              2.3582119941711426,
+              66.0
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051277+00:00"
+    },
+    "ebf40dbc870450dfc1aa9f0d": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "1cb15ba9f815c38409432f90b1f1066e8a84c69fc75a87070132337a4d5d82f0",
+      "proposal_signature": "6c7071ce82fc59b5ef43bb5397825f1c294c2bbad187cb8eebea29e1eb1f1705",
+      "objects": [
+        {
+          "transcription": "36A41142",
+          "points": [
+            [
+              17.182992935180664,
+              13.970414161682129
+            ],
+            [
+              397.078369140625,
+              11.49245834350586
+            ],
+            [
+              397.078369140625,
+              66.83600616455078
+            ],
+            [
+              17.182992935180664,
+              69.31396484375
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051284+00:00"
+    },
+    "353e5dbdeb9abf23bd56d8ca": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "b58ecdf2bb9b095083a986e24bf5dd3805c4c7919a6da85dd833f8bc0f8e8069",
+      "proposal_signature": "0d20e695929bc7531e659a086cb93f1be69ccca778392071083daf50c295025b",
+      "objects": [
+        {
+          "transcription": "36A23822",
+          "points": [
+            [
+              4.288448810577393,
+              0.0
+            ],
+            [
+              387.07586669921875,
+              7.005668640136719
+            ],
+            [
+              386.1564025878906,
+              67.3336181640625
+            ],
+            [
+              3.368995189666748,
+              58.0533561706543
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051292+00:00"
+    },
+    "14e9eb87566e2d09a0d4f4fb": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "4db635251fc2a517f558d8b2b9a30f1c2d8629f4de1caf9e866f2683a0329dd5",
+      "proposal_signature": "839ff975cdc6d4c36c7bdc5c91571bff239432b804b3f48340c31d7d45b695a2",
+      "objects": [
+        {
+          "transcription": "36A08300",
+          "points": [
+            [
+              23.75794792175293,
+              7.503247261047363
+            ],
+            [
+              469.3552551269531,
+              13.24180793762207
+            ],
+            [
+              469.3552551269531,
+              63.665550231933594
+            ],
+            [
+              23.75794792175293,
+              57.92698669433594
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051300+00:00"
+    },
+    "3263baa8b14a39a5b3e1a3b2": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "84c99be0410a947633303313377cc38f05971044d6f64687c2140b2e167669d4",
+      "proposal_signature": "21b7e60a923f0b5aabcdd27f2176cb66faf5b4b5c420200020cf8e1866b24efa",
+      "objects": [
+        {
+          "transcription": "36M5321",
+          "points": [
+            [
+              0.07637908309698105,
+              19.33487319946289
+            ],
+            [
+              408.51483154296875,
+              13.942300796508789
+            ],
+            [
+              409.5212097167969,
+              85.64048767089844
+            ],
+            [
+              1.082770586013794,
+              91.03306579589844
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051307+00:00"
+    },
+    "d42a1bb6e71286585b8e176d": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "2fb17e1ee5d6d86f01d8222e07c6905138a5127c563d068db32e9eb329753d83",
+      "proposal_signature": "51014e69a3b6bab8ac12f29508b2d748d00b08b43aa39022dea70c6b505715c0",
+      "objects": [
+        {
+          "transcription": "36A15480",
+          "points": [
+            [
+              5.818486213684082,
+              9.437896728515625
+            ],
+            [
+              396.6320495605469,
+              4.309301376342773
+            ],
+            [
+              397.53961181640625,
+              64.44146728515625
+            ],
+            [
+              6.726040363311768,
+              69.570068359375
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051315+00:00"
+    },
+    "6db33e34928d6db1154bc9a1": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "b35e862debbc73d609a1cd0762d92cd6b1e0c794a5162bbd7a8308484906cb23",
+      "proposal_signature": "76b8ddce8e8f03debcee4ac7d8d86488c2cb69504781b44d0540a4a0aacc6898",
+      "objects": [
+        {
+          "transcription": "36C02052",
+          "points": [
+            [
+              4.541599750518799,
+              6.416936874389648
+            ],
+            [
+              354.90728759765625,
+              0.27352219820022583
+            ],
+            [
+              355.83502197265625,
+              52.540306091308594
+            ],
+            [
+              5.4693403244018555,
+              58.68372344970703
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051320+00:00"
+    },
+    "c2abf087766fd338fc4730a5": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "6dbe6c11926e579456b84bc7d783536c55495a81f21a134e87f3357ea92dbd4f",
+      "proposal_signature": "ef5e386fe473a86419a3377e45d589bc855497fba0f2dd527b493d3d9d627739",
+      "objects": [
+        {
+          "transcription": "36A42443",
+          "points": [
+            [
+              7.14260196685791,
+              2.2806921005249023
+            ],
+            [
+              105.0,
+              28.710113525390625
+            ],
+            [
+              99.60352325439453,
+              51.51597213745117
+            ],
+            [
+              1.0728009939193726,
+              25.086551666259766
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051330+00:00"
+    },
+    "cb62d2f8cbb4ac1e412e4848": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "b577d2702a1ce59caed1471fc4e0b52e358ffe6515123e2032420aa8e4988fdc",
+      "proposal_signature": "782a1ce2aba81456c88f3ace5044812a586193b8c5ad7fe77adca9b968e11aef",
+      "objects": [
+        {
+          "transcription": "36C00630",
+          "points": [
+            [
+              19.463106155395508,
+              1.8715364933013916
+            ],
+            [
+              537.1458740234375,
+              20.064794540405273
+            ],
+            [
+              534.6478881835938,
+              94.52204132080078
+            ],
+            [
+              16.965059280395508,
+              76.32878112792969
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051337+00:00"
+    },
+    "32c3faad3d058b13c3b82d62": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "9d49b78dd81c378df882fbec3c3cb7845d9f436fa7f242f16cba488fc057c013",
+      "proposal_signature": "70f1cdd3b531cfd69d3187290909368bd2bbc6b7af8a7a8f18862a6e965dda41",
+      "objects": [
+        {
+          "transcription": "36A",
+          "points": [
+            [
+              12.96290111541748,
+              11.857193946838379
+            ],
+            [
+              45.626434326171875,
+              5.09527063369751
+            ],
+            [
+              50.833377838134766,
+              30.64562225341797
+            ],
+            [
+              18.169843673706055,
+              37.40754318237305
+            ]
+          ]
+        },
+        {
+          "transcription": "28549",
+          "points": [
+            [
+              5.799113750457764,
+              43.28312683105469
+            ],
+            [
+              63.28535079956055,
+              29.386661529541016
+            ],
+            [
+              69.77945709228516,
+              55.73776626586914
+            ],
+            [
+              12.293224334716797,
+              69.63423156738281
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051345+00:00"
+    },
+    "c6be620762b5fb5c7db93027": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "beb6b82572fabf14cc3dee4489d0eccf01c7c66610e139d643feb7ffd7762145",
+      "proposal_signature": "7ce1e5a73dffd485c21f1187f718f328a2ddcbe9a76859ea6e6a98f7fb7a6880",
+      "objects": [
+        {
+          "transcription": "36A",
+          "points": [
+            [
+              18.654647827148438,
+              10.295563697814941
+            ],
+            [
+              53.91794204711914,
+              5.377676963806152
+            ],
+            [
+              57.450130462646484,
+              31.491817474365234
+            ],
+            [
+              22.18684196472168,
+              36.40970230102539
+            ]
+          ]
+        },
+        {
+          "transcription": "28013",
+          "points": [
+            [
+              3.900692939758301,
+              41.8994255065918
+            ],
+            [
+              69.95618438720703,
+              31.019214630126953
+            ],
+            [
+              74.3979721069336,
+              57.93239974975586
+            ],
+            [
+              8.342479705810547,
+              68.81261444091797
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051353+00:00"
+    },
+    "80254e135ebcbe048a2e1f88": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "7d6dd23c27074dc8104d4b73e1039797bcb378fd0c4aa9585d1902286a403716",
+      "proposal_signature": "1647080875fcc8085aa3e94e70881c10090f058c9aba32242176a27c4983ae0f",
+      "objects": [
+        {
+          "transcription": "30A",
+          "points": [
+            [
+              12.287335395812988,
+              7.627597332000732
+            ],
+            [
+              39.79494857788086,
+              4.116477012634277
+            ],
+            [
+              42.46717834472656,
+              26.763586044311523
+            ],
+            [
+              14.959558486938477,
+              30.274707794189453
+            ]
+          ]
+        },
+        {
+          "transcription": "10755",
+          "points": [
+            [
+              5.216912269592285,
+              34.95298385620117
+            ],
+            [
+              53.3248176574707,
+              25.747013092041016
+            ],
+            [
+              57.25455856323242,
+              48.274375915527344
+            ],
+            [
+              9.146652221679688,
+              57.4803466796875
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051362+00:00"
+    },
+    "27a9c31fa218b0df8f9b88a2": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "5477ecbbe0ba64ad562426923077a7c3fd9c8414b5da0df9f854760d01aac26f",
+      "proposal_signature": "36bb5ecaa3ae0fab119d25de151407157927ebd619e31e98cd0a4e0f5d9f3575",
+      "objects": [
+        {
+          "transcription": "36C",
+          "points": [
+            [
+              56.88219451904297,
+              0.13336914777755737
+            ],
+            [
+              172.27476501464844,
+              3.6979269981384277
+            ],
+            [
+              170.5686798095703,
+              62.60752868652344
+            ],
+            [
+              55.17610168457031,
+              59.04296875
+            ]
+          ]
+        },
+        {
+          "transcription": "29758",
+          "points": [
+            [
+              16.008668899536133,
+              64.63801574707031
+            ],
+            [
+              210.8744659423828,
+              70.00837707519531
+            ],
+            [
+              209.16156005859375,
+              122.77278900146484
+            ],
+            [
+              14.295757293701172,
+              117.40243530273438
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051372+00:00"
+    },
+    "bafb934940922345d3f5c0cc": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "85eb51cfce93ebcfe9d5b7cb6dadad3ea7eb9d81d30f9c1da60c380d179f47be",
+      "proposal_signature": "1ee11af523f65413900a2c5ce3402d590e99d54f11252712d5a42c749322e48f",
+      "objects": [
+        {
+          "transcription": "36A",
+          "points": [
+            [
+              13.225443840026855,
+              4.866621971130371
+            ],
+            [
+              42.48381042480469,
+              1.9651727676391602
+            ],
+            [
+              44.843116760253906,
+              26.342947006225586
+            ],
+            [
+              15.584752082824707,
+              29.244394302368164
+            ]
+          ]
+        },
+        {
+          "transcription": "07965",
+          "points": [
+            [
+              3.297311305999756,
+              33.81488800048828
+            ],
+            [
+              54.72537612915039,
+              24.797334671020508
+            ],
+            [
+              58.458194732666016,
+              47.93915557861328
+            ],
+            [
+              7.030128002166748,
+              56.95671081542969
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051383+00:00"
+    },
+    "f5ff53102166318354451a3a": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "8510f0023d82d07bd613c5a96fb7c825fc6b08290d85023f54c39f0b74156c2d",
+      "proposal_signature": "52bf563374a7ac664530bb7ead606ca5c7eac984fead312ba2085d551df2b646",
+      "objects": [
+        {
+          "transcription": "36HC",
+          "points": [
+            [
+              28.189645767211914,
+              1.9991008043289185
+            ],
+            [
+              180.9154052734375,
+              11.22910213470459
+            ],
+            [
+              178.18338012695312,
+              56.05832290649414
+            ],
+            [
+              25.45762062072754,
+              46.82832336425781
+            ]
+          ]
+        },
+        {
+          "transcription": "00335",
+          "points": [
+            [
+              12.487588882446289,
+              49.20032501220703
+            ],
+            [
+              202.72230529785156,
+              61.872554779052734
+            ],
+            [
+              200.17405700683594,
+              99.26692199707031
+            ],
+            [
+              9.93934154510498,
+              86.59469604492188
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051395+00:00"
+    },
+    "26e7d2a518874d9660700964": {
+      "action": "exclude",
+      "reason": "Crop dòng trên còn lấy một phần ký hiệu phía trên số 3; loại bảo thủ",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "5413ddac72ba3a5b5646d7d483d85ffb48058623aa8d923211dd76ca7028cc88",
+      "proposal_signature": "82daa1cab852d146e3f974790bb264d1e2633259bf41dc0181406a5a9d3a9751",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:37:50.051404+00:00"
+    },
+    "f129f04b2e42cb95d13d4900": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "bd028c59a19b6cba779efba51ef51624493e089290d19dd9bded03038bc706d1",
+      "proposal_signature": "ae0cdda9a2d148b2527ac9923133a4187f3d97714cb47d9db35dd7dc5aacbb78",
+      "objects": [
+        {
+          "transcription": "36A",
+          "points": [
+            [
+              17.11114501953125,
+              3.8211748600006104
+            ],
+            [
+              41.97844696044922,
+              10.6859769821167
+            ],
+            [
+              36.06222152709961,
+              31.13639259338379
+            ],
+            [
+              11.194921493530273,
+              24.271591186523438
+            ]
+          ]
+        },
+        {
+          "transcription": "43740",
+          "points": [
+            [
+              6.204927921295166,
+              23.605060577392578
+            ],
+            [
+              48.543941497802734,
+              36.90520095825195
+            ],
+            [
+              42.28437042236328,
+              55.9066047668457
+            ],
+            [
+              0.0,
+              42.60646438598633
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051414+00:00"
+    },
+    "fbd1f1efc7c4e1b1472787f0": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "ee7a619b1339722eb64a1db88a17c0c46e4e29825db866159cdc5e69434787b3",
+      "proposal_signature": "760458f6dd39f28b1157a2412231519214b976c0e489f36bbceb9d8d0d5a352c",
+      "objects": [
+        {
+          "transcription": "36A",
+          "points": [
+            [
+              18.214588165283203,
+              9.083816528320312
+            ],
+            [
+              45.00138473510742,
+              13.728442192077637
+            ],
+            [
+              41.465938568115234,
+              35.656978607177734
+            ],
+            [
+              14.679139137268066,
+              31.012353897094727
+            ]
+          ]
+        },
+        {
+          "transcription": "42914",
+          "points": [
+            [
+              6.7885966300964355,
+              29.773632049560547
+            ],
+            [
+              54.16263198852539,
+              41.45657730102539
+            ],
+            [
+              49.34776306152344,
+              62.42951583862305
+            ],
+            [
+              1.973728895187378,
+              50.7465705871582
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051423+00:00"
+    },
+    "10257def49afe3b5ae16aba0": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "1bfa7caed36eb06855d5143940ab2d4d9f2287e955438bc1216843c746fc5f2b",
+      "proposal_signature": "4013056ecb2e4357fec83511a41a90803c744c15d6aaf9c3f39078368acf436f",
+      "objects": [
+        {
+          "transcription": "36A",
+          "points": [
+            [
+              12.726801872253418,
+              7.792682647705078
+            ],
+            [
+              37.031558990478516,
+              1.8324198722839355
+            ],
+            [
+              41.08068084716797,
+              22.21613883972168
+            ],
+            [
+              16.775920867919922,
+              28.176403045654297
+            ]
+          ]
+        },
+        {
+          "transcription": "39941",
+          "points": [
+            [
+              5.901239395141602,
+              34.785213470458984
+            ],
+            [
+              48.81759262084961,
+              19.5734920501709
+            ],
+            [
+              54.627742767333984,
+              39.154197692871094
+            ],
+            [
+              11.711387634277344,
+              54.36592102050781
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051430+00:00"
+    },
+    "d49201f4e0c9fcbf1eadc8d2": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "adc1e8a038088747860348e58f28759ba53203a5072a5ac0f916bf6938734222",
+      "proposal_signature": "73ac95dcab8a2a973026850eb5ddf378c1e180135c3d1bd3d59e6fcb637f5227",
+      "objects": [
+        {
+          "transcription": "89A",
+          "points": [
+            [
+              14.477386474609375,
+              2.322392702102661
+            ],
+            [
+              39.62356948852539,
+              7.164083003997803
+            ],
+            [
+              35.5716438293457,
+              27.6494197845459
+            ],
+            [
+              10.425459861755371,
+              22.80773162841797
+            ]
+          ]
+        },
+        {
+          "transcription": "18042",
+          "points": [
+            [
+              4.125194072723389,
+              22.583383560180664
+            ],
+            [
+              47.66363525390625,
+              32.60572052001953
+            ],
+            [
+              42.7803955078125,
+              53.34668731689453
+            ],
+            [
+              0.0,
+              43.32434844970703
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051437+00:00"
+    },
+    "f6e5ec20293fb7c4ef419d30": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "8ece0c37d7520b557a1a48cbf3d39a4927a7b410af51668ed076ada56f8471b5",
+      "proposal_signature": "b0c29178d50b355bd2ac32b1f2e2252e4bacb3b71dff0d7281eb4a50115faecd",
+      "objects": [
+        {
+          "transcription": "36C",
+          "points": [
+            [
+              13.189510345458984,
+              3.056006669998169
+            ],
+            [
+              32.48827362060547,
+              4.8793625831604
+            ],
+            [
+              30.799560546875,
+              20.204227447509766
+            ],
+            [
+              11.500799179077148,
+              18.380870819091797
+            ]
+          ]
+        },
+        {
+          "transcription": "20693",
+          "points": [
+            [
+              4.416320323944092,
+              18.742273330688477
+            ],
+            [
+              39.49760437011719,
+              22.85681915283203
+            ],
+            [
+              37.624263763427734,
+              38.08350372314453
+            ],
+            [
+              2.5429818630218506,
+              33.96895980834961
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051444+00:00"
+    },
+    "53f6958b0b2706749809f106": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "5724eb699d880466f2f203a39f6b7f5cd3713d595c284625ae9a49888163d7af",
+      "proposal_signature": "a54addd1c93759cea10cf1f96932db4617e0cd907def64c46a01adf0b71df54f",
+      "objects": [
+        {
+          "transcription": "36A",
+          "points": [
+            [
+              21.324535369873047,
+              5.286439418792725
+            ],
+            [
+              46.53339767456055,
+              9.484787940979004
+            ],
+            [
+              41.76038360595703,
+              35.967857360839844
+            ],
+            [
+              16.5515193939209,
+              31.769508361816406
+            ]
+          ]
+        },
+        {
+          "transcription": "40604",
+          "points": [
+            [
+              10.215155601501465,
+              30.15349006652832
+            ],
+            [
+              54.475162506103516,
+              43.30207443237305
+            ],
+            [
+              46.57135772705078,
+              68.15728759765625
+            ],
+            [
+              2.311352491378784,
+              55.00870132446289
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051451+00:00"
+    },
+    "24cc34c3eabed44772e78bc6": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "71da9e844f2df6349f69637c15907d03dc7b8704d58a2f19bcbe2781cafb1b23",
+      "proposal_signature": "7534417e4db4cb473624d1e409cae508ab4a7a13b18ead22e017222f2fd8465a",
+      "objects": [
+        {
+          "transcription": "36C",
+          "points": [
+            [
+              38.07313537597656,
+              13.00119400024414
+            ],
+            [
+              128.17636108398438,
+              11.558740615844727
+            ],
+            [
+              128.92559814453125,
+              59.91138458251953
+            ],
+            [
+              38.82237243652344,
+              61.35383987426758
+            ]
+          ]
+        },
+        {
+          "transcription": "29929",
+          "points": [
+            [
+              6.334741592407227,
+              67.85369873046875
+            ],
+            [
+              163.293212890625,
+              63.675086975097656
+            ],
+            [
+              164.77423095703125,
+              110.35369873046875
+            ],
+            [
+              7.815776824951172,
+              114.53230285644531
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051461+00:00"
+    },
+    "70765cfbcd2fb66993c4a21a": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "0b6d251f69a97f776a11d84a35dffcdd64fdf2c743aefce65d676de7f516d697",
+      "proposal_signature": "fadcc59bc5f51cdea4d5188c84a1c87df761a99f818afc1e1a3a07f9f0c0226b",
+      "objects": [
+        {
+          "transcription": "35A",
+          "points": [
+            [
+              11.208762168884277,
+              9.374565124511719
+            ],
+            [
+              41.272850036621094,
+              4.796988487243652
+            ],
+            [
+              45.69255065917969,
+              30.196399688720703
+            ],
+            [
+              15.628460884094238,
+              34.77397537231445
+            ]
+          ]
+        },
+        {
+          "transcription": "01740",
+          "points": [
+            [
+              0.6056403517723083,
+              41.491363525390625
+            ],
+            [
+              56.65123748779297,
+              28.527191162109375
+            ],
+            [
+              63.0,
+              52.60163116455078
+            ],
+            [
+              7.153719902038574,
+              65.56580352783203
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051472+00:00"
+    },
+    "775ca5af551b8725c58b444f": {
+      "action": "exclude",
+      "reason": "REC dòng dưới quá sát mép trái nét ký tự đầu; không giữ mẫu còn nghi ngờ",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "0696de0c7239b16c637e770998d3d4b566bb6a267fe184f934d7536b0612981b",
+      "proposal_signature": "9258e2406ac62494772f940fb8b3ee2356c64ca5cbc780faa7a605a240add266",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:37:50.051480+00:00"
+    },
+    "61dadbaa58fcdbfe35fa7b30": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "b8fec514ffeca91af4d6c599c0e09fa08c15ad376c58123ef766baf8ce232749",
+      "proposal_signature": "c2b03ebb201f5bafea4b8c58e61e64d86688f01ee7f0ea6fe8c4a5340b0a2dc3",
+      "objects": [
+        {
+          "transcription": "98AA",
+          "points": [
+            [
+              23.121570587158203,
+              24.041404724121094
+            ],
+            [
+              118.10968780517578,
+              4.499399662017822
+            ],
+            [
+              127.60861206054688,
+              52.73428726196289
+            ],
+            [
+              32.62049865722656,
+              72.27629089355469
+            ]
+          ]
+        },
+        {
+          "transcription": "03704",
+          "points": [
+            [
+              24.30247688293457,
+              79.7716293334961
+            ],
+            [
+              143.2946014404297,
+              51.911407470703125
+            ],
+            [
+              154.42434692382812,
+              101.51115417480469
+            ],
+            [
+              35.43220520019531,
+              129.37136840820312
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051491+00:00"
+    },
+    "ff5fd1922ea12c4dfd7f5a86": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "1d67e4c886d32b32c38a94a118fb5689a42e9245315c733a8879e72a908a2917",
+      "proposal_signature": "b7ab6de2de0386b75627298993ad9b2dc07f17dd7d321cf7ac049a2a644bd4c8",
+      "objects": [
+        {
+          "transcription": "29H1",
+          "points": [
+            [
+              7.31746244430542,
+              21.872665405273438
+            ],
+            [
+              83.17420959472656,
+              6.477597713470459
+            ],
+            [
+              90.79438781738281,
+              45.240631103515625
+            ],
+            [
+              14.93764877319336,
+              60.63569641113281
+            ]
+          ]
+        },
+        {
+          "transcription": "42711",
+          "points": [
+            [
+              10.278701782226562,
+              67.62478637695312
+            ],
+            [
+              102.00525665283203,
+              46.983551025390625
+            ],
+            [
+              110.65193939208984,
+              86.51654052734375
+            ],
+            [
+              18.925386428833008,
+              107.15778350830078
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051502+00:00"
+    },
+    "0d8c519cb2d121fe3cd36130": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "6f85129aa2b046a12ab28cf2122da44dff0b17317c1c77ec0ddc4dfa4a2a51c3",
+      "proposal_signature": "470e5fe969a97a71ee16cffbf8d0985800f79b63c235b4cbb0e50639f2a3c822",
+      "objects": [
+        {
+          "transcription": "29M1",
+          "points": [
+            [
+              40.05712890625,
+              7.127418041229248
+            ],
+            [
+              114.88990783691406,
+              36.53282928466797
+            ],
+            [
+              100.58201599121094,
+              71.03307342529297
+            ],
+            [
+              25.749235153198242,
+              41.627662658691406
+            ]
+          ]
+        },
+        {
+          "transcription": "19166",
+          "points": [
+            [
+              19.472503662109375,
+              41.499351501464844
+            ],
+            [
+              110.33088684082031,
+              78.3178482055664
+            ],
+            [
+              95.45686340332031,
+              112.65046691894531
+            ],
+            [
+              4.598487854003906,
+              75.83196258544922
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051513+00:00"
+    },
+    "a5576fa6d1b99ea56aa6b5d9": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "38a981ff913bfd20bf741ce1ed7f50d5fa8f6b108691322ba1123751446357f1",
+      "proposal_signature": "b92f84a61f779a059f131e69c2238bb701f24639cff01c3158f0691ee065dc33",
+      "objects": [
+        {
+          "transcription": "29G1",
+          "points": [
+            [
+              21.38698959350586,
+              20.4733943939209
+            ],
+            [
+              106.54874420166016,
+              7.883220672607422
+            ],
+            [
+              112.53522491455078,
+              47.317962646484375
+            ],
+            [
+              27.373472213745117,
+              59.908138275146484
+            ]
+          ]
+        },
+        {
+          "transcription": "52870",
+          "points": [
+            [
+              20.430784225463867,
+              65.6192855834961
+            ],
+            [
+              124.6449203491211,
+              48.03605270385742
+            ],
+            [
+              131.34263610839844,
+              87.1070327758789
+            ],
+            [
+              27.128496170043945,
+              104.69025421142578
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051524+00:00"
+    },
+    "7e5e50e5110de0226ce7dda4": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "24cf5d36e9dd732d4818ff4a9f91968c6e8617e45b5849b9dc45fef423806eeb",
+      "proposal_signature": "5c6cd620deea8bfcf48abd61a035cf395609e4c3e66e2901aa655928e337b91e",
+      "objects": [
+        {
+          "transcription": "29K1",
+          "points": [
+            [
+              30.79286766052246,
+              5.076523780822754
+            ],
+            [
+              101.52933502197266,
+              19.332128524780273
+            ],
+            [
+              94.97453308105469,
+              51.85561752319336
+            ],
+            [
+              24.238056182861328,
+              37.60000991821289
+            ]
+          ]
+        },
+        {
+          "transcription": "56364",
+          "points": [
+            [
+              14.95559310913086,
+              38.60260772705078
+            ],
+            [
+              98.0124282836914,
+              55.99858474731445
+            ],
+            [
+              91.19783020019531,
+              89.72412109375
+            ],
+            [
+              8.140995979309082,
+              72.32813262939453
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051534+00:00"
+    },
+    "43fdddecbd3f49302a6097f1": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "9faac3d6e0dc6635c376c5161063d0072adb0fea14e2666803e4bfc5bf6d08db",
+      "proposal_signature": "f2982846dcebaed07fe690beb786e952bcf11874d43b26674a96c5ed94593eb9",
+      "objects": [
+        {
+          "transcription": "21F2",
+          "points": [
+            [
+              13.091014862060547,
+              11.814478874206543
+            ],
+            [
+              77.35781860351562,
+              2.3412694931030273
+            ],
+            [
+              81.7596435546875,
+              31.710176467895508
+            ],
+            [
+              17.49283790588379,
+              41.183387756347656
+            ]
+          ]
+        },
+        {
+          "transcription": "3889",
+          "points": [
+            [
+              19.018787384033203,
+              44.452781677246094
+            ],
+            [
+              83.94732666015625,
+              34.8169059753418
+            ],
+            [
+              88.5707778930664,
+              65.15036010742188
+            ],
+            [
+              23.64223289489746,
+              74.78623962402344
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051546+00:00"
+    },
+    "5ff1caa9014812e7d5e92c54": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "0b22b2b34ed2cfd8da2317fd6c59beb594c07c69e8a872de1e6ad1c5982b219e",
+      "proposal_signature": "f2044a030380b2273c3a86c8691c313746dae207eff19c42774c236c93bf123b",
+      "objects": [
+        {
+          "transcription": "30K3",
+          "points": [
+            [
+              44.345802307128906,
+              8.271347045898438
+            ],
+            [
+              123.4897232055664,
+              35.828433990478516
+            ],
+            [
+              109.48388671875,
+              74.84191131591797
+            ],
+            [
+              30.3399715423584,
+              47.284828186035156
+            ]
+          ]
+        },
+        {
+          "transcription": "9589",
+          "points": [
+            [
+              29.78595542907715,
+              48.90414810180664
+            ],
+            [
+              107.19346618652344,
+              78.2390365600586
+            ],
+            [
+              92.38388061523438,
+              115.15040588378906
+            ],
+            [
+              14.976372718811035,
+              85.81551361083984
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051556+00:00"
+    },
+    "86249d31c1378e169808f9ed": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "eedf38a425defae6798e402732e40cff71b3e0635ed406956300e8a0aae23fd8",
+      "proposal_signature": "49cdb9be28f6fe6f9527d2724657af0c0b936616eccda58fc7f418f343b1142d",
+      "objects": [
+        {
+          "transcription": "29K1",
+          "points": [
+            [
+              39.33160400390625,
+              4.569168567657471
+            ],
+            [
+              118.29399871826172,
+              28.21393394470215
+            ],
+            [
+              106.60511016845703,
+              65.13733673095703
+            ],
+            [
+              27.64272689819336,
+              41.49257278442383
+            ]
+          ]
+        },
+        {
+          "transcription": "56364",
+          "points": [
+            [
+              17.06256866455078,
+              41.627044677734375
+            ],
+            [
+              112.70709228515625,
+              68.5247802734375
+            ],
+            [
+              101.18435668945312,
+              108.32646179199219
+            ],
+            [
+              5.539839267730713,
+              81.42872619628906
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051567+00:00"
+    },
+    "65819f79ba41c11714afbfed": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC trong preview notebook; nhãn khớp, không thấy mất nét.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "a7cfd41694d0a63d10c6b7d3d32cb5dbdde00298a476cb99a5c246df2b739169",
+      "proposal_signature": "f6fee9af8517ebc4cee5d24b136e8a48e2aabff7d131d015beeacab46b825d7d",
+      "objects": [
+        {
+          "transcription": "29H1",
+          "points": [
+            [
+              47.62916946411133,
+              7.541208267211914
+            ],
+            [
+              124.06021118164062,
+              28.063556671142578
+            ],
+            [
+              113.80865478515625,
+              64.58917236328125
+            ],
+            [
+              37.377601623535156,
+              44.06682205200195
+            ]
+          ]
+        },
+        {
+          "transcription": "51286",
+          "points": [
+            [
+              26.385265350341797,
+              41.1885986328125
+            ],
+            [
+              118.34944152832031,
+              71.01705932617188
+            ],
+            [
+              106.00296783447266,
+              107.90135192871094
+            ],
+            [
+              14.038789749145508,
+              78.07289123535156
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:44:50.673882+00:00"
+    },
+    "bd645e733925c3221f886b6b": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "6d3fb775b463d534ce2761204cd4bf5eb2a4c0031fabbeb64c3ac4b107035710",
+      "proposal_signature": "f1319050b8970f3f3edcee99044123fdabb5fb3ac36db1d837b14789af3c4e95",
+      "objects": [
+        {
+          "transcription": "35B1",
+          "points": [
+            [
+              16.61863136291504,
+              12.966085433959961
+            ],
+            [
+              94.52704620361328,
+              2.360442638397217
+            ],
+            [
+              99.73424530029297,
+              42.60677719116211
+            ],
+            [
+              21.825824737548828,
+              53.21242141723633
+            ]
+          ]
+        },
+        {
+          "transcription": "72922",
+          "points": [
+            [
+              12.808711051940918,
+              59.50565719604492
+            ],
+            [
+              110.17259216308594,
+              43.58604431152344
+            ],
+            [
+              116.33158874511719,
+              84.09465789794922
+            ],
+            [
+              18.967702865600586,
+              100.01426696777344
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051589+00:00"
+    },
+    "2847f9ab4bd49e430a09f768": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "4eaf15bde01dcacc7c1370e702fc319eadd90ea1e1b6b733dad8b318d45e6695",
+      "proposal_signature": "847845dac463f0661a41fe4800b887de6c8ee46dd163f146fb49032e1ded9011",
+      "objects": [
+        {
+          "transcription": "33P9",
+          "points": [
+            [
+              20.02774429321289,
+              20.23479461669922
+            ],
+            [
+              97.75074768066406,
+              13.123810768127441
+            ],
+            [
+              101.12114715576172,
+              48.84112548828125
+            ],
+            [
+              23.39813995361328,
+              55.952110290527344
+            ]
+          ]
+        },
+        {
+          "transcription": "4108",
+          "points": [
+            [
+              28.109577178955078,
+              58.54345703125
+            ],
+            [
+              104.7850570678711,
+              50.77762222290039
+            ],
+            [
+              108.56465148925781,
+              86.94470977783203
+            ],
+            [
+              31.889171600341797,
+              94.7105484008789
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051601+00:00"
+    },
+    "3a06cbd05cd7b70c68a4ce26": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "b2324b3dc2a88211978aeb9735fc5cfc38c354a10bad6ef60e15da2277af51a0",
+      "proposal_signature": "4aaa7257dfffb5d857958fd91c6ec32bb67a99b22b642b4ff176a07d3efac5ad",
+      "objects": [
+        {
+          "transcription": "29G1",
+          "points": [
+            [
+              44.056026458740234,
+              4.756077289581299
+            ],
+            [
+              129.35421752929688,
+              20.461124420166016
+            ],
+            [
+              122.49942016601562,
+              55.5628776550293
+            ],
+            [
+              37.201236724853516,
+              39.85783004760742
+            ]
+          ]
+        },
+        {
+          "transcription": "52870",
+          "points": [
+            [
+              22.32741928100586,
+              38.75352096557617
+            ],
+            [
+              126.21121215820312,
+              60.498252868652344
+            ],
+            [
+              117.95594787597656,
+              97.63835906982422
+            ],
+            [
+              14.072149276733398,
+              75.89363098144531
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051612+00:00"
+    },
+    "d34105c59e50166e63d11578": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "af3f33179be6aeb8d5f9057055637dbc0ac1d6f776a19a11f31d634b8794420f",
+      "proposal_signature": "33d5765ad88564a8dbefc51c12ab4d3008b4d2966b903b7e547b45853a9645f3",
+      "objects": [
+        {
+          "transcription": "29X1",
+          "points": [
+            [
+              27.504770278930664,
+              2.59991192817688
+            ],
+            [
+              121.55609893798828,
+              9.87547492980957
+            ],
+            [
+              118.22140502929688,
+              56.09377670288086
+            ],
+            [
+              24.17007064819336,
+              48.818214416503906
+            ]
+          ]
+        },
+        {
+          "transcription": "69737",
+          "points": [
+            [
+              11.284781455993652,
+              51.71246337890625
+            ],
+            [
+              126.61460876464844,
+              63.98406219482422
+            ],
+            [
+              121.90769958496094,
+              110.49764251708984
+            ],
+            [
+              6.577877521514893,
+              98.22604370117188
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051623+00:00"
+    },
+    "69485048eed00558e3bf3352": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "580f77cf9ae1fd010fdb6eeb3ba206341587479f74e42a753a59b6a463f378b7",
+      "proposal_signature": "8d7a6f673ac0b14167f9c5b212bda5dc20598085f715c991c32aa8e56215b0a0",
+      "objects": [
+        {
+          "transcription": "37N6",
+          "points": [
+            [
+              33.744022369384766,
+              6.234707355499268
+            ],
+            [
+              106.29938507080078,
+              16.658893585205078
+            ],
+            [
+              101.66145324707031,
+              47.124542236328125
+            ],
+            [
+              29.10609245300293,
+              36.700355529785156
+            ]
+          ]
+        },
+        {
+          "transcription": "6585",
+          "points": [
+            [
+              21.070133209228516,
+              36.73672866821289
+            ],
+            [
+              93.52238464355469,
+              48.31043243408203
+            ],
+            [
+              88.13387298583984,
+              80.4369125366211
+            ],
+            [
+              15.681617736816406,
+              68.86321258544922
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051633+00:00"
+    },
+    "6d5b078c8302e8e4d4a3a695": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "87206d21dd801b8312443640bd689e78ce8dee3795b2a0d24634766c6351b274",
+      "proposal_signature": "316b2a4bc4a2008306a912c67b828c9fa6f5908e2ece5e4164ce8d3439f3b05d",
+      "objects": [
+        {
+          "transcription": "35H5",
+          "points": [
+            [
+              26.209938049316406,
+              14.27009105682373
+            ],
+            [
+              109.21669006347656,
+              8.572952270507812
+            ],
+            [
+              111.7568588256836,
+              44.57770538330078
+            ],
+            [
+              28.75010108947754,
+              50.274845123291016
+            ]
+          ]
+        },
+        {
+          "transcription": "2656",
+          "points": [
+            [
+              36.72999954223633,
+              54.14805603027344
+            ],
+            [
+              118.91316223144531,
+              46.3792610168457
+            ],
+            [
+              122.48396301269531,
+              84.16419982910156
+            ],
+            [
+              40.30080032348633,
+              91.93299865722656
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051643+00:00"
+    },
+    "dac476eae1b5a0583c623e8c": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC sau chặn nét toàn nguồn; nhãn khớp, không thấy mất chữ.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "cb9770d222870022bf9d0039758254e7f4a07043413607949fcdc59e1cb731ba",
+      "proposal_signature": "3ced73ca536f15fc5af4a305c18a9e5128d95516f0965d6d03334fc42c2c8a6b",
+      "objects": [
+        {
+          "transcription": "29S1",
+          "points": [
+            [
+              23.37816619873047,
+              17.129762649536133
+            ],
+            [
+              108.4389877319336,
+              8.628116607666016
+            ],
+            [
+              112.13533020019531,
+              46.188045501708984
+            ],
+            [
+              27.074514389038086,
+              54.689693450927734
+            ]
+          ]
+        },
+        {
+          "transcription": "67977",
+          "points": [
+            [
+              19.66127586364746,
+              59.92411422729492
+            ],
+            [
+              125.75265502929688,
+              46.70592498779297
+            ],
+            [
+              130.45628356933594,
+              85.34369659423828
+            ],
+            [
+              24.36490249633789,
+              98.56187438964844
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:37:50.051652+00:00"
+    },
+    "c7f52834b82e09ab0fbd4e90": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC trong preview notebook; nhãn khớp, không thấy mất nét.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "cc3fc5f6ce0c8379c1a489b432ae8d015cf579e2ab1b212ebb9a0cbb207ec734",
+      "proposal_signature": "70851aa1da972c0cdd76345e98d8395872fe7af146fef304b64f2a4bfed1f549",
+      "objects": [
+        {
+          "transcription": "36M4588",
+          "points": [
+            [
+              42.49678039550781,
+              19.26129913330078
+            ],
+            [
+              488.51580810546875,
+              22.389284133911133
+            ],
+            [
+              488.51580810546875,
+              81.26103973388672
+            ],
+            [
+              42.49678039550781,
+              78.133056640625
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:44:50.673759+00:00"
+    },
+    "845575c4293723ad9e048173": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC trong preview notebook; nhãn khớp, không thấy mất nét.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "31a682403b5141f6b96120b224c84220f88dd252776796a9340022e3ba600df8",
+      "proposal_signature": "5e5fef9564f530abbe13bde404846cba3699bc65fadd68460de5ee1c64874597",
+      "objects": [
+        {
+          "transcription": "36M9821",
+          "points": [
+            [
+              46.83852767944336,
+              13.115797996520996
+            ],
+            [
+              376.9535827636719,
+              13.115797996520996
+            ],
+            [
+              376.9535827636719,
+              76.51361846923828
+            ],
+            [
+              46.83852767944336,
+              76.51361846923828
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:44:50.673787+00:00"
+    },
+    "adf93c9ef85075fd59ba9a7c": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC trong preview notebook; nhãn khớp, không thấy mất nét.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "06278b5026ca1a8d959992d321c79940e8c5630e1a165b3d816e28f88f731e69",
+      "proposal_signature": "05d70928bf449c3c297cf5182dcd724d1ea0762a9a9757c24da0db5359ec16d2",
+      "objects": [
+        {
+          "transcription": "36B02431",
+          "points": [
+            [
+              13.37789249420166,
+              7.241889953613281
+            ],
+            [
+              335.9564208984375,
+              5.139525890350342
+            ],
+            [
+              335.9564208984375,
+              42.17346954345703
+            ],
+            [
+              13.37789249420166,
+              44.27583312988281
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:44:50.673795+00:00"
+    },
+    "b4d97131d9892aca1e85f567": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC trong preview notebook; nhãn khớp, không thấy mất nét.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "dbf41bc8e504130349160858f9603d922b4de935e9d1828801e48e68d45b1dbf",
+      "proposal_signature": "69d14dfd8bfa61f5ace9c9539cefa20c92c73a46cdd58fd5edcddf45873e1db1",
+      "objects": [
+        {
+          "transcription": "36A14569",
+          "points": [
+            [
+              4.475064277648926,
+              19.129505157470703
+            ],
+            [
+              343.7980651855469,
+              16.712825775146484
+            ],
+            [
+              344.8306884765625,
+              60.858943939208984
+            ],
+            [
+              5.516517162322998,
+              63.65318298339844
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:44:50.673801+00:00"
+    },
+    "58154fc5933d03a65076a2df": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC trong preview notebook; nhãn khớp, không thấy mất nét.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "3f8579e612428b487d7e493fb00dfe199ffb66f67c94c60ccf279f6ec5a4992e",
+      "proposal_signature": "7d646bf340d14eac7d99ff161dbf427f106a610da794bab5f1d9aa3d6d0fe43e",
+      "objects": [
+        {
+          "transcription": "36D00387",
+          "points": [
+            [
+              26.025390625,
+              20.178707122802734
+            ],
+            [
+              483.4137878417969,
+              26.751678466796875
+            ],
+            [
+              482.82916259765625,
+              84.23571014404297
+            ],
+            [
+              25.44076919555664,
+              77.66273498535156
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:44:50.673806+00:00"
+    },
+    "c9754cd1098ea27511906d63": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC trong preview notebook; nhãn khớp, không thấy mất nét.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "42038e8fc4ba7e84b3f270780923be2d25c1ba0ea469416bfc50982957fc0522",
+      "proposal_signature": "3bd466785bbca171e8ffedc44628f2e225e5c46916b7d7f5273f39014b5843dd",
+      "objects": [
+        {
+          "transcription": "36A00187",
+          "points": [
+            [
+              2.1473214626312256,
+              3.9895129203796387
+            ],
+            [
+              371.8995666503906,
+              5.588569641113281
+            ],
+            [
+              371.8995666503906,
+              60.30723571777344
+            ],
+            [
+              2.1473214626312256,
+              58.70818328857422
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:44:50.673811+00:00"
+    },
+    "cd5d62c8b09e8578f0816de1": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC trong preview notebook; nhãn khớp, không thấy mất nét.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "8ad585032f23ae33a6e3a41ec4a582701239a5ac697188aef0a6ea8b3d1e435b",
+      "proposal_signature": "6f937203efdcebca4b1f8cd6af912646e5e1677b3afc88050eefcb1c1f29ee07",
+      "objects": [
+        {
+          "transcription": "36A40467",
+          "points": [
+            [
+              4.53789758682251,
+              25.546560287475586
+            ],
+            [
+              541.9925537109375,
+              10.156816482543945
+            ],
+            [
+              543.2440795898438,
+              83.70426940917969
+            ],
+            [
+              5.789412021636963,
+              99.09400939941406
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:44:50.673816+00:00"
+    },
+    "ff878972c31f9ade5d86b806": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC trong preview notebook; nhãn khớp, không thấy mất nét.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "6692fc8b78e0b78d848678c7e946daf1b6dab5b6aef22bdc9891982016b57eb8",
+      "proposal_signature": "1b76626c76da6ec5e11dad08667c764a2b9b6072fb0593a9ef804bc01ab1c421",
+      "objects": [
+        {
+          "transcription": "36N1771",
+          "points": [
+            [
+              12.922032356262207,
+              0.0
+            ],
+            [
+              427.6596984863281,
+              3.4373843669891357
+            ],
+            [
+              427.12908935546875,
+              76.27648162841797
+            ],
+            [
+              12.391430854797363,
+              71.65072631835938
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:44:50.673822+00:00"
+    },
+    "7b7539f6e022151fee7075e3": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC trong preview notebook; nhãn khớp, không thấy mất nét.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "f3bb4cd744301293fe1321d8540c4732247cfd6edca278d9759d5df6bdfcd4a2",
+      "proposal_signature": "cd5ea2044128e0e22fe11594324b2f266104950d336d336256655944e742e97b",
+      "objects": [
+        {
+          "transcription": "36A",
+          "points": [
+            [
+              24.56947898864746,
+              4.095287322998047
+            ],
+            [
+              56.291412353515625,
+              8.186488151550293
+            ],
+            [
+              52.833335876464844,
+              33.76435852050781
+            ],
+            [
+              21.111400604248047,
+              29.67315673828125
+            ]
+          ]
+        },
+        {
+          "transcription": "40241",
+          "points": [
+            [
+              10.27047348022461,
+              28.18677520751953
+            ],
+            [
+              65.52888488769531,
+              38.06721878051758
+            ],
+            [
+              60.783203125,
+              63.68174362182617
+            ],
+            [
+              5.524789810180664,
+              53.801300048828125
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:44:50.673827+00:00"
+    },
+    "91fa96952579df6468f0f3b1": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC trong preview notebook; nhãn khớp, không thấy mất nét.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "1ee5d1f2c14bcab57e17e768dad56cc30caa5f4442e87f9b45f7b45a7ede7e57",
+      "proposal_signature": "996b0f218675e6838466acbc95ce3a58568e021400001465090515138ab104d3",
+      "objects": [
+        {
+          "transcription": "22A",
+          "points": [
+            [
+              46.8293342590332,
+              12.719517707824707
+            ],
+            [
+              153.85057067871094,
+              12.719517707824707
+            ],
+            [
+              153.85057067871094,
+              54.52674865722656
+            ],
+            [
+              46.8293342590332,
+              54.52674865722656
+            ]
+          ]
+        },
+        {
+          "transcription": "06108",
+          "points": [
+            [
+              4.51515007019043,
+              56.76620101928711
+            ],
+            [
+              190.89122009277344,
+              57.78289031982422
+            ],
+            [
+              190.89122009277344,
+              92.26634216308594
+            ],
+            [
+              4.51515007019043,
+              91.24966430664062
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:44:50.673832+00:00"
+    },
+    "8ad30b1ea8a7aaa72675d222": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC trong preview notebook; nhãn khớp, không thấy mất nét.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "7fd8561ef3e68bf911fcdf17b0f723767e266f6d91a24ff55bdf155230265813",
+      "proposal_signature": "81b5715bed9bed6f5e0d3516d58f3f2cd774ae871373937b4f4c54d9ff9bc292",
+      "objects": [
+        {
+          "transcription": "36C",
+          "points": [
+            [
+              11.11497974395752,
+              10.055941581726074
+            ],
+            [
+              28.722341537475586,
+              7.6362481117248535
+            ],
+            [
+              30.215120315551758,
+              22.058576583862305
+            ],
+            [
+              12.607759475708008,
+              24.478271484375
+            ]
+          ]
+        },
+        {
+          "transcription": "01320",
+          "points": [
+            [
+              4.111847400665283,
+              26.781417846679688
+            ],
+            [
+              35.28785705566406,
+              21.182533264160156
+            ],
+            [
+              37.64487838745117,
+              36.363929748535156
+            ],
+            [
+              6.468866348266602,
+              41.96281814575195
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:44:50.673836+00:00"
+    },
+    "431f3afc1e1dc557b967b86d": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC trong preview notebook; nhãn khớp, không thấy mất nét.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "71e56c94fc77adf86480636e2a8ba340bbc6806017082d161ca61c6c1f99ea13",
+      "proposal_signature": "bb5f57e2f40989d1f7abc233b33da828bf5ae48d05cf255737630e19b94f7725",
+      "objects": [
+        {
+          "transcription": "36N",
+          "points": [
+            [
+              11.343554496765137,
+              14.3169584274292
+            ],
+            [
+              50.647300720214844,
+              4.755695819854736
+            ],
+            [
+              58.039703369140625,
+              32.336421966552734
+            ],
+            [
+              18.7359561920166,
+              41.89768600463867
+            ]
+          ]
+        },
+        {
+          "transcription": "1299",
+          "points": [
+            [
+              10.156932830810547,
+              45.42218017578125
+            ],
+            [
+              54.552066802978516,
+              33.18305206298828
+            ],
+            [
+              62.77885437011719,
+              60.159996032714844
+            ],
+            [
+              18.383718490600586,
+              72.39912414550781
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:44:50.673841+00:00"
+    },
+    "aa1b0ff67fa3d8e841d95595": {
+      "action": "exclude",
+      "reason": "Lóa sáng làm nét dòng trên rất nhạt và thiếu chắc chắn; loại bảo thủ",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "2351ea56fe20a5d434f80a668572649d4e930ed6574e21f1ea941b6f4ed16260",
+      "proposal_signature": "450ac11560dbb094a7989760318c4b80647545aa54cd51138e0b08a838b6052e",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:44:50.673846+00:00"
+    },
+    "6e24095b875c6db680892f89": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC trong preview notebook; nhãn khớp, không thấy mất nét.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "93cbe394d018a73997c4bb41b2a6d04decfd15ca50621543f5d64ab26b672f6e",
+      "proposal_signature": "73ae7b3d8bf4dd7937c5d9ac37380430259c3e907e14281f94ea456db5ed82a0",
+      "objects": [
+        {
+          "transcription": "35A",
+          "points": [
+            [
+              20.94684600830078,
+              3.3439736366271973
+            ],
+            [
+              53.619224548339844,
+              7.6690192222595215
+            ],
+            [
+              50.17488479614258,
+              31.537588119506836
+            ],
+            [
+              17.50250244140625,
+              27.212541580200195
+            ]
+          ]
+        },
+        {
+          "transcription": "01877",
+          "points": [
+            [
+              5.957958221435547,
+              26.058998107910156
+            ],
+            [
+              64.03648376464844,
+              35.74045181274414
+            ],
+            [
+              59.587379455566406,
+              60.21480178833008
+            ],
+            [
+              1.5088574886322021,
+              50.533348083496094
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:44:50.673853+00:00"
+    },
+    "5a8f008c45e938bd8442485a": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC trong preview notebook; nhãn khớp, không thấy mất nét.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "959ece05387a167e3358e4b8eb79c521a25ad57a244b8c1e9841ab3922840e59",
+      "proposal_signature": "f111153e9258c24607e097a1202966c8c4f61cb9bf22586c5405d6defad58bc0",
+      "objects": [
+        {
+          "transcription": "36A",
+          "points": [
+            [
+              15.048213958740234,
+              7.865475654602051
+            ],
+            [
+              40.90778732299805,
+              4.808887004852295
+            ],
+            [
+              43.580013275146484,
+              25.460966110229492
+            ],
+            [
+              17.720436096191406,
+              28.517553329467773
+            ]
+          ]
+        },
+        {
+          "transcription": "40180",
+          "points": [
+            [
+              4.99984073638916,
+              33.44983673095703
+            ],
+            [
+              53.319305419921875,
+              25.43712043762207
+            ],
+            [
+              57.06549835205078,
+              46.31189727783203
+            ],
+            [
+              8.746036529541016,
+              54.324615478515625
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:44:50.673858+00:00"
+    },
+    "a19615a95cf06fe0eae82ffb": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC trong preview notebook; nhãn khớp, không thấy mất nét.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "99e2893f10f890d81de7671b4ad75422ae7e59ad64d9cdcbeaf76a07e7308f71",
+      "proposal_signature": "45e43373a570888510c394126a548ece524684c15c3594736df2559eb60f8367",
+      "objects": [
+        {
+          "transcription": "36A",
+          "points": [
+            [
+              11.312932014465332,
+              10.024449348449707
+            ],
+            [
+              36.91975021362305,
+              6.043149948120117
+            ],
+            [
+              40.51408767700195,
+              27.722328186035156
+            ],
+            [
+              14.907271385192871,
+              31.70362663269043
+            ]
+          ]
+        },
+        {
+          "transcription": "23986",
+          "points": [
+            [
+              0.15558882057666779,
+              37.461265563964844
+            ],
+            [
+              49.3051872253418,
+              26.765674591064453
+            ],
+            [
+              54.187591552734375,
+              47.9518928527832
+            ],
+            [
+              5.037992477416992,
+              58.64748764038086
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:44:50.673862+00:00"
+    },
+    "c977559a4dee8f6acdcb8d95": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC trong preview notebook; nhãn khớp, không thấy mất nét.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "da8c83eb56a2d40ffb5bfc834f547aeb2d2cbe6bc3267b927b2cf5ad0290c6ec",
+      "proposal_signature": "b77719a8e12f9a7043c0597ec202e69ea0c2088bd6034782ab1d552dfb50c2ed",
+      "objects": [
+        {
+          "transcription": "18L1",
+          "points": [
+            [
+              42.230464935302734,
+              8.77305793762207
+            ],
+            [
+              114.60115051269531,
+              27.635452270507812
+            ],
+            [
+              104.96198272705078,
+              62.8458251953125
+            ],
+            [
+              32.5912971496582,
+              43.98343276977539
+            ]
+          ]
+        },
+        {
+          "transcription": "07388",
+          "points": [
+            [
+              19.922903060913086,
+              42.52248764038086
+            ],
+            [
+              115.77828979492188,
+              68.85594940185547
+            ],
+            [
+              105.16484832763672,
+              105.47139739990234
+            ],
+            [
+              9.309453010559082,
+              79.1379165649414
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:44:50.673867+00:00"
+    },
+    "4eda7d302f3fd15926bbec47": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC trong preview notebook; nhãn khớp, không thấy mất nét.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "6599a65403c0df58c54f12ccf3fb78652ea69a88eeec02ef93ca8a85c188dba1",
+      "proposal_signature": "bf05edc5896b863b14eb6e4e87fd6ba097f5daf71cadde88351cadaf87d86a8c",
+      "objects": [
+        {
+          "transcription": "29G1",
+          "points": [
+            [
+              42.9638557434082,
+              17.909154891967773
+            ],
+            [
+              115.95491027832031,
+              37.691829681396484
+            ],
+            [
+              107.2762222290039,
+              71.73531341552734
+            ],
+            [
+              34.28516387939453,
+              51.952640533447266
+            ]
+          ]
+        },
+        {
+          "transcription": "71513",
+          "points": [
+            [
+              23.383363723754883,
+              48.945316314697266
+            ],
+            [
+              112.47212982177734,
+              77.3877944946289
+            ],
+            [
+              101.9739990234375,
+              111.74047088623047
+            ],
+            [
+              12.885237693786621,
+              83.2979965209961
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:44:50.673872+00:00"
+    },
+    "d00dc07862435fa959bdf121": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC trong preview notebook; nhãn khớp, không thấy mất nét.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "cb01f1eee7002df1348f4a0eac565ff12a69e87bba215eaef2c3f91f51077546",
+      "proposal_signature": "45cb7dccca179a9b1eb9b982e10eadced168c24be6e89ea458b72018199e5dc8",
+      "objects": [
+        {
+          "transcription": "98M9",
+          "points": [
+            [
+              16.5489559173584,
+              14.555171966552734
+            ],
+            [
+              87.11958312988281,
+              1.5090839862823486
+            ],
+            [
+              95.53404235839844,
+              45.281856536865234
+            ],
+            [
+              24.963415145874023,
+              58.327945709228516
+            ]
+          ]
+        },
+        {
+          "transcription": "4248",
+          "points": [
+            [
+              20.099855422973633,
+              67.05050659179688
+            ],
+            [
+              90.60678100585938,
+              47.14225769042969
+            ],
+            [
+              102.13288879394531,
+              86.18529510498047
+            ],
+            [
+              31.62596321105957,
+              106.09354400634766
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:44:50.673877+00:00"
+    },
+    "777d359899699bd4a99b6c16": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC trong preview notebook; nhãn khớp, không thấy mất nét.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "1d0ca387a8c0af6a96c5e8b399e68de31a9422c96509f6e9338e697b922895ec",
+      "proposal_signature": "4ad3849f75500d1cd0046701bf83527f59ca5ed4e87530894cb2d08ee79119b4",
+      "objects": [
+        {
+          "transcription": "36B5",
+          "points": [
+            [
+              33.73446273803711,
+              12.637238502502441
+            ],
+            [
+              111.82258605957031,
+              28.16521644592285
+            ],
+            [
+              105.75399780273438,
+              61.4432487487793
+            ],
+            [
+              27.665868759155273,
+              45.91526794433594
+            ]
+          ]
+        },
+        {
+          "transcription": "91953",
+          "points": [
+            [
+              12.699861526489258,
+              45.583099365234375
+            ],
+            [
+              106.4245834350586,
+              62.699031829833984
+            ],
+            [
+              100.32919311523438,
+              99.93156433105469
+            ],
+            [
+              6.604466438293457,
+              82.81564331054688
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:44:50.673889+00:00"
+    },
+    "d5809f061e6222af4e9928b0": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC trong preview notebook; nhãn khớp, không thấy mất nét.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "430ad24f66963dcc7e54b32e454389f0314ea52ade8e5870eb67ba7732446658",
+      "proposal_signature": "1e1aff9301c1f3bba6d79faee1dae5719fe719c174d75f4362168b0986d89595",
+      "objects": [
+        {
+          "transcription": "16K7",
+          "points": [
+            [
+              17.94611358642578,
+              20.203022003173828
+            ],
+            [
+              118.55908203125,
+              3.025458812713623
+            ],
+            [
+              127.62955474853516,
+              53.86697006225586
+            ],
+            [
+              27.01658058166504,
+              71.0445327758789
+            ]
+          ]
+        },
+        {
+          "transcription": "7168",
+          "points": [
+            [
+              29.09930419921875,
+              75.58375549316406
+            ],
+            [
+              136.07150268554688,
+              55.438201904296875
+            ],
+            [
+              146.8659210205078,
+              109.67164611816406
+            ],
+            [
+              39.89373016357422,
+              129.81719970703125
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:44:50.673894+00:00"
+    },
+    "61e8529afde13715bbdb9a80": {
+      "action": "exclude",
+      "reason": "Ốc che một phần ký tự đầu dòng trên; không giữ mẫu còn bị che nét",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "5a34340b1eaa311f49497d5329312730ac1b2228fe858b6b81466a007b82a114",
+      "proposal_signature": "cdb17440207a6d2fce7842d03a013f35407763bb07e30537f079f473d41b3e39",
+      "objects": [],
+      "reviewed_utc": "2026-11-29T14:44:50.673898+00:00"
+    },
+    "dd3ea74a46c00e26fb86d98c": {
+      "action": "approve",
+      "reason": "Đã xem ảnh nguồn và REC trong preview notebook; nhãn khớp, không thấy mất nét.",
+      "reviewer": "Codex visual inspection",
+      "review_kind": "visual_review",
+      "image_sha256": "27e6781040a7fb41245db9eda9652bd10002e001b0601decc0997d7079103880",
+      "proposal_signature": "2b50b387f609e92022af82dc7503486a997ef46bcd5da73acd410c2b093ff006",
+      "objects": [
+        {
+          "transcription": "29H1",
+          "points": [
+            [
+              17.80393409729004,
+              13.873628616333008
+            ],
+            [
+              94.54075622558594,
+              8.808796882629395
+            ],
+            [
+              96.9317626953125,
+              46.248016357421875
+            ],
+            [
+              20.194944381713867,
+              51.31284713745117
+            ]
+          ]
+        },
+        {
+          "transcription": "11707",
+          "points": [
+            [
+              15.355541229248047,
+              56.88859939575195
+            ],
+            [
+              107.46099853515625,
+              46.812767028808594
+            ],
+            [
+              111.78684997558594,
+              84.96177673339844
+            ],
+            [
+              19.681396484375,
+              95.03761291503906
+            ]
+          ]
+        }
+      ],
+      "reviewed_utc": "2026-11-29T14:44:50.673902+00:00"
+    }
+  },
+  "scope": "Recorded visual reviews only; automatic full-source decisions are recomputed. No images or model weights."
+}

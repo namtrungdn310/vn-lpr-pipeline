@@ -1,6 +1,7 @@
 """Hiện log tiến trình con trong notebook, không import framework train."""
 
 from datetime import datetime
+import os
 import subprocess
 
 from ocr.config import ROOT
@@ -13,15 +14,19 @@ def run(python, *arguments):
     command = [str(python), "-u", "-B", *map(str, arguments)]
     print(subprocess.list2cmdline(command))
     print("Log:", path, flush=True)
-    with path.open("w", encoding="utf-8") as log, subprocess.Popen(
-        command,
-        cwd=ROOT,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-    ) as process:
+    with (
+        path.open("w", encoding="utf-8") as log,
+        subprocess.Popen(
+            command,
+            cwd=ROOT,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            env={**os.environ, "PYTHONIOENCODING": "utf-8", "KERAS_BACKEND": "torch"},
+        ) as process,
+    ):
         try:
             for line in process.stdout:
                 print(line, end="", flush=True)

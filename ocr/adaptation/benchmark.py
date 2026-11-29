@@ -10,7 +10,6 @@ import random
 import statistics
 import subprocess
 import sys
-import time
 
 import cv2
 import onnxruntime as ort
@@ -24,6 +23,7 @@ from ocr import cpu_protocol as cpu
 from .common import settings, directory, read_json, code_signature, validate_frozen
 from .data import rows, verify_dataset
 from .runtime import pipeline
+from .measurement import measure_pass
 
 PROTOCOL = "adapted_seven_ocr_fp32_fixed_cpu_v1"
 
@@ -39,7 +39,10 @@ def power():
         if os.name == "nt"
         else None
     )
-    return {"ac": None if battery is None else bool(battery.power_plugged), "power_scheme": scheme}
+    return {
+        "ac": None if battery is None else bool(battery.power_plugged),
+        "power_scheme": scheme,
+    }
 
 
 def check_power(expected):
@@ -76,8 +79,14 @@ def safe_run(path=None):
 
 
 def create():
+    if settings().get("smoke_limit"):
+        raise ValueError("Không benchmark test bằng model smoke")
     verify_dataset()
     cfg = settings()
+    if cfg.get("profile") == "vnlp_seven_fp32_v1":
+        from .search import finalized
+
+        finalized()
     context = cpu.apply()
     env = environment()
     if "14600KF" not in env["cpu"]:
@@ -130,7 +139,7 @@ def worker(run, name, index):
     m = manifest(run)
     cpu.apply(m["cpu_protocol"])
     check_power(m["power"])
-    path = run / "passes" / name / f"round_{index+1:02d}.json"
+    path = run / "passes" / name / f"round_{index + 1:02d}.json"
     if path.exists():
         validate_record(read_json(path), m, name, index)
         return
@@ -140,28 +149,25 @@ def worker(run, name, index):
     cv2.setNumThreads(cfg["opencv_threads"])
     test = rows("test")
     val = rows("val")
-    if split_signature(test) != m["test_signature"] or split_signature(val) != m["val_signature"]:
+    if (
+        split_signature(test) != m["test_signature"]
+        or split_signature(val) != m["val_signature"]
+    ):
         raise ValueError("Split đã đổi")
     pixels = [image(row["path"]) for row in test]
     warm = image(val[0]["path"])
     infer = pipeline(name, cfg["threads"])
-    for _ in range(cfg["warmup"]):
-        infer(warm)
-    predictions = [None] * len(test)
-    times = [None] * len(test)
-    order = list(range(len(test)))
-    random.Random(settings()["seed"] + index).shuffle(order)
-    before = {
-        "utc": now(),
-        "cpu_percent": psutil.cpu_percent(interval=1),
-        "power": check_power(m["power"]),
-    }
-    for i in order:
-        start = time.perf_counter_ns()
-        out = infer(pixels[i])
-        elapsed = (time.perf_counter_ns() - start) / 1e6
-        predictions[i] = out["text"]
-        times[i] = elapsed
+
+    def snapshot():
+        return {
+            "utc": now(),
+            "cpu_percent": psutil.cpu_percent(interval=1),
+            "power": check_power(m["power"]),
+        }
+
+    predictions, times, before = measure_pass(
+        infer, pixels, warm, cfg, settings()["seed"] + index, snapshot
+    )
     after = {"utc": now(), "power": check_power(m["power"])}
     cpu.check(m["cpu_protocol"])
     record = {
@@ -179,7 +185,11 @@ def worker(run, name, index):
     }
     validate_record(record, m, name, index)
     save_json(path, record)
-    print(name, f"{index+1}/{cfg['rounds']}: {statistics.mean(times):.4f} ms/image", flush=True)
+    print(
+        name,
+        f"{index + 1}/{cfg['rounds']}: {statistics.mean(times):.4f} ms/image",
+        flush=True,
+    )
 
 
 def validate_record(record, m, name, index):
@@ -198,7 +208,9 @@ def validate_record(record, m, name, index):
         raise ValueError("Pass khác CPU/nguồn")
     test = rows("test")
     details = record["details"]
-    if [(d["image"], d["GT"]) for d in details] != [(r["relative"], r["text"]) for r in test]:
+    if [(d["image"], d["GT"]) for d in details] != [
+        (r["relative"], r["text"]) for r in test
+    ]:
         raise ValueError("Pass khác test")
     if any(not math.isfinite(d["time_ms"]) or d["time_ms"] <= 0 for d in details):
         raise ValueError("Thời gian không hợp lệ")
@@ -213,13 +225,15 @@ def collect(run):
         if validate_frozen(name) != m["models"][name]:
             raise ValueError("Model đã đổi")
         records = [
-            read_json(run / "passes" / name / f"round_{i+1:02d}.json")
+            read_json(run / "passes" / name / f"round_{i + 1:02d}.json")
             for i in range(m["settings"]["benchmark"]["rounds"])
         ]
         for i, r in enumerate(records):
             validate_record(r, m, name, i)
         predicted = [d["prediction"] for d in records[0]["details"]]
-        if any([d["prediction"] for d in r["details"]] != predicted for r in records[1:]):
+        if any(
+            [d["prediction"] for d in r["details"]] != predicted for r in records[1:]
+        ):
             raise ValueError("Dự đoán khác giữa vòng")
         means = [statistics.mean(d["time_ms"] for d in r["details"]) for r in records]
         result.append(
@@ -248,16 +262,14 @@ def render(results):
 def table():
     pointer = directory() / "latest_benchmark.json"
     if not pointer.exists():
-        return (
-            "Chưa có benchmark FP32 của bảy OCR sau train. Không dùng bảng pretrained cũ thay thế."
-        )
+        return "Chưa có benchmark FP32 của bảy OCR sau train. Không dùng bảng pretrained cũ thay thế."
     return render(collect(safe_run()))
 
 
 def run_suite(run=None):
     import csv
 
-    with model_lock(directory() / "benchmark"):
+    with model_lock(directory() / "automation"), model_lock(directory() / "benchmark"):
         run = safe_run(run) if run else create()
         m = manifest(run)
         total = sum(map(len, m["orders"]))
@@ -298,8 +310,19 @@ def run_suite(run=None):
             save_json(run / "results.json", results)
             text = render(results)
             (run / "comparison.md").write_text(text + "\n", encoding="utf-8")
-            with (run / "comparison.csv").open("w", encoding="utf-8-sig", newline="") as stream:
-                fields = ["Rank", "Model", "ACC", "CER", "Speed", "Speed_std", "FPS", "Speedup"]
+            with (run / "comparison.csv").open(
+                "w", encoding="utf-8-sig", newline=""
+            ) as stream:
+                fields = [
+                    "Rank",
+                    "Model",
+                    "ACC",
+                    "CER",
+                    "Speed",
+                    "Speed_std",
+                    "FPS",
+                    "Speedup",
+                ]
                 writer = csv.DictWriter(stream, fieldnames=fields)
                 writer.writeheader()
                 slowest = max(r["Speed"] for r in results)

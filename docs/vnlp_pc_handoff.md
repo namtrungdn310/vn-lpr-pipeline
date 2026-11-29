@@ -1,122 +1,120 @@
-# Chạy lượt VNLP trên PC
+# Run All trên PC
 
-Train trên **PC Windows 11, RTX 5070 12 GB**. Benchmark trên **CPU i5-14600KF** của
-cùng PC. Laptop dùng chuẩn bị dữ liệu và xem notebook.
+PC **Windows 11 • RTX 5070 12 GB • i5-14600KF**. Laptop chỉ chuẩn bị dữ liệu và đọc kết quả.
+VietLPR_v1 là **kiến trúc nguồn V2 đổi tên**, không phải V1 cũ. YOLO26n-OBB giữ nguyên.
 
-- `08_prepare_vnlp_dataset.ipynb`: bộ dữ liệu đã chốt.
-- `09_train_vnlp_models.ipynb`: train/val, resume và xuất ONNX FP32 cho bảy OCR.
-- `10_evaluate_vnlp_models.ipynb`: năm vòng benchmark và bảng so sánh riêng.
+## Chuẩn bị một lần
 
-Profile: `configs/ocr/vnlp_training.json`. Kết quả: `runs/ocr_vnlp/`.
-Notebook 02/03 và `adaptation.json` thuộc lượt v2 lịch sử.
+1. Có Git, Python 3.11, VS Code/Jupyter và driver NVIDIA hỗ trợ CUDA 12.9.
+2. Đồng bộ code:
 
-## Dữ liệu
+   ```powershell
+   git fetch origin
+   git switch dev
+   git pull --ff-only origin dev
+   ```
 
-Trên PC, đồng bộ code từ `dev` trước:
+   Nếu Git báo thay đổi cục bộ, lưu chúng trước; không reset/xoá ép.
+3. Chép **vn-plate-dataset_vnlp.zip** vào gốc dự án hoặc `data/prepared/`.
+   Không cần ZIP nguồn 3,7 GB hay chạy lại08. SHA256:
+   `649a9dd30290b295e87a65bbb88efcabbe03295cc5068f142a0897d164163419`.
+4. Chọn kernel Python đang hoạt động. Notebook dùng thư viện chuẩn để bootstrap;
+   framework luôn chạy bằng venv riêng. Nếu chưa có kernel, cài `ipykernel` vào
+   Python mở notebook. Có thể dùng kernel **VN-LPR PC training** cho09 và
+   **VN-LPR CPU benchmark** cho10/11 khi đã được đăng ký.
+5. Cắm nguồn, giữ máy hoạt động, có mạng tải package/pretrained lần đầu và ít nhất
+   **35 GiB trống trên ổ dự án trước mỗi trial**. Đóng tác vụ nặng khi đo tốc độ.
 
-```powershell
-git fetch origin
-git switch dev
-git pull --ff-only origin dev
-```
+Chạy **09 Run All → đợi hoàn tất → 10 Run All → 11 Run All**.
+Không cần chat tiếp với Codex để điều phối công việc thông thường.
 
-Nếu Git báo thay đổi cục bộ, lưu chúng trước khi chuyển nhánh; không dùng reset/xoá ép.
+## 09 — Tự train và chọn cấu hình
 
-Chép riêng `vn-plate-dataset_vnlp.zip` cùng `VNLP_HANDOFF.txt` sang PC. So SHA:
+Notebook tự kiểm CPU/GPU, ZIP SHA/CRC/đường dẫn an toàn, giải nén nếu chưa có,
+kiểm toàn bộ checksum/cấu trúc/liên kết nhãn/split, tái dùng hoặc cài venv riêng,
+kiểm GPU forward/backward thật và checkout nguồn đã pin. Đầu vào train/val dùng
+chung; không đổi nhãn/split. Từng model train/export thử một epoch ít mẫu trước
+khi train dài.
 
-```powershell
-Get-FileHash .\vn-plate-dataset_vnlp.zip -Algorithm SHA256
-```
+Mỗi model có **3 LR ban đầu + tối đa2 trial thích nghi** bằng val: thăm dò biên LR,
+hoặc tăng epoch khi best còn nằm cuối đường học/thiếu đường học. Gia hạn tạo trial
+mới với lịch LR mới, không sửa lịch checkpoint đang resume. So toàn pipeline trên
+val: ACC giảm → CER tăng → thứ tự trial khi hoà. Trong từng trial vẫn chọn checkpoint
+theo metric nguồn. Đủ bảy FP32 cùng study mới cho phép10/11 chạy.
 
-SHA đã chốt: `649a9dd30290b295e87a65bbb88efcabbe03295cc5068f142a0897d164163419`.
-Giải nén vào `data/prepared/`, rồi kiểm:
+| Model | Khởi tạo/luồng | Epoch cơ sở | LR thử ban đầu |
+|---|---|---:|---|
+| VietLPR_v1 | Nguồn V2; random; EMA, DET → crop → REC | 200/task | DET .002, REC .0015 × {.5, 1, 2} |
+| CCT_S_VN | CCT-S-v1 global Keras; toàn biển | 100 | .0001 × {.3, 1, 3} |
+| PP-OCRv4_mobile | Pretrained chính thức; DET và REC | 100/task | LR riêng YAML nguồn × {.1, .3, 1} |
+| PP-OCRv6_small | Pretrained chính thức; DET và REC | 100/task | LR riêng YAML nguồn × {.1, .3, 1} |
+| PP-OCRv5_mobile | Pretrained chính thức; DET và REC | 100/task | LR riêng YAML nguồn × {.1, .3, 1} |
+| PP-OCRv6_tiny | Pretrained chính thức; DET và REC | 100/task | LR riêng YAML nguồn × {.1, .3, 1} |
+| LPRNet_VN | Kiến trúc/xử lý VN; random; CTC toàn biển | 100 | .0005 × {.2, 1, 2} |
 
-```powershell
-python .\data\prepared\vn-plate-dataset_vnlp\verify_handoff.py
-```
+Ngân sách tối đa5 trial đầy đủ/model, epoch tối đa2× cơ sở. Chọn tốt nhất trong
+các cấu hình hợp lệ đã thử, **không chứng minh tối ưu toàn cục**. Bảng val ghi
+`convergence`, kể cả khi chưa thấy hội tụ. Cùng số trial không có nghĩa cùng compute
+hay cùng pretraining. Lịch sử pretraining ngoài của CCT/Paddle chưa được chứng minh
+hoàn toàn độc lập với test; phải công bố khi viết paper.
 
-Train 9211 DET / 11997 REC; val 1979 / 2573; test 1886 / 2414, thuộc 1507 nhóm.
-Không đổi nhãn, split hoặc lọc lại test theo kết quả model. ZIP/model nằm ngoài Git.
+OOM tự tạo attempt riêng, giảm batch tối đa ba lần. Checkpoint hỏng được thử lại
+trong attempt riêng. Loss NaN/Inf loại trial. Lỗi chưa biết, checksum sai, thiếu
+đĩa hoặc driver lỗi sẽ dừng và chỉ rõ log; không bảo đảm tự sửa mọi lỗi máy.
+Ngắt/mất điện thì mở lại **Run All**: dùng lại trial đã xong, resume checkpoint
+hợp lệ. Không đổi code/config/dataset giữa lượt dài nếu muốn resume cùng study.
 
-## Notebook 09
+Đầu ra:
 
-Chọn kernel **VN-LPR PC training** (`.venv-train-torch`). Cell đầu chọn profile
-VNLP cho cả tiến trình con. Paddle tự chạy bằng `.venv-train-paddle`.
+- `runs/ocr_vnlp/<Model>/onnx/`: FP32 được chọn.
+- `frozen.json`, `selection.json` cạnh ONNX: SHA, cấu hình train thật, val scores,
+  nguồn kiến trúc và trial được chọn.
+- `runs/ocr_vnlp/tuning/<study>/<Model>/`: profile, checkpoint, history, log,
+  val predictions và kết quả thử.
+- `runs/ocr_vnlp/data/`: đầu vào train/val dùng chung.
+- `runs/pc_setup/assets/`: pretrained dùng chung, tránh tải trùng mỗi trial.
 
-Nếu cần cài môi trường trên PC, chạy `scripts/setup_pc.ps1`, hoặc bật `RUN_SETUP`
-trong notebook. Cell này kiểm RTX5070 trước khi gọi cài. Nếu môi trường đã có,
-giữ `RUN_SETUP=False`. Không cài bộ GPU vào laptop.
+Chỉ xoá checkpoint native trial không thắng sau khi chọn xong trong study đó;
+giữ checkpoint thắng, ONNX, history, log và bằng chứng val. Dữ liệu/YOLO giữ nguyên.
 
-Đọc cell kiểm dataset/model. Bật `RUN_PREPARE=True` để kiểm đầy đủ dữ liệu và tạo
-đầu vào train/val. Bật `RUN_SMOKE=True` để kiểm một epoch ít mẫu VietLPR,
-resume và export theo nguồn V2; file kiểm nằm tạm trong `runs/smoke/`, không vào
-lượt chính. Sau khi đạt, bật `RUN_TRAIN=True`, chạy lần lượt bảy cell model.
-Suite cũng tự kiểm GPU, checksum và chuẩn bị dữ liệu trước train. Chạy lại cùng
-cấu hình để resume; model đã frozen hợp lệ được bỏ qua.
+## 10 — Benchmark bảy FP32
 
-| Model | Khởi tạo / luồng |
-|---|---|
-| VietLPR_v1 | Kiến trúc gốc V2 đổi tên, trọng số mới; DET → crop → REC theo nguồn |
-| CCT_S_VN | Fine-tune checkpoint CCT-S-v1 global Keras, toàn biển |
-| PP-OCRv4_mobile | Pretrained chính thức, train lại DET và REC |
-| PP-OCRv6_small | Pretrained chính thức, train lại DET và REC |
-| PP-OCRv5_mobile | Pretrained chính thức, train lại DET và REC |
-| PP-OCRv6_tiny | Pretrained chính thức, train lại DET và REC |
-| LPRNet_VN | Kiến trúc/xử lý VN, trọng số mới; CTC toàn biển |
+Run All kiểm đủ model cùng study rồi đo **7×5=35 pass**, toàn **1.886 ảnh biển test**,
+thuộc1.507 nhóm. ONNX Runtime CPU1.20.1, ảnh RAM, batch một biển, 4 P-core vật lý,
+intra-op4/inter-op1, OpenCV1, tắt spinning, warmup20. REC nguồn có thể gom các dòng
+cùng biển thành batch. Speed gồm tiền xử lý → suy luận → hậu xử lý đến chuỗi cuối,
+loại đọc đĩa/tải model; không dùng box GT khi inference. Thứ tự model/ảnh xáo theo
+seed. Mỗi pass một tiến trình, lưu SHA/CPU affinity/nguồn điện; Run All lại tiếp tục
+pass chưa xong.
 
-LPRNet không nạp checkpoint VN cũ vì chưa rõ giao tập test VNLP. CCT/Paddle dùng
-pretrained bên ngoài; chưa chứng minh toàn bộ lịch sử pretraining không giao test.
-Công bố nguồn và giới hạn này khi viết paper. Không gọi đây là so sánh mọi model
-đều train từ đầu hoặc đều dùng chung pretraining.
+Rank ACC giảm → CER tăng → Speed tăng; chậm nhất1×. SD mẫu từ năm trung bình vòng;
+FPS=1000/Speed. Raw predictions/timing, CSV, Markdown, manifest:
+`runs/ocr_vnlp/benchmark/`.
 
-Giữ thông số nguồn VietLPR, gồm EMA, jitter và crop DET chỉ từ train. CCT/LPRNet
-chọn best theo val ACC/CER; Paddle theo metric nguồn. Epoch và ngân sách train
-được lưu theo model: VietLPR nguồn DET/REC tối đa 200 epoch, các adapter còn lại
-100 epoch theo profile; không gọi là ngân sách train giống nhau.
+## 11 — Lượng tử VietLPR mới
 
-Đây là cấu hình khởi đầu, chưa phải cấu hình tối ưu đã xác nhận trên VNLP.
-Trên PC cần theo dõi loss/ACC/CER của val, điều chỉnh theo từng model khi cần
-và chốt toàn bộ lựa chọn trước khi đo test. Năm vòng benchmark chỉ đánh giá
-độ ổn định thời gian, không thay thế việc kiểm hội tụ hoặc biến thiên train.
+Dùng đúng FP32 vừa chốt ở09:
 
-Đầu ra từng model: `runs/ocr_vnlp/<Model>/onnx/`, kèm `frozen.json`. FP32 được kiểm
-bằng graph và parity native/ONNX trên val. YOLO26n-OBB và kết quả lịch sử giữ nguyên.
+- Calibration train:256 DET +128 REC và crop DET FP32 dự đoán trên train.
+- Năm ứng viên INT8 (Conv S8S8/U8S8/U8U8, MatMul động), hai INT4 block32/128.
+- Chọn speed toàn val trong3 vòng; ACC giảm tối đa0,5 điểm %, CER tăng tối đa
+  0,2 điểm %. Không ai đạt thì báo **Val gate FAIL**, không giả nhãn lượng tử.
+- Đóng băng rồi đo FP32/INT8/INT4 bằng **cùng hàm/protocol với10**, đủ **3×5=15 pass**.
+- Rank FPS giảm, chậm nhất1×, Size cả DET+REC ONNX (MB thập phân).
+  Bản còn phép tính chính FP32 ghi **mixed**, kể cả INT8.
 
-## Notebook 10
+FP32 đo lại cùng INT8/INT4; cùng protocol không có nghĩa FPS hai thời điểm phải trùng.
+Không ép khớp bằng cách sao chép FPS10. Lượng tử có thể chậm hơn FP32 trên CPU thật.
+Model/recipe/val trials/graph inventory/raw timing: `runs/ocr_vnlp/quantization/`.
+Không lượng tử lại YOLO ở11.
 
-Chọn kernel **VN-LPR CPU benchmark** (`.venv-benchmark`). Sau khi đủ bảy frozen,
-bật `RUN_BENCHMARK=True`. Mặc định resume lượt đo đang có cùng manifest; thay
-code/config/model/máy đo sẽ bị từ chối.
+## Phạm vi xác minh
 
-Protocol: ONNX Runtime CPU, ảnh trong RAM, batch 1, bốn P-core vật lý, intra-op 4,
-inter-op 1, OpenCV 1, không spinning, warmup 20, năm vòng đầy đủ. Đo tuần tự,
-đổi thứ tự model theo seed. Speed gồm tiền xử lý → suy luận → hậu xử lý đến
-chuỗi cuối; không tính đọc đĩa/tải model. Không dùng box GT khi inference.
+Đã kiểm điều phối notebook giả lập, phục hồi OOM, chọn bằng val, hàng rào test,
+profile độc lập, hàm đo chung và graph INT8/INT4 mẫu chạy thật trên CPU laptop.
+Chưa train/export model thật RTX5070 trong lượt chuẩn bị. Notebook09 kiểm
+train/export thật từng model trước trial dài trên PC.
 
-Bảng chỉ xuất hiện sau **35 pass**: Rank, Model, ACC, CER, Speed ± SD, FPS, Speedup.
-Rank theo ACC giảm → CER tăng → Speed tăng; model chậm nhất làm Speedup 1×.
-SD tính từ năm trung bình vòng, FPS = 1000/Speed. Không ghép số đo laptop/v2 cũ.
-Kết quả gốc, CSV, Markdown và manifest nằm trong `runs/ocr_vnlp/benchmark/`.
-
-Nếu hai model gần nhau, bổ sung khoảng tin cậy ACC và so sánh ghép cặp theo nhóm
-biển trước khi kết luận trên paper. Tập đã lọc chủ yếu ảnh đăng kiểm; không suy
-ra thứ hạng cho mọi camera giao thông.
-
-## Prompt tiếp tục trên PC
-
-```text
-Tiếp tục dự án vn-lpr-pipeline trên PC Windows11, RTX5070 12GB, i5-14600KF.
-Đọc docs/vnlp_pc_handoff.md. Dùng notebook09/10 và vnlp_training.json, không dùng
-profile adaptation v2 cũ. Xác nhận dataset ZIP SHA, chạy verify_handoff.py và kiểm
-đúng fingerprint 55a8706c36467bf8035319872cd734b9c03747c8d9034215930ba78d473ab8cd.
-Kiểm môi trường hiện có trước khi cài; chạy GPU preflight rồi xác minh train ->
-resume -> export/parity trên PC trước lượt dài. Code điều phối và chế độ xem đã
-được kiểm trên laptop; GPU/model thực chưa được thử trong lượt chuẩn bị này.
-Train đủ bảy OCR trên train/val, xuất FP32. VietLPR_v1 phải là kiến trúc gốc V2
-đổi tên. Không khôi phục model V1 đã bỏ, không nạp trọng số cũ có thể đã học test.
-Không đổi dataset/split/chuẩn hoá hoặc dùng val/test để tăng train. Giữ YOLO26n-OBB.
-Chọn checkpoint bằng val, đo test cuối theo notebook10, đủ 35 pass trên đúng CPU,
-giữ protocol RAM/4Pcore/noSpin/5round. Lưu output thực và bảng riêng của VNLP.
-Không tự push dữ liệu, ZIP hoặc model. Không tuyên bố pretraining độc lập hoàn
-toàn hoặc mọi ảnh đã duyệt thủ công; công bố đúng phạm vi và giới hạn dữ liệu.
-```
+VNLP đã lọc chủ yếu ảnh đăng kiểm. Năm vòng timing không thay thế nhiều seed train
+hoặc khoảng tin cậy ACC; không suy rộng sang mọi camera/Pi5. Không sửa GT/split hay
+tune theo test rồi gọi đó là test độc lập. Dữ liệu, ZIP, model và kết quả ngoài Git.

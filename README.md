@@ -9,10 +9,13 @@ không phải kiến trúc V1 cũ đã bỏ.
 | [08_prepare_vnlp_dataset](notebooks/08_prepare_vnlp_dataset.ipynb) | Laptop/CPU | Rà nguồn, lọc, gom nhóm, chia tập, xuất và kiểm DET/REC |
 | [09_train_vnlp_models](notebooks/09_train_vnlp_models.ipynb) | PC RTX 5070 12 GB | Kiểm GPU, train/val, resume, chọn best và xuất FP32 |
 | [10_evaluate_vnlp_models](notebooks/10_evaluate_vnlp_models.ipynb) | PC i5-14600KF | Đo đủ năm vòng và bảng so sánh riêng |
+| [11_quantize_vnlp_vietlpr](notebooks/11_quantize_vnlp_vietlpr.ipynb) | PC i5-14600KF | Calibration train, chọn INT8/INT4 bằng val và đo năm vòng |
 
-Notebook 09/10 mặc định chỉ xem; các cờ cài/train/benchmark đều `False`.
-Đã kiểm điều phối và chạy chế độ xem trên laptop. Phần train/export model thực
-cần kiểm trên PC; cấu hình khởi đầu chưa phải cấu hình tối ưu đã chứng minh cho từng model.
+**09 Run All → 10 Run All → 11 Run All** trên PC, không cần bật cờ hoặc chat tiếp
+để điều phối. Tự kiểm/cài môi trường riêng, kiểm dữ liệu, thử train/export và tìm
+cấu hình bằng val (3 trial ban đầu + tối đa 2 thích nghi/model), resume rồi chốt FP32.
+Đã kiểm điều phối và graph lượng tử mẫu trên laptop; train/export thật RTX5070
+được kiểm ở PC. Ngân sách tìm kiếm hữu hạn không chứng minh tối ưu toàn cục.
 
 ## Bắt đầu trên PC
 
@@ -23,18 +26,12 @@ git pull --ff-only origin dev
 ```
 
 Nếu Git báo thay đổi cục bộ, lưu chúng trước khi chuyển nhánh; không reset/xoá ép.
-Chép riêng **vn-plate-dataset_vnlp.zip** và **VNLP_HANDOFF.txt** sang PC; giải nén
-vào `data/prepared/`, rồi kiểm:
+Chép riêng **vn-plate-dataset_vnlp.zip** vào gốc dự án. Có Python3.11, Git, kernel
+Python đang hoạt động và driver NVIDIA phù hợp; notebook09 tự giải nén/kiểm checksum
+và tái dùng hoặc cài các venv riêng. Không cần chạy lại08 trên PC.
+Kernel Python có sẵn dùng để bootstrap; framework chạy bằng tiến trình riêng.
 
-```powershell
-python .\data\prepared\vn-plate-dataset_vnlp\verify_handoff.py
-```
-
-Nếu môi trường PC chưa có, chạy `.\scripts\setup_pc.ps1` trên RTX5070.
-Nếu đã cài, dùng lại sau kiểm preflight. Kernel 09: **VN-LPR PC training**;
-kernel 10: **VN-LPR CPU benchmark**. Paddle chạy bằng môi trường riêng từ notebook.
-
-Hướng dẫn đầy đủ và prompt tiếp tục: **[docs/vnlp_pc_handoff.md](docs/vnlp_pc_handoff.md)**.
+Hướng dẫn đầy đủ: **[docs/vnlp_pc_handoff.md](docs/vnlp_pc_handoff.md)**.
 Code không tự train trên laptop; giữ dữ liệu và trọng số ngoài Git.
 
 ## Dataset VNLP đã chốt
@@ -67,7 +64,7 @@ Fingerprint: `55a8706c36467bf8035319872cd734b9c03747c8d9034215930ba78d473ab8cd`.
 
 Profile mới: `configs/ocr/vnlp_training.json`; kết quả: `runs/ocr_vnlp/`.
 Chỉ train cập nhật trọng số, val chọn checkpoint/cấu hình, test đánh giá cuối.
-Trên PC cần kiểm hội tụ và điều chỉnh theo từng model bằng val trước chốt test.
+Notebook09 tự thử cấu hình, ghi đường học và trạng thái hội tụ bằng val trước chốt test.
 CCT/Paddle có pretraining bên ngoài; chưa chứng minh toàn bộ lịch sử pretraining
 không giao test. Không gọi đây là so sánh thuần kiến trúc hoặc cùng ngân sách train.
 

@@ -18,6 +18,7 @@ def native_config():
     cfg["run_dir"] = str(directory("VietLPR_v1").resolve())
     cfg["seed"] = profile["seed"]
     cfg["dataset_fingerprint"] = profile["dataset_fingerprint"]
+    cfg["train"].update(model.get("source_training", {}))
     return cfg
 
 
@@ -29,11 +30,19 @@ def train():
     cfg = native_config()
     for task in ("det", "rec"):
         # Resume đúng thư mục mới; không lấy trọng số lượt v2 cũ.
-        source_train(cfg, task, device="cuda", resume=True)
-    save_json(directory("VietLPR_v1") / "progress.json", {
-        "complete": True, "public_name": "VietLPR_v1", "architecture": "vietlpr_v2",
-        "dataset": settings()["dataset_fingerprint"], "config": cfg,
-    })
+        source_train(
+            cfg, task, device="cuda", resume=True, limit=settings().get("smoke_limit")
+        )
+    save_json(
+        directory("VietLPR_v1") / "progress.json",
+        {
+            "complete": True,
+            "public_name": "VietLPR_v1",
+            "architecture": "vietlpr_v2",
+            "dataset": settings()["dataset_fingerprint"],
+            "config": cfg,
+        },
+    )
 
 
 def export():
@@ -45,10 +54,15 @@ def export():
         raise ValueError("Chưa train xong VietLPR theo profile mới")
     output = Path(source_export(cfg))
     save_json(output / "runtime.json", {"family": "vietlpr"})
-    return freeze("VietLPR_v1", {
-        "training_performed": True, "architecture": "vietlpr_v2",
-        "renamed_from": "VietLPR_v2", "initialization": "random",
-        "source_reference": cfg["source_reference"],
-        "selection": "native EMA, val Hm+IoU for DET; val ACC-0.1*CER for REC",
-        "conversion_checks": read_json(output / "export_check.json"),
-    })
+    return freeze(
+        "VietLPR_v1",
+        {
+            "training_performed": True,
+            "architecture": "vietlpr_v2",
+            "renamed_from": "VietLPR_v2",
+            "initialization": "random",
+            "source_reference": cfg["source_reference"],
+            "selection": "native EMA, val Hm+IoU for DET; val ACC-0.1*CER for REC",
+            "conversion_checks": read_json(output / "export_check.json"),
+        },
+    )

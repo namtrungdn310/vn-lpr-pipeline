@@ -29,6 +29,8 @@
     "models_config": "configs/ocr/vnlp_training.json",
     "train_notebook": "notebooks/09_train_vnlp_models.ipynb",
     "benchmark_notebook": "notebooks/10_evaluate_vnlp_models.ipynb",
-    "notes": "Current VNLP run: retrain all seven OCR models, FP32 export, fixed-CPU benchmark."
+    "notes": "Current VNLP run: automatic val-only bounded search, all seven FP32 exports, common CPU benchmark, new VietLPR INT8/INT4 comparison.",
+    "automation_config": "configs/ocr/vnlp_automation.json",
+    "quantization_notebook": "notebooks/11_quantize_vnlp_vietlpr.ipynb"
   }
 }

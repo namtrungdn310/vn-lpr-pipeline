@@ -21,7 +21,15 @@ def settings():
     if cfg["precision"] != "FP32":
         raise ValueError("Lượt này chỉ dùng FP32")
     if cfg.get("profile") == "vnlp_seven_fp32_v1":
-        if cfg["run_dir"] != "runs/ocr_vnlp" or len(cfg["models"]) != 7 or not all(m["train"] for m in cfg["models"]):
+        run = (ROOT / cfg["run_dir"]).resolve()
+        allowed = (ROOT / "runs/ocr_vnlp").resolve()
+        trial = cfg.get("trial_context")
+        valid_run = run == allowed or (trial and run.is_relative_to(allowed / "tuning"))
+        if (
+            not valid_run
+            or len(cfg["models"]) != 7
+            or not all(m["train"] for m in cfg["models"])
+        ):
             raise ValueError("Profile VNLP cần thư mục riêng và train đủ bảy OCR")
     return cfg
 
@@ -33,6 +41,16 @@ def entry(name):
 def directory(name=None):
     root = ROOT / settings()["run_dir"]
     return root / name if name else root
+
+
+def training_for(name):
+    """Mỗi model có tham số riêng, không đổi thông số model khác."""
+    return {**settings()["training"], **entry(name).get("training", {})}
+
+
+def prepared_directory():
+    cfg = settings()
+    return ROOT / cfg.get("prepared_data_dir", str(directory() / "data"))
 
 
 def digest(path):
@@ -60,16 +78,24 @@ def code_signature():
         )
     ]
     if settings().get("profile") == "vnlp_seven_fp32_v1":
-        paths += [ROOT / "ocr" / n for n in ("train_torch.py", "export.py", "upstream.py", "torch_models.py")]
+        paths += [ROOT / "configs/ocr/vnlp_automation.json"]
+        paths += [
+            ROOT / "ocr" / n
+            for n in ("train_torch.py", "export.py", "upstream.py", "torch_models.py")
+        ]
         paths += sorted((ROOT / "third_party/VietLPR_v2").glob("*.py"))
-    return hashlib.sha256(config_path().read_bytes() + b"".join(p.read_bytes() for p in paths)).hexdigest()
+    return hashlib.sha256(
+        config_path().read_bytes() + b"".join(p.read_bytes() for p in paths)
+    ).hexdigest()
 
 
 def check_fp32(path):
     import onnx
 
     model = onnx.load(str(path), load_external_data=False)
-    if any(t.data_location == onnx.TensorProto.EXTERNAL for t in model.graph.initializer):
+    if any(
+        t.data_location == onnx.TensorProto.EXTERNAL for t in model.graph.initializer
+    ):
         raise ValueError("ONNX phải gói trọng số trong một file")
     if any(
         t.data_type in (onnx.TensorProto.FLOAT16, onnx.TensorProto.BFLOAT16)
@@ -113,11 +139,14 @@ def freeze(name, details):
         "precision": "FP32",
         "files": files,
         "dataset": cfg["dataset_fingerprint"],
-        "val_signature": split_signature(read_split(ROOT / cfg["dataset"], "val", "det")),
+        "val_signature": split_signature(
+            read_split(ROOT / cfg["dataset"], "val", "det")
+        ),
         "training_config": cfg,
         "export_code_signature": code_signature(),
         "selection_split": "val",
         "details": details,
+        "smoke_only": bool(cfg.get("smoke_limit")),
     }
     save_json(base / "frozen.json", state)
     return state
@@ -133,6 +162,8 @@ def validate_frozen(name):
         or state["training_config"] != settings()
     ):
         raise ValueError("Model khác tên, precision, dataset hoặc cấu hình train")
+    if state.get("smoke_only") and not settings().get("smoke_limit"):
+        raise ValueError("Không dùng model smoke làm model chính")
     if any(digest(base / p) != sha for p, sha in state["files"].items()):
         raise ValueError("Model hoặc cấu hình suy luận đã thay đổi")
     return state

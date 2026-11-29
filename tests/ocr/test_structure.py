@@ -19,7 +19,7 @@ class StructureTests(unittest.TestCase):
 
     def test_paddle_sources_point_to_catalog_and_pinned_processors(self):
         sources = json.loads((ROOT / "configs/ocr/sources.json").read_text(encoding="utf-8"))
-        self.assertEqual(set(sources), {"vietlpr_v1", "adaptation", "paddle_suite", "public_vn"})
+        self.assertEqual(set(sources), {"vietlpr_v1", "adaptation", "vnlp", "paddle_suite", "public_vn"})
         paddle = sources["paddle_suite"]
         self.assertTrue((ROOT / paddle["models_config"]).is_file())
         self.assertEqual(len(load_catalog()["variants"]), 7)

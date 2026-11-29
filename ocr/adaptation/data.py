@@ -12,10 +12,16 @@ from .common import settings, directory, digest, read_json
 
 def verify_dataset():
     cfg = settings()
-    baseline = read_json(ROOT / "metadata/baseline.json")
+    baseline = read_json(ROOT / cfg.get("dataset_manifest", "metadata/baseline.json"))
     if baseline["content_fingerprint"] != cfg["dataset_fingerprint"]:
         raise ValueError("Baseline dataset khác bản đã chốt")
     root = ROOT / cfg["dataset"]
+    if cfg.get("dataset_manifest"):
+        if baseline.get("review_status") != "selected_images_checked":
+            raise ValueError("Dataset mới chưa chốt kiểm dữ liệu")
+        from dataset_preparation.verify_handoff import verify
+        verify(root)
+        return root
     for relative, expected in baseline["files"].items():
         if digest(root / relative) != expected:
             raise ValueError(f"Dataset bị thay đổi: {relative}")

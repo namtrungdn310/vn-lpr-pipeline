@@ -1,4 +1,4 @@
-param([switch]$SkipPaddle)
+param([switch]$SkipPaddle, [ValidateSet('vnlp','legacy')][string]$Profile = 'vnlp')
 
 # Cài môi trường riêng trên PC; không sửa các venv của ThinkPad.
 $ErrorActionPreference = 'Stop'
@@ -9,7 +9,14 @@ function Invoke-Checked {
     & $Program @Arguments
     if ($LASTEXITCODE -ne 0) { throw "Command failed: $Program $Arguments" }
 }
-Invoke-Checked 'nvidia-smi' @()
+$gpuNames = & nvidia-smi --query-gpu=name --format=csv,noheader
+if ($LASTEXITCODE -ne 0 -or ($gpuNames -join ' ') -notmatch '\bRTX\s+5070\b') {
+    throw 'Setup requires the home PC RTX 5070; no GPU packages have been installed.'
+}
+$previousProfile = $env:VN_LPR_OCR_CONFIG
+$profileFile = if ($Profile -eq 'vnlp') { 'configs/ocr/vnlp_training.json' } else { 'configs/ocr/adaptation.json' }
+$env:VN_LPR_OCR_CONFIG = Join-Path $projectRoot $profileFile
+try {
 foreach ($folder in @('.venv-train-torch', '.venv-benchmark')) {
     if (!(Test-Path -LiteralPath "$folder\Scripts\python.exe")) {
         Invoke-Checked 'py' @('-3.11', '-m', 'venv', $folder)
@@ -36,4 +43,8 @@ $env:KERAS_BACKEND = 'torch'
 Invoke-Checked $torchPy @('-m','ocr.adaptation.preflight','sources')
 Invoke-Checked $torchPy @('-m','ipykernel','install','--user','--name','vn-lpr-train-pc','--display-name','VN-LPR PC training')
 Invoke-Checked '.venv-benchmark\Scripts\python.exe' @('-m','ipykernel','install','--user','--name','vn-lpr-benchmark-pc','--display-name','VN-LPR CPU benchmark')
-Write-Output 'Setup complete. Copy dataset and baseline transfer ZIP before training.'
+Write-Output 'Setup complete. Use notebook 09 for the new VNLP run; notebook 02 is the historical v2 run.'
+} finally {
+    if ($null -eq $previousProfile) { Remove-Item Env:VN_LPR_OCR_CONFIG -ErrorAction SilentlyContinue }
+    else { $env:VN_LPR_OCR_CONFIG = $previousProfile }
+}

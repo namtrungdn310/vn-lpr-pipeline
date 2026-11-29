@@ -1,4 +1,4 @@
-"""Điều phối sáu lượt train; VietLPR đã chốt không được train lại."""
+"""Train/export theo profile; hồ sơ v2 cũ vẫn giữ VietLPR đã chốt."""
 
 import argparse
 import os
@@ -58,7 +58,14 @@ def run(models=None):
     if any(not entry(n)["train"] for n in names):
         raise ValueError("VietLPR_v1 đã chốt, không train lại")
     with model_lock(directory() / "training"):
-        validate_frozen("VietLPR_v1")
+        if cfg.get("profile") == "vnlp_seven_fp32_v1":
+            checked_run([python_for("cct"), "-m", "ocr.adaptation.preflight", "torch"],
+                        directory() / "logs/preflight_torch.log")
+            if any(entry(n)["family"] == "paddle" for n in names):
+                checked_run([python_for("paddle"), "-m", "ocr.adaptation.preflight", "paddle"],
+                            directory() / "logs/preflight_paddle.log")
+        if not entry("VietLPR_v1")["train"]:
+            validate_frozen("VietLPR_v1")
         prepare()
         for name in names:
             model = entry(name)
@@ -122,8 +129,11 @@ def main():
     name = args.model[0]
     family = entry(name)["family"]
     if family == "vietlpr":
-        raise ValueError("Không train/export lại VietLPR đã chốt")
-    if family == "paddle":
+        if not entry(name)["train"]:
+            raise ValueError("Không train/export lại VietLPR đã chốt")
+        from . import vietlpr
+        getattr(vietlpr, args.action)()
+    elif family == "paddle":
         from . import paddle
 
         getattr(paddle, args.action)(name)

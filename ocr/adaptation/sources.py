@@ -35,20 +35,36 @@ def checkout(kind):
         or not expected_file.exists()
     ):
         subprocess.run(
-            ["git", "-C", str(target), "fetch", "--depth", "1", "origin", source["revision"]],
+            [
+                "git",
+                "-C",
+                str(target),
+                "fetch",
+                "--depth",
+                "1",
+                "origin",
+                source["revision"],
+            ],
             check=True,
         )
         subprocess.run(
-            ["git", "-C", str(target), "checkout", "--detach", source["revision"]], check=True
+            ["git", "-C", str(target), "checkout", "--detach", source["revision"]],
+            check=True,
         )
-    if subprocess.run(["git", "-C", str(target), "diff", "--quiet", "HEAD", "--", "."]).returncode:
-        raise ValueError("Mã nguồn upstream đã sửa; không train/export khi khác commit đã chốt")
+    if subprocess.run(
+        ["git", "-C", str(target), "diff", "--quiet", "HEAD", "--", "."]
+    ).returncode:
+        raise ValueError(
+            "Mã nguồn upstream đã sửa; không train/export khi khác commit đã chốt"
+        )
     return target
 
 
 def asset(name):
     entry = settings()["assets"][name]
     target = directory() / "pretrained" / name
+    if settings().get("trial_context"):
+        target = ROOT / "runs/pc_setup/assets" / name
     target.parent.mkdir(parents=True, exist_ok=True)
     if not target.exists():
         cached = ROOT / "runs/pc_setup/assets" / name
@@ -56,9 +72,10 @@ def asset(name):
             shutil.copy2(cached, target)
         else:
             temporary = target.with_suffix(target.suffix + ".partial")
-            with urllib.request.urlopen(entry["url"], timeout=90) as response, temporary.open(
-                "wb"
-            ) as stream:
+            with (
+                urllib.request.urlopen(entry["url"], timeout=90) as response,
+                temporary.open("wb") as stream,
+            ):
                 shutil.copyfileobj(response, stream)
             if digest(temporary) != entry["sha256"]:
                 raise ValueError(f"Sai SHA trọng số tải về: {name}")

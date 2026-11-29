@@ -12,14 +12,16 @@ from ocr.data import image
 from ocr.metrics import text_scores
 from ocr.public_vn_runtime import model_input, decode_lprnet
 from ocr.public_vn_export import definitions, explicit_pools
-from .common import settings, entry, directory, read_json, digest, freeze
+from .common import settings, training_for, entry, directory, read_json, digest, freeze
 from .data import rows
 
 
 def source_model():
     catalog = read_json(ROOT / "configs/ocr/public_vn.json")
     variant = next(v for v in catalog["variants"] if v["family"] == "lprnet")
-    source = next(s for s in catalog["source_files"] if s["filename"] == "lprnet/LPRNet.py")
+    source = next(
+        s for s in catalog["source_files"] if s["filename"] == "lprnet/LPRNet.py"
+    )
     folder = directory("LPRNet_VN") / "source"
     folder.mkdir(parents=True, exist_ok=True)
     initialization = entry("LPRNet_VN").get("initialization", "pretrained")
@@ -36,13 +38,19 @@ def source_model():
         if digest(path) != spec["sha256"]:
             raise ValueError("LPRNet nguồn hoặc trọng số sai SHA")
     namespace = {"torch": torch, "nn": nn, "__name__": "lprnet_source"}
-    definitions(folder / "LPRNet.py", namespace, {"small_basic_block", "LPRNet", "build_lprnet"})
+    definitions(
+        folder / "LPRNet.py", namespace, {"small_basic_block", "LPRNet", "build_lprnet"}
+    )
     model = namespace["build_lprnet"](
         lpr_max_len=9, phase="train", class_num=len(variant["chars"]), dropout_rate=0.5
     )
     if initialization == "pretrained":
         model.load_state_dict(
-            torch.load(folder / variant["weights"]["filename"], map_location="cpu", weights_only=True),
+            torch.load(
+                folder / variant["weights"]["filename"],
+                map_location="cpu",
+                weights_only=True,
+            ),
             strict=True,
         )
     return model, variant
@@ -52,20 +60,25 @@ def train():
     if not torch.cuda.is_available():
         raise RuntimeError("LPRNet cần CUDA; không train trên CPU laptop")
     cfg = settings()
+    training = training_for("LPRNet_VN")
     random.seed(cfg["seed"])
     np.random.seed(cfg["seed"])
     torch.manual_seed(cfg["seed"])
     model, variant = source_model()
     model.cuda()
     optimizer = torch.optim.AdamW(
-        model.parameters(), lr=cfg["training"]["lr"], weight_decay=cfg["training"]["weight_decay"]
+        model.parameters(), lr=training["lr"], weight_decay=training["weight_decay"]
     )
-    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, cfg["training"]["epochs"])
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+        optimizer, training["epochs"]
+    )
     loss_fn = nn.CTCLoss(blank=len(variant["chars"]) - 1, zero_infinity=False)
     base = directory("LPRNet_VN")
     state = {"epoch": 0, "best": [-1, -1], "wait": 0, "config": cfg}
     if (base / "last.pth").exists():
-        checkpoint = torch.load(base / "last.pth", map_location="cpu", weights_only=False)
+        checkpoint = torch.load(
+            base / "last.pth", map_location="cpu", weights_only=False
+        )
         state = checkpoint["state"]
         if state["config"] != cfg:
             raise ValueError("Cấu hình khác checkpoint LPRNet")
@@ -82,16 +95,18 @@ def train():
     lookup = {c: i for i, c in enumerate(variant["chars"][:-1])}
     if any(set(row["text"]) - lookup.keys() for row in train_rows + val_rows):
         raise ValueError("LPRNet charset không phủ nhãn")
-    for epoch in range(state["epoch"], cfg["training"]["epochs"]):
+    for epoch in range(state["epoch"], training["epochs"]):
         model.train()
         epoch_rows = train_rows.copy()
         random.shuffle(epoch_rows)
         losses = []
-        batch = cfg["training"]["rec_batch"]
+        batch = training["rec_batch"]
         for start in range(0, len(epoch_rows), batch):
             selected = epoch_rows[start : start + batch]
             x = torch.from_numpy(
-                np.concatenate([model_input(image(r["path"]), variant) for r in selected])
+                np.concatenate(
+                    [model_input(image(r["path"]), variant) for r in selected]
+                )
             ).cuda()
             targets = torch.tensor(
                 [lookup[c] for r in selected for c in r["text"]], dtype=torch.long
@@ -124,22 +139,35 @@ def train():
             # Native có global normalization theo batch; val/inference phải batch 1.
             for row in val_rows:
                 output = (
-                    model(torch.from_numpy(model_input(image(row["path"]), variant)).cuda())
+                    model(
+                        torch.from_numpy(
+                            model_input(image(row["path"]), variant)
+                        ).cuda()
+                    )
                     .cpu()
                     .numpy()
                 )
                 predictions.append(decode_lprnet(output, variant["chars"]))
         scores = text_scores(predictions, [r["text"] for r in val_rows])
+        history_path = base / "history.json"
+        history = read_json(history_path) if history_path.exists() else []
+        history = [r for r in history if r["epoch"] < epoch + 1]
+        history.append(
+            {"epoch": epoch + 1, "train_loss": float(np.mean(losses)), **scores}
+        )
+        save_json(history_path, history)
         criterion = [scores["ACC"], -scores["CER"]]
         state["wait"] += 1
         if criterion > state["best"]:
             state.update(best=criterion, wait=0, best_val=scores, best_epoch=epoch + 1)
             torch.save(
-                {k: v.detach().cpu() for k, v in model.state_dict().items()}, base / "best.pth"
+                {k: v.detach().cpu() for k, v in model.state_dict().items()},
+                base / "best.partial.pth",
             )
+            (base / "best.partial.pth").replace(base / "best.pth")
         state["epoch"] = epoch + 1
         state["complete"] = (
-            state["wait"] >= cfg["training"]["patience"] or epoch + 1 == cfg["training"]["epochs"]
+            state["wait"] >= training["patience"] or epoch + 1 == training["epochs"]
         )
         checkpoint = {
             "model": model.state_dict(),
@@ -155,7 +183,7 @@ def train():
         (base / "last.partial.pth").replace(base / "last.pth")
         save_json(base / "progress.json", state)
         print(
-            f"LPRNet epoch {epoch+1}: loss={np.mean(losses):.4f}, val ACC={scores['ACC']:.2f} CER={scores['CER']:.2f}",
+            f"LPRNet epoch {epoch + 1}: loss={np.mean(losses):.4f}, val ACC={scores['ACC']:.2f} CER={scores['CER']:.2f}",
             flush=True,
         )
         if state["complete"]:
@@ -171,7 +199,9 @@ def export():
     if not state.get("complete"):
         raise ValueError("Chưa train xong LPRNet")
     model, variant = source_model()
-    model.load_state_dict(torch.load(base / "best.pth", map_location="cpu", weights_only=True))
+    model.load_state_dict(
+        torch.load(base / "best.pth", map_location="cpu", weights_only=True)
+    )
     model.eval()
     original = copy.deepcopy(model)
     explicit_pools(model)
@@ -189,7 +219,9 @@ def export():
         opset_version=17,
         dynamo=False,
     )
-    engine = ort.InferenceSession(str(out / "model.onnx"), providers=["CPUExecutionProvider"])
+    engine = ort.InferenceSession(
+        str(out / "model.onnx"), providers=["CPUExecutionProvider"]
+    )
     checks = []
     for row in rows("val")[:3]:
         data = model_input(image(row["path"]), variant)
@@ -198,7 +230,10 @@ def export():
         actual = engine.run(None, {"input": data})[0]
         np.testing.assert_allclose(actual, reference, rtol=1e-3, atol=1e-4)
         checks.append(
-            {"image": row["relative"], "max_abs": float(np.max(np.abs(actual - reference)))}
+            {
+                "image": row["relative"],
+                "max_abs": float(np.max(np.abs(actual - reference))),
+            }
         )
     save_json(out / "runtime.json", {"family": "lprnet", "chars": variant["chars"]})
     return freeze(
@@ -207,6 +242,8 @@ def export():
             "best_val": state["best_val"],
             "conversion_checks": checks,
             "source_revision": variant["revision"],
-            "initialization": variant["weights"] if entry("LPRNet_VN").get("initialization", "pretrained") == "pretrained" else "random; public architecture only",
+            "initialization": variant["weights"]
+            if entry("LPRNet_VN").get("initialization", "pretrained") == "pretrained"
+            else "random; public architecture only",
         },
     )

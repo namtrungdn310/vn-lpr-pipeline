@@ -2,12 +2,13 @@
 
 import csv
 import json
+from pathlib import Path
 
 import cv2
 
 from ocr.config import ROOT, save_json
 from ocr.data import read_split, image, split_signature
-from .common import settings, directory, digest, read_json
+from .common import settings, prepared_directory, digest, read_json
 
 
 def verify_dataset():
@@ -20,6 +21,7 @@ def verify_dataset():
         if baseline.get("review_status") != "selected_images_checked":
             raise ValueError("Dataset mới chưa chốt kiểm dữ liệu")
         from dataset_preparation.verify_handoff import verify
+
         verify(root)
         return root
     for relative, expected in baseline["files"].items():
@@ -30,10 +32,23 @@ def verify_dataset():
 
 def prepare():
     root = verify_dataset()
-    out = directory() / "data"
+    out = prepared_directory()
     out.mkdir(parents=True, exist_ok=True)
-    previous = read_json(out / "manifest.json") if (out / "manifest.json").is_file() else None
-    if previous and previous.get("dataset") == settings()["dataset_fingerprint"]:
+    previous = (
+        read_json(out / "manifest.json") if (out / "manifest.json").is_file() else None
+    )
+    recipe = digest(Path(__file__).with_name("preprocessing.py"))
+    if (
+        previous
+        and previous.get("dataset") == settings()["dataset_fingerprint"]
+        and previous.get("preprocessing") == recipe
+        and previous.get("smoke_limit") == settings().get("smoke_limit")
+        and previous.get("files")
+        and all(
+            (out / f).is_file() and digest(out / f) == h
+            for f, h in previous["files"].items()
+        )
+    ):
         if all(
             (out / f"{split}_{branch}.txt").is_file()
             for split in ("train", "val")
@@ -43,10 +58,10 @@ def prepare():
     signatures = {}
     for split in ("train", "val"):
         for branch in ("det", "rec"):
-            rows = read_split(root, split, branch)
-            signatures[f"{split}/{branch}"] = split_signature(rows)
+            values = rows(split, branch)
+            signatures[f"{split}/{branch}"] = split_signature(values)
             lines = []
-            for row in rows:
+            for row in values:
                 payload = (
                     row["text"]
                     if branch == "rec"
@@ -58,18 +73,24 @@ def prepare():
                         ensure_ascii=False,
                     )
                 )
-                lines.append(str(row["path"].resolve()).replace("\\", "/") + "\t" + payload)
-            (out / f"{split}_{branch}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+                lines.append(
+                    str(row["path"].resolve()).replace("\\", "/") + "\t" + payload
+                )
+            (out / f"{split}_{branch}.txt").write_text(
+                "\n".join(lines) + "\n", encoding="utf-8"
+            )
         # CCT đọc toàn biển như lúc inference, không dùng box GT để crop.
         from .preprocessing import cct_image
 
-        rows = read_split(root, split, "det")
-        with (out / f"{split}_cct.csv").open("w", newline="", encoding="utf-8") as stream:
+        values = rows(split, "det")
+        with (out / f"{split}_cct.csv").open(
+            "w", newline="", encoding="utf-8"
+        ) as stream:
             writer = csv.writer(stream)
             writer.writerow(["image_path", "plate_text"])
-            for i, row in enumerate(rows):
+            for i, row in enumerate(values):
                 if i % 100 == 0:
-                    print(f"CCT {split}: {i}/{len(rows)}", flush=True)
+                    print(f"CCT {split}: {i}/{len(values)}", flush=True)
                 if len(row["text"]) > 9:
                     raise ValueError("CCT nguồn chỉ có chín slot; không cắt nhãn")
                 pixels = cct_image(image(row["path"]))
@@ -87,10 +108,21 @@ def prepare():
             "signatures": signatures,
             "splits": ["train", "val"],
             "test_used": False,
+            "smoke_limit": settings().get("smoke_limit"),
+            "preprocessing": recipe,
+            "files": {
+                p.relative_to(out).as_posix(): digest(p)
+                for p in sorted(out.rglob("*"))
+                if p.is_file() and p.name != "manifest.json"
+            },
         },
     )
     return out
 
 
 def rows(split, branch="det"):
-    return read_split(ROOT / settings()["dataset"], split, branch)
+    cfg = settings()
+    if cfg.get("smoke_limit") and split not in ("train", "val"):
+        raise ValueError("Model smoke không được đọc test")
+    values = read_split(ROOT / cfg["dataset"], split, branch)
+    return values[: cfg["smoke_limit"]] if cfg.get("smoke_limit") else values

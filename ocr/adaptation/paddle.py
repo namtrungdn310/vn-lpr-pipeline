@@ -2,6 +2,7 @@
 
 import math
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -9,7 +10,16 @@ import sys
 import yaml
 
 from ocr.config import ROOT, save_json
-from .common import settings, entry, directory, read_json, digest, freeze
+from .common import (
+    settings,
+    training_for,
+    prepared_directory,
+    entry,
+    directory,
+    read_json,
+    digest,
+    freeze,
+)
 from .sources import checkout, asset
 from .data import rows
 
@@ -19,7 +29,7 @@ def config_for(name, task, source):
     path = source / f"configs/{task}/{model['version']}/{name}_{task}.yml"
     config = yaml.safe_load(path.read_text(encoding="utf-8"))
     run = directory(name) / task
-    training = cfg["training"]
+    training = training_for(name)
     batch = training["det_batch" if task == "det" else "rec_batch"]
     global_ = config["Global"]
     global_.update(
@@ -29,20 +39,31 @@ def config_for(name, task, source):
         use_amp=False,
         seed=cfg["seed"],
         save_model_dir=str(run),
-        save_epoch_step=1,
+        save_epoch_step=training["epochs"],
         pretrained_model=str(asset(f"{name}_{task}_pretrained.pdparams")),
         checkpoints=None,
         eval_batch_step=[0, max(1, math.ceil(len(rows("train", task)) / batch))],
+        eval_batch_epoch=None if cfg.get("smoke_limit") else 1,
         use_visualdl=False,
     )
-    config["Optimizer"]["lr"]["learning_rate"] = training["lr"]
+    lr = config["Optimizer"]["lr"]
+    lr["learning_rate"] = (
+        lr["learning_rate"] * training["paddle_lr_scale"]
+        if "paddle_lr_scale" in training
+        else training["lr"]
+    )
+    if cfg.get("smoke_limit"):
+        lr["warmup_epoch"] = 0
+        global_["eval_batch_step"] = [0, 1]
     for split, key in (("train", "Train"), ("val", "Eval")):
         data = config[key]["dataset"]
         data["data_dir"] = str(ROOT)
-        data["label_file_list"] = [str(directory() / "data" / f"{split}_{task}.txt")]
+        data["label_file_list"] = [str(prepared_directory() / f"{split}_{task}.txt")]
         loader = config[key]["loader"]
         loader.update(
-            num_workers=0, batch_size_per_card=batch if split == "train" else 1, drop_last=False
+            num_workers=0,
+            batch_size_per_card=batch if split == "train" else 1,
+            drop_last=False,
         )
         if "sampler" in config[key]:
             config[key]["sampler"]["first_bs"] = batch
@@ -50,7 +71,9 @@ def config_for(name, task, source):
             # Không lật ngang chữ; giữ các augment còn lại của cấu hình nguồn.
             if op.get("IaaAugment"):
                 op["IaaAugment"]["augmenter_args"] = [
-                    a for a in op["IaaAugment"]["augmenter_args"] if a["type"] != "Fliplr"
+                    a
+                    for a in op["IaaAugment"]["augmenter_args"]
+                    if a["type"] != "Fliplr"
                 ]
             for value in op.values():
                 if isinstance(value, dict) and "total_epoch" in value:
@@ -60,19 +83,49 @@ def config_for(name, task, source):
         global_["character_dict_path"] = str(source / global_["character_dict_path"])
     target = directory(name) / f"{task}.yml"
     target.parent.mkdir(parents=True, exist_ok=True)
-    if target.is_file() and yaml.safe_load(target.read_text(encoding="utf-8")) != config:
+    if (
+        target.is_file()
+        and yaml.safe_load(target.read_text(encoding="utf-8")) != config
+    ):
         raise ValueError("Config đã đổi; không resume lên lượt khác cấu hình")
-    target.write_text(yaml.safe_dump(config, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    target.write_text(
+        yaml.safe_dump(config, allow_unicode=True, sort_keys=False), encoding="utf-8"
+    )
     return target, config
 
 
-def execute(command, source):
-    subprocess.run(
-        [str(x) for x in command],
-        cwd=source,
-        check=True,
-        env={**os.environ, "PYTHONIOENCODING": "utf-8", "FLAGS_enable_pir_api": "1"},
-    )
+def execute(command, source, log=None):
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8", "FLAGS_enable_pir_api": "1"}
+    if log is None:
+        return subprocess.run(
+            [str(x) for x in command], cwd=source, check=True, env=env
+        )
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with (
+        log.open("a", encoding="utf-8") as stream,
+        subprocess.Popen(
+            [str(x) for x in command],
+            cwd=source,
+            env=env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        ) as process,
+    ):
+        for line in process.stdout:
+            print(line, end="", flush=True)
+            stream.write(line)
+            stream.flush()
+            if re.search(r"\b\w*loss\w*\s*:\s*(?:nan|[+-]?inf)\b", line, re.IGNORECASE):
+                process.kill()
+                process.wait()
+                raise RuntimeError(
+                    "Paddle loss NaN/Inf; loại trial, không xuất model lỗi"
+                )
+        if process.wait():
+            raise RuntimeError(f"Paddle train lỗi; xem {log}")
 
 
 def train(name):
@@ -94,7 +147,7 @@ def train(name):
         cmd = [sys.executable, "-u", source / "tools/train.py", "-c", path]
         if (run / "latest.pdparams").is_file():
             cmd += ["-o", f"Global.checkpoints={run / 'latest'}"]
-        execute(cmd, source)
+        execute(cmd, source, run / "train_console.log")
         if not (run / "best_accuracy.pdparams").is_file():
             raise FileNotFoundError("Train chưa tạo best trên val")
         save_json(
@@ -103,6 +156,8 @@ def train(name):
                 "config_sha256": digest(path),
                 "selection_split": "val",
                 "checkpoint": "best_accuracy",
+                "epochs_budget": config["Global"]["epoch_num"],
+                "optimizer_lr": config["Optimizer"]["lr"]["learning_rate"],
             },
         )
 
@@ -112,7 +167,7 @@ def export(name):
     import onnxruntime as ort
     import paddle.inference as inference
     from ocr.data import image
-    from ocr.paddle_suite_runtime import Preprocessor, PaddlePipeline
+    from ocr.paddle_suite_runtime import Preprocessor
 
     source = checkout("paddle")
     base = directory(name)
@@ -178,7 +233,9 @@ def export(name):
             handle.reshape(data.shape)
             handle.copy_from_cpu(data)
             predictor.run()
-            reference = predictor.get_output_handle(predictor.get_output_names()[0]).copy_to_cpu()
+            reference = predictor.get_output_handle(
+                predictor.get_output_names()[0]
+            ).copy_to_cpu()
             actual = engine.run(None, {engine.get_inputs()[0].name: data})[0]
             np.testing.assert_allclose(actual, reference, rtol=1e-3, atol=1e-4)
             checks.append(

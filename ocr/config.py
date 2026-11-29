@@ -6,7 +6,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 SOURCE_CHARS = "0123456789ABCDEFGHJKLMNPRSTUVXYZ"
-NAMES = ("vietlpr_v2",)  # Mã nguồn/checkpoint notebook; tên công bố hiện tại VietLPR_v1.
+NAMES = (
+    "vietlpr_v2",
+)  # Mã nguồn/checkpoint notebook; tên công bố hiện tại VietLPR_v1.
 
 
 def load_config(name_or_path):
@@ -28,11 +30,16 @@ def same_training_config(first, second):
     """Đổi vị trí file cấu hình không làm thay đổi một lượt train."""
     if not isinstance(first, dict) or not isinstance(second, dict):
         return False
-    return ({k: v for k, v in first.items() if k != "config_path"}
-            == {k: v for k, v in second.items() if k != "config_path"})
+    return {k: v for k, v in first.items() if k != "config_path"} == {
+        k: v for k, v in second.items() if k != "config_path"
+    }
 
 
 def save_json(path, data):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(
+        json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    temporary.replace(path)

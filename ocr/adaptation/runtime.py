@@ -11,7 +11,13 @@ from .common import directory, validate_frozen, read_json
 
 def pipeline(name, threads=4):
     validate_frozen(name)
-    base = directory(name)
+    return pipeline_from_directory(directory(name), threads)
+
+
+def pipeline_from_directory(base, threads=4):
+    from pathlib import Path
+
+    base = Path(base)
     runtime = read_json(base / "onnx/runtime.json")
     family = runtime["family"]
     if family == "vietlpr":
@@ -54,7 +60,9 @@ def pipeline(name, threads=4):
             data = model_input(pixels, runtime)
         if data is None:
             return {"text": ""}
-        data = data.astype(np.float32 if spec.type == "tensor(float)" else np.uint8, copy=False)
+        data = data.astype(
+            np.float32 if spec.type == "tensor(float)" else np.uint8, copy=False
+        )
         output = engine.run(None, {spec.name: data})[0]
         if not np.isfinite(output).all():
             raise ValueError("Output NaN/Inf")

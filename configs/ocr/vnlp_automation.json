@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "minimum_project_free_gib": 35,
+  "initial_trials_per_model": 3,
+  "adaptive_trials_per_model": 2,
+  "oom_retries": 3,
+  "smoke_samples": 16,
+  "late_best_fraction": 0.85,
+  "extension_factor": 1.5,
+  "maximum_epoch_factor": 2.0,
+  "prune_nonwinner_native_checkpoints": true,
+  "selection_split": "val",
+  "selection": "full pipeline ACC descending, CER ascending, stable trial order on ties",
+  "models": {
+    "VietLPR_v1": {"lr_factors": [0.5, 1.0, 2.0], "base_det_lr": 0.002, "base_rec_lr": 0.0015, "epochs": 200},
+    "CCT_S_VN": {"lr_factors": [0.3, 1.0, 3.0], "base_lr": 0.0001, "epochs": 100},
+    "PP-OCRv4_mobile": {"lr_factors": [0.1, 0.3, 1.0], "epochs": 100, "base_lr": "official per-task YAML"},
+    "PP-OCRv6_small": {"lr_factors": [0.1, 0.3, 1.0], "epochs": 100, "base_lr": "official per-task YAML"},
+    "PP-OCRv5_mobile": {"lr_factors": [0.1, 0.3, 1.0], "epochs": 100, "base_lr": "official per-task YAML"},
+    "PP-OCRv6_tiny": {"lr_factors": [0.1, 0.3, 1.0], "epochs": 100, "base_lr": "official per-task YAML"},
+    "LPRNet_VN": {"lr_factors": [0.2, 1.0, 2.0], "base_lr": 0.0005, "epochs": 100}
+  },
+  "quantization": {
+    "calibration_det_train": 256,
+    "calibration_rec_train": 128,
+    "val_rounds": 3,
+    "maximum_acc_loss_pp": 0.5,
+    "maximum_cer_increase_pp": 0.2,
+    "int4_blocks": [32, 128],
+    "int8_candidates": [
+      {"name": "rec_conv_s8s8", "tasks": ["rec"], "method": "minmax", "activation": "s8", "weight": "s8", "ops": ["Conv", "Relu"]},
+      {"name": "rec_conv_u8s8", "tasks": ["rec"], "method": "minmax", "activation": "u8", "weight": "s8", "ops": ["Conv", "Relu"]},
+      {"name": "rec_conv_u8u8", "tasks": ["rec"], "method": "minmax", "activation": "u8", "weight": "u8", "ops": ["Conv", "Relu"]},
+      {"name": "rec_dynamic_matmul", "tasks": ["rec"], "method": "dynamic", "ops": ["MatMul"]},
+      {"name": "det_rec_conv_u8s8", "tasks": ["det", "rec"], "method": "minmax", "activation": "u8", "weight": "s8", "ops": ["Conv", "Relu"]}
+    ]
+  }
+}

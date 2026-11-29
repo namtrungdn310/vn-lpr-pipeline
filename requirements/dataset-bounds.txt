@@ -1,4 +1,4 @@
 -r dataset.txt
-# Chỉ cần khi chạy nhánh DB hỗ trợ siết bốn cạnh.
+# Cần cho siết box bằng DB và chuẩn bị VNLP trong notebook 08.
 rapidocr_onnxruntime==1.2.3
 onnxruntime==1.31.0

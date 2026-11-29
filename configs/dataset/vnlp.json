@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "dataset_name": "vn-plate-dataset_vnlp",
+  "source_zip": "data/raw/vnlp/VNLP_detection.zip",
+  "source_sha256": "f9da66c4cb443375ff40be140628ccfb3dc35f22755d82e341299e05b07a4a21",
+  "source_images": 37297,
+  "source_url": "https://github.com/fict-labs/VNLP",
+  "source_reviews": "metadata/vnlp/source_reviews.json",
+  "work_dir": "runs/vnlp_preparation",
+  "destination": "data/prepared/vn-plate-dataset_vnlp",
+  "seed": 20261129,
+  "freeze_selected_splits": true,
+  "split_ratios": {"train": 0.7, "val": 0.15, "test": 0.15},
+  "minimum_export_groups": {"train": 1000, "val": 500, "test": 1000},
+  "proposals": {"method": "whole_plate_db_glyphs", "workers": 8},
+  "review_required": true,
+  "normalization": "ASCII A-Z0-9; giu so 0 dau va thu tu tren-duoi; khong tu thay O0/I1",
+  "notes": "Split theo nhom bien/anh nguon; proposal khong tu dong thanh GT da duyet."
+}

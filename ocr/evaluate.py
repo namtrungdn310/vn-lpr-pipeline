@@ -105,7 +105,7 @@ def code_signature():
     return hashlib.sha256(
         "".join(
             digest(Path(__file__).parent / name)
-            for name in ("runtime.py", "ops_v1.py", "upstream.py", "data.py", "metrics.py", "evaluate.py")
+            for name in ("runtime.py", "upstream.py", "data.py", "metrics.py", "evaluate.py")
         ).encode("ascii")
     ).hexdigest()
 

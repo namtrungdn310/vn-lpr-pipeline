@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "selection_split": "val",
+  "test_used": false,
+  "additional_training_trials": 0,
+  "minimum_native_line_characters": 3,
+  "native_complete_min_characters": 7,
+  "minimum_row_confidence": 0.85,
+  "derivation": "The current training split has minimum REC line length 3 and minimum complete plate length 7. Remove shorter DET line hypotheses. Prefer a complete native hypothesis when its CTC confidence exceeds the image-row rescue confidence; retain the existing 0.85 row safeguard.",
+  "calibration_disclosure": "PP6 error investigation also replayed 27 threshold/postprocess combinations, nine confidence/line-length combinations and 16 native-consensus combinations on validation. The operational recipe uses training-derived length limits, not plate-specific corrections. These additional inference investigations are disclosed and do not imply equal total tuning budgets.",
+  "scope": "Apply the same fixed recipe to all four Paddle models, keeping each existing baseline unless full-validation CER improves with loss of at most one correct plate. No filename, label, GT geometry or plate lookup is available at inference.",
+  "validation": "Reproduce the complete existing baseline, then confirm the proposed result through fresh serialized production inference on every validation plate before promotion.",
+  "benchmark": "Include all preprocessing, DET, REC, rescue, filtering and consensus costs in the unchanged FP32 CPU protocol.",
+  "claim": "Best among retained and tested recipes on validation; no proof of a global optimum and no test-based tuning."
+}

@@ -24,6 +24,7 @@ from .common import settings, directory, read_json, code_signature, validate_fro
 from .data import rows, verify_dataset
 from .runtime import pipeline
 from .measurement import measure_pass
+from .pc_setup import is_reference_cpu
 
 PROTOCOL = "adapted_seven_ocr_fp32_fixed_cpu_v1"
 
@@ -89,8 +90,8 @@ def create():
         finalized()
     context = cpu.apply()
     env = environment()
-    if "14600KF" not in env["cpu"]:
-        raise RuntimeError("Lượt này chốt CPU i5-14600KF; không đo thay trên ThinkPad")
+    if not is_reference_cpu(env["cpu"]):
+        raise RuntimeError("Lượt này chốt CPU i5-14600K/KF; không đo thay trên ThinkPad")
     actual_power = power()
     check_power(actual_power)
     names = [m["name"] for m in cfg["models"]]

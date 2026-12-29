@@ -1,0 +1,20 @@
+{
+  "enabled": true,
+  "base_study_id": "53d06accc364f06f",
+  "models_to_review": ["LPRNet_VN", "PP-OCRv6_tiny"],
+  "selection_split": "val",
+  "test_used_for_selection": false,
+  "additional_training_trials": 0,
+  "retained_training_cap": 2,
+  "pilot_samples": 256,
+  "confirmation_samples": 512,
+  "confirmation_candidates": 4,
+  "full_validation_candidates": 2,
+  "seed": 42,
+  "selection": "Within one correct plate of the highest ACC, prefer lower CER; keep baseline unless CER improves and no more than one correct plate is lost.",
+  "main_comparison_models": 7,
+  "extra_vietlpr_variants_in_main_benchmark": false,
+  "vietlpr_selection": "One best already completed original-architecture validation candidate; preserve the old user-pinned pair as a historical control.",
+  "prior_test_exposure": "Earlier benchmark passes were started before this additional review. They are archived as exploratory. New selection reads validation only, but the final benchmark is repeated test evaluation; do not claim a strict single-use untouched holdout.",
+  "claim": "Best among the disclosed retained training/inference candidates, not a proven global optimum or equal HPO budget."
+}

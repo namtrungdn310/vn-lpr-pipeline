@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "enabled": true,
+  "model": "PP-OCRv6_small",
+  "selection_split": "val",
+  "test_used": false,
+  "additional_training_trials": 0,
+  "export_existing_latest_det": true,
+  "pilot_samples": 256,
+  "confirmation_samples": 512,
+  "seed": 42,
+  "confirmation_candidates": 3,
+  "full_validation_candidates": 2,
+  "resize_candidates": ["native_eval", 960, 1280],
+  "crop_geometries": ["minarea", "native_quad"],
+  "unclip_ratios": [1.0, 1.2, 1.4],
+  "rec_input_modes": ["dynamic", "native_eval_fixed"],
+  "decoder_modes": ["greedy", "prefix_beam5"],
+  "beam_width": 5,
+  "beam_top_symbols": 8,
+  "search_stages": [
+    "Geometry/DET-resolution/unclip pilot using the currently selected weights; include the frozen baseline.",
+    "Retained epoch0/native-best REC and DET, plus existing latest DET checkpoints if strict export passes, using the best geometry pilot recipe.",
+    "Greedy and grammar-free prefix CTC beam decoding on the best weight recipes.",
+    "Evaluate up to three candidates on the seeded 512-image confirmation set, then up to two on all validation images through the serialized production runtime."
+  ],
+  "selection": "Keep the frozen baseline unless full validation improves CER without losing more than one correct plate. Within one plate of the best ACC, prefer lower CER. Retain baseline on exact ties; do not use timing measured during GPU training for selection.",
+  "scope": "All tuning is validation-only. Beam search uses model probabilities and its existing dictionary, with no plate grammar, province lookup or GT correction. No GPU training is started. Existing checkpoints are exported on CPU with unchanged strict parity tolerances.",
+  "resources": "Background-priority pilot/export on E cores, bounded ORT session cache and memory guards; production confirmation uses four P cores. The seven-model GPU workflow keeps running.",
+  "benchmark": "Preserve FP32 CPU protocol, measure the full selected pipeline including crop and decoder costs after GPU training finishes.",
+  "claim": "Additional disclosed PP6 inference research, not equal total HPO budgets or a proven global optimum. Final test remains unopened for tuning."
+}

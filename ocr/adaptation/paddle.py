@@ -24,6 +24,12 @@ from .sources import checkout, asset
 from .data import rows
 
 
+def native_eval_resize(config):
+    op=next(t["DetResizeForTest"] for t in config["Eval"]["dataset"]["transforms"]
+            if "DetResizeForTest" in t) or {}
+    return {"limit_side_len":736,"limit_type":"min","max_side_limit":4000,**op}
+
+
 def config_for(name, task, source):
     cfg, model = settings(), entry(name)
     path = source / f"configs/{task}/{model['version']}/{name}_{task}.yml"
@@ -37,6 +43,7 @@ def config_for(name, task, source):
         epoch_num=training["epochs"],
         distributed=False,
         use_amp=False,
+        print_batch_step=20,
         seed=cfg["seed"],
         save_model_dir=str(run),
         save_epoch_step=training["epochs"],
@@ -94,7 +101,7 @@ def config_for(name, task, source):
     return target, config
 
 
-def execute(command, source, log=None):
+def execute(command, source, log=None, allowed_returncodes=()):
     env = {**os.environ, "PYTHONIOENCODING": "utf-8", "FLAGS_enable_pir_api": "1"}
     if log is None:
         return subprocess.run(
@@ -124,17 +131,16 @@ def execute(command, source, log=None):
                 raise RuntimeError(
                     "Paddle loss NaN/Inf; loại trial, không xuất model lỗi"
                 )
-        if process.wait():
+        code=process.wait()
+        if code and code not in allowed_returncodes:
             raise RuntimeError(f"Paddle train lỗi; xem {log}")
+        return code
 
 
 def train(name):
-    import paddle
-
-    if not paddle.is_compiled_with_cuda():
-        raise RuntimeError("Paddle không có CUDA")
-    paddle.set_device("gpu:0")
-    paddle.matmul(paddle.ones([32, 32]), paddle.ones([32, 32])).numpy()
+    # The worker and the existing preflight own CUDA. Keeping a second Paddle
+    # context in this waiting parent needlessly consumes RAM/commit and VRAM.
+    from .paddle_recovery import checkpoint_epoch
     source = checkout("paddle")
     for task in ("det", "rec"):
         path, config = config_for(name, task, source)
@@ -144,10 +150,29 @@ def train(name):
             if read_json(complete)["config_sha256"] != digest(path):
                 raise ValueError("Config khác lượt đã train")
             continue
-        cmd = [sys.executable, "-u", source / "tools/train.py", "-c", path]
-        if (run / "latest.pdparams").is_file():
-            cmd += ["-o", f"Global.checkpoints={run / 'latest'}"]
-        execute(cmd, source, run / "train_console.log")
+        # Wrapper restores the saved step counter and enforces host-memory safety;
+        # the pinned PaddleOCR source remains untouched.
+        cmd = [sys.executable, "-u", ROOT / "scripts/paddle_training_worker.py",
+               "--upstream", source / "tools/train.py", "-c", path]
+        stalled=0
+        while checkpoint_epoch(run)<config["Global"]["epoch_num"]:
+            before=checkpoint_epoch(run)
+            current=list(cmd)
+            if before:current += ["-o", f"Global.checkpoints={run / 'latest'}"]
+            code=execute(current,source,run/"train_console.log",allowed_returncodes=(86,88))
+            after=checkpoint_epoch(run)
+            if code==88 and after<=before:
+                raise RuntimeError("Epoch recycling did not save a newer checkpoint")
+            if code==0 and after<config["Global"]["epoch_num"]:
+                raise RuntimeError("Native trainer exited before its epoch budget")
+            if code==86:
+                stalled=stalled+1 if after<=before else 0
+                if stalled>=3:
+                    raise RuntimeError("HOST_MEMORY_PRESSURE: repeated guard stops without checkpoint progress; batch unchanged")
+                print(f"HOST_MEMORY_RECOVERY: release worker, resume epoch {after+1}; batch unchanged",flush=True)
+            else:stalled=0
+            if after<config["Global"]["epoch_num"]:
+                print(f"EPOCH_RECYCLE: checkpoint {after} saved; continue epoch {after+1} with the same optimizer and batch",flush=True)
         if not (run / "best_accuracy.pdparams").is_file():
             raise FileNotFoundError("Train chưa tạo best trên val")
         save_json(
@@ -213,6 +238,9 @@ def export(name):
             source,
         )
     resize = {"limit_side_len": 960, "limit_type": "max", "max_side_limit": 4000}
+    if settings().get("quality_policy"):
+        evaluation = yaml.safe_load((base/"det.yml").read_text(encoding="utf-8"))
+        resize = native_eval_resize(evaluation)
     pre = Preprocessor(base, resize)
     checks = []
     for task in ("det", "rec"):
@@ -255,5 +283,26 @@ def export(name):
             "source_commit": settings()["sources"]["paddle"]["revision"],
             "initialization": "official pretrained DET/REC; original dictionaries",
             "best": "native val hmean/acc",
+            "training_execution": {
+                task: read_json(base / task / "execution.json")
+                for task in ("det", "rec") if (base / task / "execution.json").is_file()
+            },
+            "resume_transition": read_json(base / "optimization_transition.json")
+                if (base / "optimization_transition.json").is_file() else None,
         },
     )
+
+
+def export_epoch_zero(name):
+    """Export official initialization with the same source config and parity gate."""
+    source=checkout("paddle")
+    base=directory(name)
+    for task in ("det","rec"):
+        config_for(name,task,source)
+        folder=base/task
+        folder.mkdir(parents=True,exist_ok=True)
+        shutil.copy2(asset(f"{name}_{task}_pretrained.pdparams"),folder/"best_accuracy.pdparams")
+    result=export(name)
+    result["details"].update(epochs_trained=0,weights_retrained=False,baseline="official pretrained epoch0")
+    save_json(base/"frozen.json",result)
+    return result

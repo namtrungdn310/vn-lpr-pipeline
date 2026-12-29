@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "selection_split": "val",
+  "test_used_for_selection": false,
+  "additional_training_trials": 0,
+  "pilot_samples": 256,
+  "pilot_seed": 42,
+  "full_validation_candidates": 2,
+  "postprocess_candidates": [
+    {"name": "native", "updates": {}},
+    {"name": "wider_low_threshold", "updates": {"box_thresh": 0.45, "unclip_ratio": 2.0}},
+    {"name": "contour_score", "updates": {"score_mode": "slow"}}
+  ],
+  "layout_rescue_options": [false, true],
+  "existing_rec_candidates": "Each successfully exported native-best or pretrained REC in the already allowed training search; no extra GPU training.",
+  "layout_rule": "Propose one/two rows from image pixels only. If two confident rows recover a missing DET line, or their mean CTC confidence exceeds DET recognition, use those rows. An empty/low-confidence single-line prediction can use full-image REC if more confident.",
+  "selection": "Within one validation plate of the best ACC, prefer lower CER; retain baseline unless the full-validation result improves CER without losing more than one correctly recognized plate.",
+  "benchmark": "Same cropped-plate input, FP32 CPU protocol and complete preprocessing-to-text timing; charge all extra recognition calls to the reviewed pipeline.",
+  "claim": "Validation-selected domain adaptation within a bounded inference search; no claim of equal total tuning budgets or a global optimum."
+}

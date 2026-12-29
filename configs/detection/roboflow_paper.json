@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "output": "D:/training/vn-lpr-pipeline/runs/yolo26_obb_paper_20261210",
+  "source_version": 1,
+  "expected_archive_sha256": "032723df616efbecb20c2a43fb00a91e0eb4758f05c2f3e68b291940b25df5d9",
+  "expected_counts": {"train": 3591, "val": 515, "test": 258},
+  "expected_boxes": 5252,
+  "baseline_checkpoint_sha256": "1a4ca61562b9777f49e4e00af2e0d16fe379a759a7629018ef4372d3b972f001",
+  "baseline_onnx_sha256": "f429da76db1d1de12bd8802082ea46baffd2c4b6618a40d3cc8ef5f20eb2e6a5",
+  "historical_dataset_signature": "03bd1fc8b146d7f09c93c9d0418dbfeb3eab6eba0ac13a6a7d8105f4fe29854c",
+  "seed": 42,
+  "size": 640,
+  "threads": 4,
+  "warmup": 20,
+  "rounds": 5,
+  "ap_confidence": 0.001,
+  "ap_max_det": 300,
+  "confidence": 0.25,
+  "max_det": 20,
+  "match_iou": 0.5,
+  "calibration_images": 256,
+  "quantization_max_AP_loss_pp": 1.0,
+  "quantization_max_recall_loss_pp": 1.0,
+  "int8_candidates": [
+    {"name": "int8_backbone", "method": "minmax", "exclude": "neck_head"},
+    {"name": "int8_head_fp32", "method": "minmax", "exclude": "head"}
+  ],
+  "int4_candidates": [
+    {"name": "int4_backbone_b32", "last_quantized_module": 10, "block_size": 32},
+    {"name": "int4_neck_head_fp32_b32", "last_quantized_module": 22, "block_size": 32},
+    {"name": "int4_neck_head_fp32_b128", "last_quantized_module": 22, "block_size": 128}
+  ],
+  "selection": "FP32 chosen on complete validation only. Quantization candidates must lose at most 1 pp exact polygon AP50-95 and operating recall versus selected FP32; among qualified candidates choose lowest complete-val mean latency, then AP50-95, then size.",
+  "native_training_validation_confidence": 0.01,
+  "export_checkpoint_candidates": ["paper_best.pt", "best.pt", "last.pt"],
+  "FP32_export_selection": "Native training screen retains pinned OBB confidence0.01. Export saved paper_best/best/last checkpoints and choose exact polygon AP50-95, then recall, then AP50 on the complete validation set with confidence0.001, before any new test evaluation. All precisions then share this one FP32 source.",
+  "additional_training": {"enabled_if_baseline_validation_requires_it": true, "retrain_if_historical_signature_unreproducible": true, "initialization": "official DOTA-pretrained yolo26n-obb.pt; never initialize from old plate-trained weights when historical dataset identity is uncertain", "max_trials": 1, "epochs": 150, "patience": 30, "lr0": 0.001, "batch": 32, "workers": 2, "native_version": "8.4.14", "baseline_AP50_95_target": 95.0, "selection_metric": "exact polygon AP50-95 on val; fixed-confidence recall and AP50 as deterministic ties", "resource_pilot": "Two short resource probes (batch16/workers2 and batch32/workers4) are archived separately. Workers4 hit the 4 GiB physical-headroom guard; final batch32/workers2 run restarts from identical official DOTA initialization and seed. No pilot weights or test metrics select the final model."},
+  "metric": "Single-class exact polygon IoU, 101-point AP; P/R confidence=0.25, polygon IoU=0.5, maxDet=20. Never copy legacy ProbIoU results.",
+  "paper_claim": "Validation-selected YOLO26n-OBB and explicit mixed-precision variants on restored Roboflow v1. Same checkpoint, preprocessing, evaluator and physical CPU protocol. No claim of global optimum or independent new capture."
+}

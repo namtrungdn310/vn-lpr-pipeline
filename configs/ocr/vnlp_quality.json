@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "selection_split": "val",
+  "test_used": false,
+  "maximum_trained_trials_per_model": 5,
+  "paddle": {
+    "pretrained_epoch0": true,
+    "resize": "native Eval DetResizeForTest",
+    "checkpoint_candidates": "native-best of each valid trial plus epoch0",
+    "box_thresholds": ["native", 0.8],
+    "drop_scores": [0.0, 0.5],
+    "selection": "whole plate ACC descending, CER ascending; retain baseline on ties"
+  },
+  "lprnet": {
+    "initialization": "random",
+    "preprocessing": "image_only_rows_v1",
+    "minimum_epoch_fraction": 0.75,
+    "finite_validation_required": true,
+    "ctc_feasibility_required": true
+  },
+  "claim": "best within the declared bounded search; not a proven global optimum"
+}

@@ -32,7 +32,6 @@ def check_torch():
 
 def check_paddle():
     import paddle
-    import paddle2onnx
 
     if not paddle.is_compiled_with_cuda():
         raise RuntimeError("Paddle không có CUDA")
@@ -45,7 +44,6 @@ def check_paddle():
     return {
         "framework": paddle.__version__,
         "cuda": paddle.version.cuda(),
-        "paddle2onnx": paddle2onnx.__version__,
         "backward": True,
     }
 

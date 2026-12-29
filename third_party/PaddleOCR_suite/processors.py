@@ -198,7 +198,7 @@ class NormalizeImage:
 
 class DBPostProcess:
 
-    def __init__(self, thresh=0.3, box_thresh=0.7, max_candidates=1000, unclip_ratio=2.0, use_dilation=False, score_mode='fast', box_type='quad', **kwargs):
+    def __init__(self, thresh=0.3, box_thresh=0.7, max_candidates=1000, unclip_ratio=2.0, use_dilation=False, score_mode='fast', box_type='quad', processor_sha256=None, **kwargs):
         super().__init__()
         self.thresh = thresh
         self.box_thresh = box_thresh
@@ -209,6 +209,11 @@ class DBPostProcess:
         self.box_type = box_type
         assert score_mode in ['slow', 'fast'], 'Score mode must be in [slow, fast] but got: {}'.format(score_mode)
         self.use_dilation = use_dilation
+        if processor_sha256 is not None:
+            import hashlib
+            from pathlib import Path
+            if hashlib.sha256(Path(__file__).read_bytes()).hexdigest() != processor_sha256:
+                raise ValueError('Paddle postprocessor source differs from the reviewed artifact')
 
     def polygons_from_bitmap(self, pred, _bitmap, dest_width, dest_height, box_thresh, unclip_ratio):
         bitmap = _bitmap
@@ -341,6 +346,20 @@ class DBPostProcess:
         contour[:, 0] = contour[:, 0] - xmin
         contour[:, 1] = contour[:, 1] - ymin
         cv2.fillPoly(mask, contour.reshape(1, -1, 2).astype(np.int32), 1)
+        return cv2.mean(bitmap[ymin:ymax + 1, xmin:xmax + 1], mask)[0]
+
+    def box_score_slow(self, bitmap, contour):
+        # Same contour-mask scoring as the pinned PaddleOCR DBPostProcess.
+        h, w = bitmap.shape[:2]
+        contour = np.asarray(contour).reshape(-1, 2).copy()
+        xmin = int(np.clip(np.min(contour[:, 0]), 0, w - 1))
+        xmax = int(np.clip(np.max(contour[:, 0]), 0, w - 1))
+        ymin = int(np.clip(np.min(contour[:, 1]), 0, h - 1))
+        ymax = int(np.clip(np.max(contour[:, 1]), 0, h - 1))
+        mask = np.zeros((ymax - ymin + 1, xmax - xmin + 1), dtype=np.uint8)
+        contour[:, 0] -= xmin
+        contour[:, 1] -= ymin
+        cv2.fillPoly(mask, contour.reshape(1, -1, 2).astype('int32'), 1)
         return cv2.mean(bitmap[ymin:ymax + 1, xmin:xmax + 1], mask)[0]
 
     def __call__(self, preds, img_shapes, thresh: Union[float, None]=None, box_thresh: Union[float, None]=None, unclip_ratio: Union[float, None]=None):

@@ -46,6 +46,10 @@ def profile(path):
 def study():
     cfg = settings()
     plan = read_json(PLAN)
+    if cfg.get("quality_policy"):
+        declared=read_json(ROOT/cfg["quality_policy"])
+        if plan["initial_trials_per_model"]+plan["adaptive_trials_per_model"]>declared["maximum_trained_trials_per_model"]:
+            raise ValueError("Training search exceeds the declared quality budget")
     if (
         plan["selection_split"] != "val"
         or plan["initial_trials_per_model"] != 3
@@ -83,14 +87,15 @@ def trial_config(base, name, spec, root, number, attempt=0, smoke=False):
     )
     epochs = 1 if smoke else spec["epochs"]
     batch_factor = 2**attempt
+    effective = {**cfg["training"], **m.get("training", {})}
     training = {
-        **cfg["training"],
+        **effective,
         "epochs": epochs,
         "det_batch": max(
-            1, (2 if smoke else cfg["training"]["det_batch"]) // batch_factor
+            1, (2 if smoke else effective["det_batch"]) // batch_factor
         ),
         "rec_batch": max(
-            1, (4 if smoke else cfg["training"]["rec_batch"]) // batch_factor
+            1, (4 if smoke else effective["rec_batch"]) // batch_factor
         ),
     }
     factor = spec["factor"]
@@ -180,6 +185,8 @@ def adaptive_spec(winner, trials, model_plan, plan):
 
 def failure_kind(text):
     text = text.lower()
+    if "proactive host memory guard" in text or "host_memory_pressure" in text:
+        return "host_memory"
     if any(
         s in text
         for s in ("out of memory", "resourceexhausted", "cublas_status_alloc_failed")
@@ -213,10 +220,10 @@ def failure_kind(text):
 
 
 def run_trial(base, plan, name, spec, root, number, smoke=False):
-    free = shutil.disk_usage(ROOT).free / 1024**3
+    free = shutil.disk_usage(root).free / 1024**3
     if free < plan["minimum_project_free_gib"]:
         raise RuntimeError(
-            f"Ổ dự án chỉ còn {free:.1f} GiB; cần {plan['minimum_project_free_gib']} GiB trước trial."
+            f"Ổ lưu trial chỉ còn {free:.1f} GiB; cần {plan['minimum_project_free_gib']} GiB trước trial."
         )
     for attempt in range(plan["oom_retries"] + 1):
         cfg, run = trial_config(base, name, spec, root, number, attempt, smoke)
@@ -246,6 +253,11 @@ def run_trial(base, plan, name, spec, root, number, smoke=False):
                     return old
             log = run / "console.log"
             try:
+                if next(m for m in cfg["models"] if m["name"]==name)["family"]=="paddle" and attempt:
+                    from .paddle_recovery import inherit_retry
+                    from .data import rows
+                    carried=inherit_retry(name,run,cfg,{task:len(rows("train",task)) for task in ("det","rec")})
+                    if carried:print("CHECKPOINT_CARRIED",carried,flush=True)
                 checked_run(
                     [
                         python_for("cct"),
@@ -342,6 +354,8 @@ def promote(name, winner, key, plan, trials):
             "study_id": key,
             "selected_trial": winner,
             "actual_training_config": selected["training_config"],
+            "component_training_configs": selected["details"].get("component_training_configs"),
+            "quality_checks": winner.get("quality_checks"),
             "architecture": selected["details"].get("architecture", name),
             "renamed_from": selected["details"].get("renamed_from"),
             "val_scores": winner["scores"],
@@ -349,7 +363,7 @@ def promote(name, winner, key, plan, trials):
             "test_used_for_selection": False,
             "search_plan": plan,
             "trials_attempted": len(trials),
-            "convergence": convergence(
+            "convergence": winner.get("component_convergence") or convergence(
                 winner.get("curves", {}),
                 winner["spec"]["epochs"],
                 plan["late_best_fraction"],
@@ -363,12 +377,13 @@ def promote(name, winner, key, plan, trials):
 
 def prune_native(trials, winner, root):
     deleted = []
-    winner_folder = Path(winner["folder"]).resolve()
+    winner_folders = {Path(p).resolve() for p in
+                      [winner["folder"], *winner.get("component_source_folders",[])]}
     for trial in trials:
         if trial.get("status") != "complete":
             continue
         folder = Path(trial["folder"]).resolve()
-        if folder == winner_folder:
+        if folder in winner_folders:
             continue
         if not folder.is_relative_to(root.resolve()) or folder.is_symlink():
             raise ValueError("Prune vượt thư mục study")
@@ -401,6 +416,11 @@ def optimize_model(name):
         smoke = run_trial(base, plan, name, smoke_spec, root, "smoke", True)
         if smoke["status"] != "complete":
             raise RuntimeError(f"Smoke {name} chưa đạt; không train dài.")
+        baseline = None
+        quality_paddle = bool(base.get("quality_policy")) and next(m for m in base["models"] if m["name"]==name)["family"]=="paddle"
+        if quality_paddle:
+            from .quality import prepare_baseline
+            baseline = prepare_baseline(base,plan,name,root)
         trials = []
         for index, factor in enumerate(model_plan["lr_factors"]):
             spec = {**model_plan, "factor": factor}
@@ -418,6 +438,16 @@ def optimize_model(name):
             trials.append(trial)
             save_json(model_dir / "trials.json", trials)
         winner = best_trial(trials)
+        if quality_paddle:
+            from .quality import select_paddle
+            winner = select_paddle(name,trials,baseline,root,plan)
+        elif base.get("quality_policy") and name=="LPRNet_VN":
+            from .quality import policy
+            winner["quality_checks"]={"status":"passed","selection_split":"val","test_used":False,
+                "preprocessing": "image_only_rows_v1", "finite_validation_required":True,
+                "ctc_feasibility_required":True,"initialization":"random",
+                "minimum_epoch_fraction":policy()["lprnet"]["minimum_epoch_fraction"],
+                "trained_trials":len(trials),"claim":"best among bounded valid trials"}
         result = promote(name, winner, key, plan, trials)
         if plan["prune_nonwinner_native_checkpoints"]:
             save_json(
@@ -446,6 +476,8 @@ def finalized():
         raise ValueError(
             "Chưa chọn đủ bảy model theo cùng study; chạy hết notebook09 trước."
         )
+    from .quality import verify_quality
+    verify_quality(models)
     return {
         "study_id": key,
         "models": models,

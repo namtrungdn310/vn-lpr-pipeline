@@ -8,7 +8,7 @@
   "hardware": {
     "os": "Windows 11",
     "train_gpu": "RTX 5070",
-    "benchmark_cpu": "Intel Core i5-14600KF"
+    "benchmark_cpu": "Intel Core i5-14600K/KF"
   },
   "training": {
     "epochs": 100,
@@ -45,31 +45,49 @@
       "name": "PP-OCRv4_mobile",
       "family": "paddle",
       "train": true,
-      "version": "PP-OCRv4"
+      "version": "PP-OCRv4",
+      "training": {
+        "det_batch": 8,
+        "rec_batch": 32
+      }
     },
     {
       "name": "PP-OCRv6_small",
       "family": "paddle",
       "train": true,
-      "version": "PP-OCRv6"
+      "version": "PP-OCRv6",
+      "training": {
+        "det_batch": 8,
+        "rec_batch": 32
+      }
     },
     {
       "name": "PP-OCRv5_mobile",
       "family": "paddle",
       "train": true,
-      "version": "PP-OCRv5"
+      "version": "PP-OCRv5",
+      "training": {
+        "det_batch": 8,
+        "rec_batch": 32
+      }
     },
     {
       "name": "PP-OCRv6_tiny",
       "family": "paddle",
       "train": true,
-      "version": "PP-OCRv6"
+      "version": "PP-OCRv6",
+      "training": {
+        "det_batch": 8,
+        "rec_batch": 32
+      }
     },
     {
       "name": "LPRNet_VN",
       "family": "lprnet",
       "train": true,
-      "initialization": "random"
+      "initialization": "random",
+      "preprocessing": "image_only_rows_v1",
+      "minimum_epoch_fraction": 0.75
     }
   ],
   "sources": {
@@ -144,5 +162,6 @@
   "cct_initialization": "official CCT-S-v1 global trainable Keras checkpoint; VN ONNX is not a trainable checkpoint",
   "profile": "vnlp_seven_fp32_v1",
   "dataset_manifest": "data/prepared/vn-plate-dataset_vnlp/manifest.json",
-  "provenance_note": "VietLPR and LPRNet start from random weights. CCT global and Paddle official pretraining are disclosed; complete pretraining overlap is not established."
+  "provenance_note": "VietLPR and LPRNet start from random weights. CCT global and Paddle official pretraining are disclosed; complete pretraining overlap is not established.",
+  "quality_policy": "configs/ocr/vnlp_quality.json"
 }

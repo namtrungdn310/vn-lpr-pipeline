@@ -18,7 +18,7 @@ import onnx
 from onnx import helper, TensorProto, numpy_helper
 import onnxruntime as ort
 
-from ocr.adaptation import common, search, pc_setup, vnlp_notebook as notebook
+from ocr.adaptation import common, search, pc_setup, suite, vnlp_notebook as notebook
 from ocr.adaptation import quantize as q
 from ocr.adaptation import measurement as measure
 from ocr.adaptation import data
@@ -64,6 +64,17 @@ class AutomationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "smoke"):
                 data.rows("test")
             read.assert_not_called()
+
+    def test_paddle_model_batch_overrides_survive_trial_and_oom_retry(self):
+        base = copy.deepcopy(self.base)
+        model = next(m for m in base["models"] if m["name"] == "PP-OCRv4_mobile")
+        model["training"] = {"det_batch": 8, "rec_batch": 32}
+        spec = {**self.plan["models"]["PP-OCRv4_mobile"], "factor": .1}
+        root = common.ROOT / "runs/ocr_vnlp/tuning/test-batch-overrides"
+        for attempt, expected in ((0, (8, 32)), (1, (4, 16))):
+            cfg, _ = search.trial_config(base, model["name"], spec, root, "initial_1", attempt)
+            actual = next(m for m in cfg["models"] if m["name"] == model["name"])["training"]
+            self.assertEqual((actual["det_batch"], actual["rec_batch"]), expected)
 
     def test_selection_uses_val_accuracy_cer_and_stable_ties(self):
         def row(acc, cer, s):
@@ -201,6 +212,9 @@ class AutomationTests(unittest.TestCase):
                     side_effect=lambda name=None: root / name if name else root,
                 ),
                 patch.object(search, "run_trial", side_effect=run_trial) as runner,
+                patch("ocr.adaptation.quality.prepare_baseline",return_value=None),
+                patch("ocr.adaptation.quality.select_paddle",side_effect=lambda name,trials,*args: search.best_trial(trials)),
+                patch("ocr.adaptation.quality.verify_quality"),
                 patch.object(search, "promote", side_effect=promote),
                 patch.object(search, "prune_native", return_value=[]),
                 patch.object(
@@ -249,18 +263,18 @@ class AutomationTests(unittest.TestCase):
                 )
 
             spec = {**self.plan["models"]["CCT_S_VN"], "factor": 1}
+            disk_usage = Mock(return_value=Mock(free=100 * 1024**3))
             with (
                 patch.object(search, "checked_run", side_effect=execute),
                 patch.object(search, "python_for", return_value=Path("python.exe")),
                 patch.object(search, "read_json", side_effect=read),
                 patch.object(search, "digest", return_value="model-sha"),
-                patch.object(
-                    search.shutil, "disk_usage", return_value=Mock(free=100 * 1024**3)
-                ),
+                patch.object(search.shutil, "disk_usage", disk_usage),
             ):
                 result = search.run_trial(
                     self.base, self.plan, "CCT_S_VN", spec, root, "trial_1"
                 )
+            disk_usage.assert_called_once_with(root)
             self.assertEqual(result["status"], "complete")
             self.assertEqual(result["attempt"], 1)
             first = next(m for m in calls[0][1]["models"] if m["name"] == "CCT_S_VN")
@@ -347,6 +361,52 @@ class AutomationTests(unittest.TestCase):
             install.assert_not_called()
             dataset.assert_not_called()
 
+    def test_reference_cpu_accepts_14600k_and_14600kf_only(self):
+        self.assertTrue(pc_setup.is_reference_cpu("Intel Core i5-14600K"))
+        self.assertTrue(pc_setup.is_reference_cpu("Intel Core i5-14600KF"))
+        self.assertFalse(pc_setup.is_reference_cpu("Intel Core i5-14600H"))
+
+    def test_paddle_training_and_export_use_compatible_environments(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(
+            suite, "ROOT", Path(temp)
+        ):
+            expected = {
+                "paddle": Path(temp) / ".venv-train-paddle" / "Scripts/python.exe",
+                "paddle_export": Path(temp)
+                / ".venv-paddle-export"
+                / "Scripts/python.exe",
+            }
+            for path in expected.values():
+                path.parent.mkdir(parents=True)
+                path.touch()
+            for family, path in expected.items():
+                with self.subTest(family=family):
+                    self.assertEqual(suite.python_for(family), path)
+
+    def test_paddle_export_action_uses_cpu_converter_environment(self):
+        with (
+            tempfile.TemporaryDirectory() as temp,
+            patch.object(suite, "ROOT", Path(temp)),
+            patch.object(
+                suite,
+                "directory",
+                side_effect=lambda name=None: Path(temp) / (name or "runs"),
+            ),
+            patch.object(suite, "python_for", side_effect=lambda family: Path(f"python-{family}")),
+            patch.object(suite, "checked_run") as checked_run,
+            patch.object(suite, "model_lock", return_value=nullcontext()),
+            patch("ocr.adaptation.data.prepare"),
+            patch.object(suite, "save_json"),
+            patch.object(suite, "validate_frozen"),
+        ):
+            suite.run(["PP-OCRv4_mobile"])
+
+        calls = [call.args[0] for call in checked_run.call_args_list]
+        self.assertEqual(calls[0][:4], [Path("python-cct"), "-m", "ocr.adaptation.preflight", "torch"])
+        self.assertEqual(calls[1][:4], [Path("python-paddle"), "-m", "ocr.adaptation.preflight", "paddle"])
+        self.assertEqual(calls[2][0], Path("python-paddle"))
+        self.assertEqual(calls[3][0], Path("python-paddle_export"))
+
     def test_zip_traversal_is_rejected_before_extraction(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -362,38 +422,65 @@ class AutomationTests(unittest.TestCase):
                     pc_setup.ensure_dataset(cfg)
             self.assertFalse((root / "escape.txt").exists())
 
-    def test_notebook_run_all_calls_all_steps_without_manual_decisions(self):
-        for name in (
-            "09_train_vnlp_models.ipynb",
-            "10_evaluate_vnlp_models.ipynb",
-            "11_quantize_vnlp_vietlpr.ipynb",
-        ):
-            with self.subTest(name=name):
-                flow = Mock()
-                flow.selection_table.return_value = "val"
-                flow.comparison.return_value = "test"
-                flow.quantization_table.return_value = "quant"
-                scope = {}
-                nb = nbformat.read(common.ROOT / "notebooks" / name, 4)
-                with (
-                    patch("ocr.adaptation.vnlp_notebook", flow),
-                    patch("IPython.display.display"),
-                ):
-                    for cell in nb.cells:
-                        if cell.cell_type == "code":
-                            exec(compile(cell.source, name, "exec"), scope)
-                flow.bootstrap.assert_called_once()
-                if name.startswith("09"):
-                    self.assertEqual(
-                        [c.args[0] for c in flow.train_model.call_args_list],
-                        [m["name"] for m in self.base["models"]],
-                    )
-                    flow.prepare.assert_called_once()
-                    flow.finalize.assert_called_once()
-                elif name.startswith("10"):
-                    flow.benchmark.assert_called_once_with(resume=True)
-                else:
-                    flow.quantize.assert_called_once()
+    def prepare_notebook_root(self, root):
+        (root / "paper").mkdir()
+        (root / "paper/provenance.json").touch()
+        policy = Path("configs/ocr/paper_release.json")
+        (root / policy.parent).mkdir(parents=True)
+        (root / policy).write_bytes((common.ROOT / policy).read_bytes())
+
+    def run_training_notebook(self, root):
+        book = nbformat.read(common.ROOT / "notebooks/09_train_vnlp_models.ipynb", 4)
+        scope = {}
+        with patch("pathlib.Path.cwd", return_value=root), patch("IPython.display.display"):
+            for cell in book.cells:
+                if cell.cell_type == "code":
+                    exec(compile(cell.source, "09_train_vnlp_models.ipynb", "exec"), scope)
+
+    def test_training_notebook_uses_disclosed_budget_without_a_base_benchmark(self):
+        from scripts import vnlp_budgeted_search as budget
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self.prepare_notebook_root(root)
+            for name in ("VietLPR_v1", "CCT_S_VN"):
+                path = root / "runs/ocr_vnlp" / name / "frozen.json"
+                path.parent.mkdir(parents=True)
+                path.touch()
+            with (
+                patch.object(pc_setup, "guard") as guard,
+                patch("scripts.training_memory_preflight.check"),
+                patch("scripts.training_memory_preflight.configure_training_cpu"),
+                patch.object(budget, "train_model") as train,
+                patch("ocr.adaptation.vnlp_notebook") as flow,
+            ):
+                flow.selection_table.return_value = "validation"
+                self.run_training_notebook(root)
+                guard.assert_called_once_with(gpu=True)
+                flow.bootstrap.assert_called_once_with(training=True)
+                flow.prepare.assert_called_once_with()
+                self.assertEqual([c.args[0] for c in train.call_args_list], list(budget.load_policy()["models"]))
+                flow.finalize.assert_called_once_with()
+
+    def test_existing_benchmark_resumes_release_without_training(self):
+        from scripts.paper_release import runner
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self.prepare_notebook_root(root)
+            base = root / runner.config()["base_benchmark"]
+            base.mkdir(parents=True)
+            (base / "manifest.json").touch()
+            with (
+                patch.object(pc_setup, "guard") as guard,
+                patch.object(runner, "notebook_run") as resume,
+                patch.object(runner, "comparison", return_value="FP32"),
+                patch.object(notebook, "bootstrap") as bootstrap,
+            ):
+                self.run_training_notebook(root)
+                guard.assert_called_once_with(gpu=False)
+                resume.assert_called_once_with(resume=True)
+                bootstrap.assert_not_called()
 
 
 class ActualQuantizationTests(unittest.TestCase):

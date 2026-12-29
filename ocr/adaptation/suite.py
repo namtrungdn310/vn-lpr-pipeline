@@ -11,7 +11,10 @@ from .common import settings, entry, directory, validate_frozen
 
 
 def python_for(family):
-    folder = ".venv-train-paddle" if family == "paddle" else ".venv-train-torch"
+    folder = {
+        "paddle": ".venv-train-paddle",
+        "paddle_export": ".venv-paddle-export",
+    }.get(family, ".venv-train-torch")
     path = ROOT / folder / "Scripts/python.exe"
     if not path.is_file():
         raise FileNotFoundError(f"Chạy scripts/setup_pc.ps1 trước: {path}")
@@ -82,9 +85,14 @@ def run(models=None):
                 )
                 log = directory() / "logs" / f"{name}_{action}_{datetime.now():%Y%m%d_%H%M%S}.log"
                 try:
+                    environment = (
+                        "paddle_export"
+                        if model["family"] == "paddle" and action == "export"
+                        else model["family"]
+                    )
                     checked_run(
                         [
-                            python_for(model["family"]),
+                            python_for(environment),
                             "-u",
                             "-B",
                             "-m",
@@ -113,7 +121,7 @@ def run(models=None):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=("run", "train", "export", "prepare"))
+    parser.add_argument("action", choices=("run", "train", "export", "prepare", "baseline"))
     parser.add_argument("--model", nargs="+")
     args = parser.parse_args()
     if args.action == "prepare":
@@ -135,8 +143,10 @@ def main():
         getattr(vietlpr, args.action)()
     elif family == "paddle":
         from . import paddle
-
-        getattr(paddle, args.action)(name)
+        if args.action=="baseline":
+            paddle.export_epoch_zero(name)
+        else:
+            getattr(paddle, args.action)(name)
     else:
         from importlib import import_module
 

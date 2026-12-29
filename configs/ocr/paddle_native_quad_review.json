@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "selection_split": "val",
+  "test_used": false,
+  "additional_training_trials": 0,
+  "native_quad_min_size": 3,
+  "minimum_native_line_characters": 3,
+  "native_complete_min_characters": 7,
+  "minimum_row_confidence": 0.85,
+  "pilot_samples": 128,
+  "pilot_seed": 42,
+  "full_validation_candidates": 1,
+  "rec_input_modes": ["dynamic", "native_eval_fixed"],
+  "rec_checkpoints": "All valid existing native-best and epoch0 REC candidates in the allowed one/two-configuration training budget; no new training.",
+  "det_checkpoints": "All valid retained DET candidates, because the omitted native quad filter can bias detection/recognition component ranking. Pilot every retained DET/REC/resize combination; no new training.",
+  "geometry_source": "Pinned PaddleOCR tools/infer/predict_det.py filter_tag_det_res: order clockwise, clip to original image, reject width or height <= 3 before recognition.",
+  "length_source": "Minimum lengths in this training split: REC line 3, complete plate 7. No validation/test plate-format correction or lookup at inference.",
+  "selection": "Choose a recipe on the seeded pilot; evaluate it on every validation plate through fresh serialized production inference. Retain the frozen baseline unless CER improves and correct plates decrease by at most one. Recheck the live canonical baseline before publication to avoid regressing concurrent improvements.",
+  "disclosure": "PP6 exploratory threshold, line-length and consensus replays are retained in the earlier audit. This additional bounded inference search is applied to all four Paddle models before test; unequal total training/tuning budgets remain disclosed.",
+  "benchmark": "Same FP32 CPU hardware, threads, scope and timing protocol; include native geometry filtering, crop resizing, rescue and consensus costs.",
+  "claim": "Best within tested retained recipes, not a proven global optimum. Test is not used for selection."
+}

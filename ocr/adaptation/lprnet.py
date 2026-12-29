@@ -1,6 +1,7 @@
 """Fine-tune LPRNet nguồn bằng CTC; chọn best theo val toàn biển."""
 
 import random
+import shutil
 import urllib.request
 
 import numpy as np
@@ -10,15 +11,18 @@ from torch import nn
 from ocr.config import ROOT, save_json
 from ocr.data import image
 from ocr.metrics import text_scores
-from ocr.public_vn_runtime import model_input, decode_lprnet
+from ocr.public_vn_runtime import decode_lprnet
+from .quality_preprocessing import lprnet_input as model_input
 from ocr.public_vn_export import definitions, explicit_pools
 from .common import settings, training_for, entry, directory, read_json, digest, freeze
 from .data import rows
+from .quality import memory_guarded
 
 
 def source_model():
     catalog = read_json(ROOT / "configs/ocr/public_vn.json")
     variant = next(v for v in catalog["variants"] if v["family"] == "lprnet")
+    variant = {**variant, "preprocessing": entry("LPRNet_VN").get("preprocessing")}
     source = next(
         s for s in catalog["source_files"] if s["filename"] == "lprnet/LPRNet.py"
     )
@@ -33,8 +37,12 @@ def source_model():
     for spec, filename in assets:
         path = folder / filename
         if not path.exists():
-            with urllib.request.urlopen(spec["url"], timeout=90) as response:
-                path.write_bytes(response.read())
+            cached = ROOT / "runs/pc_setup/assets" / ("LPRNet_source.py" if filename == "LPRNet.py" else filename)
+            if cached.is_file() and digest(cached) == spec["sha256"]:
+                shutil.copy2(cached, path)
+            else:
+                with urllib.request.urlopen(spec["url"], timeout=90) as response:
+                    path.write_bytes(response.read())
         if digest(path) != spec["sha256"]:
             raise ValueError("LPRNet nguồn hoặc trọng số sai SHA")
     namespace = {"torch": torch, "nn": nn, "__name__": "lprnet_source"}
@@ -56,11 +64,13 @@ def source_model():
     return model, variant
 
 
+@memory_guarded
 def train():
     if not torch.cuda.is_available():
         raise RuntimeError("LPRNet cần CUDA; không train trên CPU laptop")
     cfg = settings()
     training = training_for("LPRNet_VN")
+    minimum_epochs = int(np.ceil(training["epochs"] * entry("LPRNet_VN").get("minimum_epoch_fraction",0)))
     random.seed(cfg["seed"])
     np.random.seed(cfg["seed"])
     torch.manual_seed(cfg["seed"])
@@ -129,7 +139,7 @@ def train():
                 raise ValueError("LPRNet loss NaN/Inf")
             optimizer.zero_grad()
             loss.backward()
-            nn.utils.clip_grad_norm_(model.parameters(), 5)
+            nn.utils.clip_grad_norm_(model.parameters(), 5, error_if_nonfinite=True)
             optimizer.step()
             losses.append(loss.item())
         scheduler.step()
@@ -147,13 +157,16 @@ def train():
                     .cpu()
                     .numpy()
                 )
+                if not np.isfinite(output).all():
+                    raise ValueError("LPRNet non-finite validation logits; reject checkpoint")
                 predictions.append(decode_lprnet(output, variant["chars"]))
         scores = text_scores(predictions, [r["text"] for r in val_rows])
         history_path = base / "history.json"
         history = read_json(history_path) if history_path.exists() else []
         history = [r for r in history if r["epoch"] < epoch + 1]
         history.append(
-            {"epoch": epoch + 1, "train_loss": float(np.mean(losses)), **scores}
+            {"epoch": epoch + 1, "train_loss": float(np.mean(losses)),
+             "lr": optimizer.param_groups[0]["lr"], **scores}
         )
         save_json(history_path, history)
         criterion = [scores["ACC"], -scores["CER"]]
@@ -167,7 +180,8 @@ def train():
             (base / "best.partial.pth").replace(base / "best.pth")
         state["epoch"] = epoch + 1
         state["complete"] = (
-            state["wait"] >= training["patience"] or epoch + 1 == training["epochs"]
+            (state["wait"] >= training["patience"] and epoch+1 >= minimum_epochs)
+            or epoch + 1 == training["epochs"]
         )
         checkpoint = {
             "model": model.state_dict(),
@@ -235,7 +249,8 @@ def export():
                 "max_abs": float(np.max(np.abs(actual - reference))),
             }
         )
-    save_json(out / "runtime.json", {"family": "lprnet", "chars": variant["chars"]})
+    save_json(out / "runtime.json", {"family": "lprnet", "chars": variant["chars"],
+                                    "preprocessing": variant.get("preprocessing")})
     return freeze(
         "LPRNet_VN",
         {

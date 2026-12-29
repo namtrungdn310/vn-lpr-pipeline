@@ -2,6 +2,7 @@
 
 import os
 import platform
+import re
 import subprocess
 import zipfile
 
@@ -9,6 +10,10 @@ from ocr.config import ROOT
 from .common import digest
 
 ZIP_SHA = "649a9dd30290b295e87a65bbb88efcabbe03295cc5068f142a0897d164163419"
+
+
+def is_reference_cpu(cpu):
+    return re.search(r"\bi5-14600KF?\b", cpu, re.IGNORECASE) is not None
 
 
 def guard(gpu=False):
@@ -20,9 +25,9 @@ def guard(gpu=False):
         winreg.HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\CentralProcessor\0"
     ) as key:
         cpu = winreg.QueryValueEx(key, "ProcessorNameString")[0].strip()
-    if "14600KF" not in cpu:
+    if not is_reference_cpu(cpu):
         raise RuntimeError(
-            "Chỉ chạy Run All trên PC i5-14600KF; laptop dùng xem notebook."
+            "Chỉ chạy Run All trên PC i5-14600K/KF; laptop dùng xem notebook."
         )
     result = {"cpu": cpu, "platform": platform.platform()}
     if gpu:
@@ -54,6 +59,7 @@ def environment_healthy(kind):
     folder = {
         "torch": ".venv-train-torch",
         "paddle": ".venv-train-paddle",
+        "paddle_export": ".venv-paddle-export",
         "benchmark": ".venv-benchmark",
     }[kind]
     python = ROOT / folder / "Scripts/python.exe"
@@ -61,7 +67,8 @@ def environment_healthy(kind):
         return False
     code = {
         "torch": "import torch,keras,onnx,onnxruntime,albumentations,pandas,h5py,pydantic; assert torch.__version__.split('+')[0]=='2.8.0'; assert torch.cuda.is_available(); assert '5070' in torch.cuda.get_device_name(0)",
-        "paddle": "import paddle,paddle2onnx,onnxruntime,skimage,lmdb,rapidfuzz,einops; assert paddle.__version__=='3.1.1'; assert paddle.is_compiled_with_cuda()",
+        "paddle": "import paddle,skimage,lmdb,rapidfuzz,einops; assert paddle.__version__=='3.2.2'; assert paddle.is_compiled_with_cuda()",
+        "paddle_export": "import paddle,paddle2onnx,onnxruntime; assert paddle.__version__=='3.1.1'; assert not paddle.is_compiled_with_cuda(); assert paddle2onnx.__version__=='2.1.0'",
         "benchmark": "import onnx,onnxruntime,cv2,numpy,psutil,scipy; from onnxruntime.quantization.matmul_4bits_quantizer import MatMul4BitsQuantizer; assert onnxruntime.__version__=='1.20.1'; assert onnx.__version__=='1.17.0'; assert numpy.__version__=='1.26.4'; assert cv2.__version__=='4.11.0'",
     }[kind]
     env = {**os.environ, "KERAS_BACKEND": "torch", "PYTHONIOENCODING": "utf-8"}
@@ -80,7 +87,11 @@ def environment_healthy(kind):
 
 def ensure_environments(training=True):
     guard(gpu=training)
-    kinds = ("torch", "paddle", "benchmark") if training else ("benchmark",)
+    kinds = (
+        ("torch", "paddle", "paddle_export", "benchmark")
+        if training
+        else ("benchmark",)
+    )
     if not all(environment_healthy(k) for k in kinds):
         if not training:
             raise RuntimeError(

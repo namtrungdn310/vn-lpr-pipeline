@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "base_study_id": "53d06accc364f06f",
+  "reason": "User further shortened unfinished models to two configurations each, except PP-OCRv5_mobile retains one. Reuse completed VietLPR, CCT and PP-OCRv4; finish the active PP-OCRv6_small initial_2 and do not start initial_3.",
+  "selection_split": "val",
+  "test_used_for_selection": false,
+  "models": {
+    "VietLPR_v1": {"reuse_completed": true},
+    "CCT_S_VN": {"reuse_completed": true},
+    "PP-OCRv4_mobile": {"initial_indices": [1], "adaptive_trials": 0},
+    "PP-OCRv5_mobile": {"initial_indices": [1], "adaptive_trials": 0},
+    "PP-OCRv6_small": {"initial_indices": [1, 2], "adaptive_trials": 0},
+    "PP-OCRv6_tiny": {"initial_indices": [1, 2], "adaptive_trials": 0},
+    "LPRNet_VN": {"initial_indices": [1, 2], "adaptive_trials": 0}
+  },
+  "native_training_protocol": "Unchanged epochs, batches, optimizer, scheduler and preprocessing for retained trials. A trial consists of DET+REC for Paddle.",
+  "abandoned_trials": "Preserve the latest complete checkpoint and logs of PP-OCRv4_mobile initial_2; exclude it from selection and do not finish or restart it.",
+  "provenance": "This is a versioned execution-budget amendment to the original study, not a claim that all originally planned trials ran. Persist the amendment and its hash in every new selection. Extra completed VietLPR research remains a separate disclosed budget."
+}

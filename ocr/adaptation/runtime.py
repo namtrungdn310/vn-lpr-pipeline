@@ -47,7 +47,9 @@ def pipeline_from_directory(base, threads=4):
             dest = base / "source" / task / "inference.yml"
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(base / "onnx" / f"{task}.yml", dest)
-        return PaddlePipeline(base, runtime["resize"], threads)
+        return PaddlePipeline(base, runtime["resize"], threads,
+                              postprocess=runtime.get("postprocess"),
+                              drop_score=runtime.get("drop_score",0.0))
     engine = session(base / "onnx/model.onnx", threads)
     spec = engine.get_inputs()[0]
 
@@ -57,7 +59,11 @@ def pipeline_from_directory(base, threads=4):
 
             data = cct_input(pixels)
         else:
-            data = model_input(pixels, runtime)
+            if runtime.get("preprocessing") == "image_only_rows_v1":
+                from .quality_preprocessing import lprnet_input
+                data = lprnet_input(pixels, runtime)
+            else:
+                data = model_input(pixels, runtime)
         if data is None:
             return {"text": ""}
         data = data.astype(

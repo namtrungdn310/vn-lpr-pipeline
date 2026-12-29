@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "output_subdirectory": "int4_research",
+  "max_AP50_95_loss_pp": 1.0,
+  "max_operating_recall_loss_pp": 1.0,
+  "selection": "Among validation-qualified candidates, smallest ONNX file; ties by higher validation AP50-95, then recall.",
+  "candidates": [
+    {"name": "backbone_w4_block32", "last_quantized_module": 10, "block_size": 32},
+    {"name": "backbone_neck_w4_block32", "last_quantized_module": 22, "block_size": 32},
+    {"name": "backbone_neck_w4_block128", "last_quantized_module": 22, "block_size": 128}
+  ],
+  "protected_module": 23,
+  "scope": "Only eligible pointwise Conv weights in declared modules become W4A32 MatMulNBits; detector head, other convolutions and activations remain FP32.",
+  "calibration": "Weight-only round-to-nearest: no activation calibration; candidate selection uses validation only.",
+  "test_usage": "Only the validation-selected qualified candidate may access test; old baseline test scores do not enter selection.",
+  "independent_process_rounds": 5,
+  "timing": "Paired phase: FP32 and selected INT4 detector, plus each detector followed by identical selected VietLPR_v1 FP32. Same full-scene CPU protocol as baseline.",
+  "limitations": "Source-AABB diagnostic only; actual Roboflow OBB quality and any VNLP OBB fine-tuning still require the missing source/rotated annotations."
+}

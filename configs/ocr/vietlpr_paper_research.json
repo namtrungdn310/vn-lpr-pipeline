@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "name": "vietlpr_paper_v1",
+  "dataset_fingerprint": "55a8706c36467bf8035319872cd734b9c03747c8d9034215930ba78d473ab8cd",
+  "original_study_id": "53d06accc364f06f",
+  "selection_split": "val",
+  "test_used_for_selection": false,
+  "epochs_per_task": 200,
+  "checkpoint_selection_interval": 5,
+  "det_lr": 0.004,
+  "rec_lr": 0.00075,
+  "det_batch": 16,
+  "rec_batch": 64,
+  "amp_scaler_initial_scale": 1024,
+  "seeds": [42, 43, 44, 45, 46],
+  "task_initialization": "DET uses seed; REC uses seed+10000, reset immediately before model creation so changing DET FPN does not alter initial REC weights.",
+  "pilots": [
+    {"name": "v1_schedule", "category": "original_architecture", "model_updates": {}},
+    {"name": "v1_resolution160", "category": "original_architecture", "model_updates": {"det_size": 160}},
+    {"name": "v1_fpn64", "category": "minor_architecture", "model_updates": {"det_fpn": 64}}
+  ],
+  "replication": "Pilot seed 42 for all three recipes; choose one original-architecture recipe by CER then ACC and replicate it plus FPN64 on seeds 43-46. Eleven complete DET+REC trials maximum. Pilot scores are exploratory; report seeds 43-46 separately as confirmatory replications.",
+  "selection": "Whole-plate validation CER ascending, ACC descending; retain first on exact ties. DET selected with fixed pinned REC, REC selected with its own selected DET. No ground-truth boxes in selection inference.",
+  "geometry": "order physical-image quad corners before REC warp, identically in training predicted crops and deployment",
+  "schedule": "Original 200-epoch cosine schedule runs to its low-LR end; no early stopping. Native augmentation, AdamW, EMA and batches retained.",
+  "retain": "Atomic best/last with optimizer, EMA, scheduler, scaler and all RNG states; EMA snapshot at every selection interval. No removal of original checkpoints.",
+  "resume_seven_models_afterward": true,
+  "research_failure": "Persist failure, preserve checkpoints, then resume original seven-model suite when host memory is safe. Never promote a failed research candidate.",
+  "claim": "Best observed within this declared search; no proof of a global optimum. Additional VietLPR search budget and unequal pretraining must be disclosed separately from the original seven-model comparison."
+}

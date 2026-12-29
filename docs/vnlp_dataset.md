@@ -5,7 +5,7 @@ Máy mới cài `requirements/dataset-dev.txt`. Notebook chỉ chuẩn bị dữ
 
 Đích: `data/prepared/vn-plate-dataset_vnlp/` và ZIP cùng tên. Giữ nguyên dataset v2
 và trọng số cũ. Lượt mới train lại bảy OCR, gồm VietLPR_v1 — đúng kiến trúc trước
-đây tên V2. YOLO26n-OBB giữ nguyên.
+đây tên V2. YOLO26n-OBB được huấn luyện riêng trên Roboflow v1.
 
 ## Nguồn
 
@@ -126,12 +126,7 @@ Không tăng số test bằng augmentation hoặc coi mỗi crop dòng là một
 Chốt manifest trước train. Train cập nhật trọng số, val chọn checkpoint, test đo
 cuối. Dùng `label_statistics` trong manifest để tạo head, không cắt nhãn cho vừa.
 
-Profile VNLP cho **cả bảy** OCR nằm trong `configs/ocr/vnlp_training.json`:
-[notebook 09](../notebooks/09_train_vnlp_models.ipynb) train/val/export trên RTX5070,
-[notebook 10](../notebooks/10_evaluate_vnlp_models.ipynb) đo trên CPU i5-14600KF.
-`configs/ocr/adaptation.json` thuộc v2 cũ và giữ VietLPR không train; không chạy nó
-rồi gọi là lượt VNLP. Không dùng
-checkpoint đã học VNLP test hoặc không rõ lịch sử để tuyên bố test độc lập.
+Cấu hình [VNLP](../configs/ocr/vnlp_training.json) áp dụng cho cả bảy OCR. [Notebook 09](../notebooks/09_train_vnlp_models.ipynb) dành cho PC. [Notebook 10](../notebooks/10_evaluate_vnlp_models.ipynb) đọc bảng đã đo trên i5-14600K. Xem [hướng dẫn PC](vnlp_pc_handoff.md).
 
 VietLPR và LPRNet khởi tạo mới; CCT dùng checkpoint global trainable và Paddle dùng
 pretrained chính thức. LPRNet không nạp trọng số VN cũ vì chưa rõ giao tập test.
@@ -139,6 +134,6 @@ Lịch sử pretraining bên ngoài của CCT/Paddle chưa được chứng minh
 công bố giới hạn này khi viết paper. Các tham số nguồn, số epoch và cách chọn best
 được lưu theo model, không tuyên bố mọi model có cùng ngân sách train.
 
-Train GPU RTX 5070 trên PC, xuất FP32. Benchmark i5-14600KF theo protocol đã chốt:
+Train GPU RTX 5070 trên PC, xuất FP32. Benchmark i5-14600K theo protocol đã chốt:
 ONNX Runtime CPU, ảnh trong RAM, 4 P-core, không spinning, warmup và 5 lượt.
 Không trộn bảng dataset/phần cứng cũ vào lượt mới.

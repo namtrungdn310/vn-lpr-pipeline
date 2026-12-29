@@ -1,6 +1,7 @@
 """Kiểm luồng PC mới: split, FP32, model giữ nguyên và số đo gốc."""
 
 import copy
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -16,6 +17,12 @@ from ocr.adaptation import sources
 
 
 class AdaptationTests(unittest.TestCase):
+    def setUp(self):
+        # Other suites may import PC workers that activate the seven-model profile.
+        profile = patch.dict(os.environ, {"VN_LPR_OCR_CONFIG": str(common.CONFIG)})
+        profile.start()
+        self.addCleanup(profile.stop)
+
     def test_catalog_has_seven_models_and_only_six_are_trained(self):
         cfg = common.settings()
         self.assertEqual(

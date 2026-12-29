@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "output": "D:/training/vn-lpr-pipeline/runs/yolo_paper_20261208",
+  "ocr_release": "runs/ocr_vnlp/paper_release/df0eab2b32834a95",
+  "ocr_dataset": "data/prepared/vn-plate-dataset_vnlp",
+  "seed": 42,
+  "threads": 4,
+  "warmup": 20,
+  "rounds": 5,
+  "confidence": 0.25,
+  "operating_max_det": 20,
+  "ap_confidence": 0.001,
+  "ap_max_det": 300,
+  "match_iou": 0.5,
+  "crop_padding": 0.03,
+  "domain_validation_recall_target_percent": 98.0,
+  "memory_available_min_gib": 4,
+  "memory_start_min_gib": 6,
+  "memory_commit_fraction": 0.85,
+  "model_hashes": {
+    "fp32": "f429da76db1d1de12bd8802082ea46baffd2c4b6618a40d3cc8ef5f20eb2e6a5",
+    "int8": "d4bc4035e9421a609360afe3555a15a0c3f33706b7d6fa8a2642323dcc1eb7c6",
+    "int4": "65ea0ae4027c5532daceeaf081b813558c1a696f0915d95191d5f18d8f951c7a"
+  },
+  "limitations": [
+    "Source VNLP has axis-aligned whole-plate boxes, not rotated ground truth.",
+    "VNLP AABB-projection diagnostic AP must not be labeled OBB mAP.",
+    "Source full-scene annotation completeness and unseen plate identities require review.",
+    "Training requires real whole-plate OBB ground truth and a reviewed split audit.",
+    "Existing OCR release, checkpoints and previous test results remain frozen."
+  ]
+}

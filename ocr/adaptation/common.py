@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import time
 from pathlib import Path
 
 from ocr.config import ROOT, save_json
@@ -17,6 +18,19 @@ def config_path():
 
 
 def settings():
+    transition=ROOT/"runs/ocr_vnlp/configuration_transition.json"
+    deadline=time.monotonic()+60
+    while transition.is_file():
+        try:
+            state=json.loads(transition.read_text(encoding="utf-8"))
+        except (OSError,json.JSONDecodeError):
+            if time.monotonic()>deadline:raise RuntimeError("Unreadable configuration transition marker")
+            time.sleep(.1)
+            continue
+        if state.get("status")!="updating" or state.get("owner_pid")==os.getpid():break
+        if time.monotonic()>deadline:
+            raise RuntimeError("Configuration transition did not finish; inspect configuration_transition.json")
+        time.sleep(.1)
     cfg = json.loads(config_path().read_text(encoding="utf-8"))
     if cfg["precision"] != "FP32":
         raise ValueError("Lượt này chỉ dùng FP32")
@@ -79,6 +93,9 @@ def code_signature():
     ]
     if settings().get("profile") == "vnlp_seven_fp32_v1":
         paths += [ROOT / "configs/ocr/vnlp_automation.json"]
+        paths += [ROOT / "scripts/paddle_training_worker.py"]
+        if settings().get("quality_policy"):
+            paths += [ROOT / settings()["quality_policy"]]
         paths += [
             ROOT / "ocr" / n
             for n in ("train_torch.py", "export.py", "upstream.py", "torch_models.py")

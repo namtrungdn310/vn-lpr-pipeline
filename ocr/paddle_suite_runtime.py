@@ -71,9 +71,10 @@ def session(path, threads):
 
 
 class PaddlePipeline:
-    def __init__(self, directory, resize, threads, postprocess=None):
+    def __init__(self, directory, resize, threads, postprocess=None, drop_score=0.0):
         self.pre = Preprocessor(directory, resize)
         self.postprocess = copy.deepcopy(postprocess or self.pre.default_postprocess)
+        self.drop_score = float(drop_score)
         self.det, self.rec = (session(Path(directory) / "onnx" / f"{t}.onnx", threads) for t in ("det", "rec"))
         self.sort = SortQuadBoxes()
         self.cropper = CropByPolys()
@@ -100,8 +101,9 @@ class PaddlePipeline:
                 raise ValueError("Dictionary REC không khớp output model")
             if not np.isfinite(output[0]).all():
                 raise ValueError("Output REC chứa NaN/Inf")
-            decoded, _ = self.pre.decoder(output)
-            texts.append(decoded[0])
+            decoded, scores = self.pre.decoder(output)
+            if float(scores[0]) >= self.drop_score:
+                texts.append(decoded[0])
         return {"text": normalize("".join(texts)), "lines": texts, "boxes": np.asarray(boxes).tolist()}
 
     def __call__(self, pixels):

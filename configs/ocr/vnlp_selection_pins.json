@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "pins": {
+    "VietLPR_v1": {
+      "dataset_fingerprint": "55a8706c36467bf8035319872cd734b9c03747c8d9034215930ba78d473ab8cd",
+      "precision": "FP32",
+      "selection_split": "val",
+      "test_used": false,
+      "decision": "Explicit user selection: retain the validation pair with CER 0.297977556584036%, accepting its ACC 99.03991915108641%.",
+      "source_report": "runs/ocr_vnlp/audits/completed_models_20261130/viet_pairs_final.json",
+      "det_candidate": "initial_3_best",
+      "rec_candidate": "initial_1_best",
+      "artifacts": {
+        "det": {
+          "source": "runs/ocr_vnlp/tuning/a7ddf141d129ae2d/VietLPR_v1/initial_3/attempt_0/VietLPR_v1/onnx/det.onnx",
+          "sha256": "fd633bb9f65a408f27bb7fd17f1c9006a7724c1ef146fc19233d1a699c52331c"
+        },
+        "rec": {
+          "source": "runs/ocr_vnlp/tuning/a7ddf141d129ae2d/VietLPR_v1/initial_1/attempt_0/VietLPR_v1/onnx/rec.onnx",
+          "sha256": "157778c17a0ed67ef9ebc1a74746593e0b1f9b22da2d720e6ab886297cbe00f8"
+        }
+      },
+      "scores": {
+        "ACC": 99.03991915108641,
+        "CER": 0.297977556584036,
+        "correct": 1960,
+        "samples": 1979,
+        "character_errors": 47,
+        "reference_characters": 15773
+      }
+    }
+  }
+}

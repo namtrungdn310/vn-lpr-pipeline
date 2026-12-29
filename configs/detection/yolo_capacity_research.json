@@ -1,0 +1,19 @@
+{
+  "output": "D:/training/vn-lpr-pipeline/runs/yolo_capacity_research_20261210",
+  "baseline": "D:/training/vn-lpr-pipeline/runs/yolo26_obb_paper_20261210",
+  "seed": 42,
+  "trials": [
+    {"name": "refine640", "imgsz": 640, "batch": 32},
+    {"name": "refine768", "imgsz": 768, "batch": 16}
+  ],
+  "epochs": 20,
+  "workers": 2,
+  "lr0": 0.0001,
+  "promotion_min_AP50_95_gain_pp": 0.10,
+  "promotion_max_recall_loss_objects": 1,
+  "primary_deployment_size": 640,
+  "selection": "Compare exported FP32 candidates on all515 validation images at640. Retain baseline unless AP50-95 improves by at least0.10pp and fixed-confidence recall loses at most one GT object. Higher-resolution inference is supplementary, not silently substituted into the640 table.",
+  "test_policy": "No test receipts are read during diagnosis, training, export or model selection. Previously published test is not a fresh holdout. Never claim a global optimum from this finite study.",
+  "rationale": "Probe low-LR mild-augmentation localization refinement and training resolution. Align native validation to square input and FP32 instead of training-time rectangular-padding FP16. Architecture, source images, labels and splits unchanged. New optimizer starts from the validation-selected baseline checkpoint; this is disclosed fine-tuning, not a resume of its optimizer.",
+  "references": ["https://docs.ultralytics.com/usage/cfg/", "https://docs.ultralytics.com/guides/model-training-tips/"]
+}

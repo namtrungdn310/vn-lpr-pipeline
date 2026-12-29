@@ -1,0 +1,10 @@
+\begin{tabular}{lrrrr}
+\toprule
+Variant & ACC (\%) & CER (\%) & ms/image $\pm$ SD & FPS \\
+\midrule
+FP32 & 99.2577 & 0.1131 & 1.521 $\pm$ 0.234 & 657.29 \\
+int8\_matmul & 99.2577 & 0.1131 & 1.307 $\pm$ 0.053 & 765.06 \\
+int8\_conv\_matmul & 99.3107 & 0.1065 & 2.186 $\pm$ 0.069 & 457.55 \\
+int4\_weight\_only & 99.1516 & 0.1264 & 1.315 $\pm$ 0.076 & 760.52 \\
+\bottomrule
+\end{tabular}

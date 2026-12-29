@@ -68,3 +68,6 @@ __pycache__/
 
 # Notebook nguồn giữ trên máy; kiến trúc v2 nằm trong third_party/VietLPR_v2/.
 /VietLPR_v2.ipynb
+
+# Local Ultralytics settings, caches and downloaded fonts.
+/Ultralytics/

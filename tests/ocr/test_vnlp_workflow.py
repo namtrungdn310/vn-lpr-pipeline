@@ -39,7 +39,10 @@ class VnlpWorkflowTests(unittest.TestCase):
         self.assertEqual(cfg["name"], "vietlpr_v2")
         self.assertEqual(cfg["model"], source["model"])
         self.assertEqual(cfg["source_reference"], source["source_reference"])
-        self.assertEqual(Path(cfg["run_dir"]), common.directory("VietLPR_v1"))
+        self.assertEqual(
+            Path(cfg["run_dir"]).resolve(),
+            common.directory("VietLPR_v1").resolve(),
+        )
         self.assertIn("vn-plate-dataset_vnlp", cfg["dataset"])
 
     def test_legacy_profile_still_freezes_vietlpr(self):
@@ -65,50 +68,37 @@ class VnlpWorkflowTests(unittest.TestCase):
             self.assertEqual(os.environ["VN_LPR_OCR_CONFIG"], str(common.CONFIG))
             self.assertFalse(common.entry("VietLPR_v1")["train"])
 
-    def test_notebooks_run_all_with_hardware_guard_and_without_manual_flags(self):
-        paths = [
-            "09_train_vnlp_models.ipynb",
-            "10_evaluate_vnlp_models.ipynb",
-            "11_quantize_vnlp_vietlpr.ipynb",
-        ]
-        for name in paths:
-            with self.subTest(name=name):
-                nb = nbformat.read(common.ROOT / "notebooks" / name, 4)
+    def test_notebooks_are_valid_python_and_pc_jobs_are_guarded(self):
+        for path in (common.ROOT / "notebooks").glob("*.ipynb"):
+            with self.subTest(name=path.name):
+                nb = nbformat.read(path, 4)
                 nbformat.validate(nb)
-                assignments = {}
-                sources = []
-                for cell in nb.cells:
-                    if cell.cell_type != "code":
-                        continue
-                    sources.append(cell.source)
-                    tree = ast.parse(cell.source)
-                    for node in ast.walk(tree):
-                        if isinstance(node, ast.Assign) and isinstance(
-                            node.value, ast.Constant
-                        ):
-                            for target in node.targets:
-                                if isinstance(target, ast.Name):
-                                    assignments[target.id] = node.value.value
-                self.assertFalse(any(k.startswith("RUN_") for k in assignments))
-                self.assertIn("workflow.bootstrap(training=", sources[0])
-                self.assertTrue(
-                    all(
-                        not cell.outputs
-                        for cell in nb.cells
-                        if cell.cell_type == "code"
-                    )
-                )
-                joined = "\n".join(sources)
-                if name.startswith("09"):
-                    for model in common.settings()["models"]:
-                        self.assertIn(
-                            'workflow.train_model("' + model["name"] + '")', joined
-                        )
-                    self.assertIn("workflow.finalize()", joined)
-                elif name.startswith("10"):
-                    self.assertIn("workflow.benchmark(resume=True)", joined)
-                else:
-                    self.assertIn("workflow.quantize()", joined)
+                cells = [c.source for c in nb.cells if c.cell_type == "code"]
+                for source in cells:
+                    ast.parse(source)
+                if path.name.startswith(("09_", "13_", "14_")):
+                    with patch("ocr.adaptation.pc_setup.guard", side_effect=RuntimeError("PC only")):
+                        with self.assertRaisesRegex(RuntimeError, "PC only"):
+                            exec(cells[0], {})
+
+    def test_paper_notebooks_only_read_portable_results(self):
+        for number, report in (("07", "yolo"), ("10", "ocr"), ("11", "vietlpr"), ("15", "yolo_validation")):
+            with self.subTest(number=number):
+                path = next((common.ROOT / "notebooks").glob(number + "_*.ipynb"))
+                cells = [c for c in nbformat.read(path, 4).cells if c.cell_type == "code"]
+                expected = (common.ROOT / "paper" / (report + ".md")).read_text(encoding="utf-8")
+                self.assertEqual(cells[0].outputs[0].data["text/markdown"], expected)
+                for directory in (common.ROOT, path.parent):
+                    with (
+                        patch("pathlib.Path.cwd", return_value=directory),
+                        patch("subprocess.Popen", side_effect=AssertionError("Background job")),
+                        patch("IPython.display.display") as display,
+                    ):
+                        scope = {}
+                        for cell in cells:
+                            exec(cell.source, scope)
+                        display.assert_called_once()
+                        self.assertEqual(display.call_args.args[0].data, expected)
 
     def test_no_completed_results_cannot_show_old_comparison(self):
         with (

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "selection_split": "val",
+  "test_used": false,
+  "additional_training_trials": 0,
+  "minimum_row_confidence": 0.85,
+  "rule": "When image_rows replaced native DET recognition but mean row CTC confidence is below the threshold, retain the original native text. No label, filename, plate-format rule or GT geometry is used at inference.",
+  "calibration": "PP-OCRv4 validation trace: exploratory 20 combinations of five confidence thresholds and four native text length limits; selected the simplest rule with no length limit. All four Paddle pipelines receive the same rule and retain their baseline if full validation does not improve.",
+  "benchmark": "Charge the entire reviewed pipeline, including rejected row rescue recognition calls, to end-to-end CPU timing.",
+  "claim": "A validation-calibrated safeguard; performance on untouched test is not known and no global optimum is claimed."
+}

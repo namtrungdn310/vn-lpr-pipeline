@@ -63,7 +63,17 @@ class PaddleSuiteTests(unittest.TestCase):
         actual = {n.name: n for n in ast.parse((directory / "processors.py").read_text(encoding="utf-8")).body if isinstance(n, (ast.ClassDef, ast.FunctionDef))}
         self.assertEqual(set(actual), set(manifest["definitions"]))
         for name, origin in manifest["definitions"].items():
-            self.assertEqual(hashlib.sha256(ast.dump(actual[name]).encode()).hexdigest(), origin["ast_sha256"], name)
+            node = actual[name]
+            if name == "DBPostProcess":
+                self.assertEqual(hashlib.sha256(ast.dump(node).encode()).hexdigest(), origin["local_ast_sha256"])
+                # Recover the unmodified AST for a second check against the upstream pin.
+                methods = {method.name: method for method in node.body if isinstance(method, ast.FunctionDef)}
+                node.body.remove(methods["box_score_slow"])
+                init = methods["__init__"]
+                self.assertEqual(init.args.args.pop().arg, "processor_sha256")
+                self.assertIsNone(init.args.defaults.pop().value)
+                self.assertIsInstance(init.body.pop(), ast.If)
+            self.assertEqual(hashlib.sha256(ast.dump(node).encode()).hexdigest(), origin["ast_sha256"], name)
 
     def test_ctc_preserves_token_order_blank_repeat_and_space(self):
         decode = CTCLabelDecode(character_list=["A", "12", "B"], use_space_char=True)

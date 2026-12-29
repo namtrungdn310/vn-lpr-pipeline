@@ -1,0 +1,763 @@
+{
+  "ocr": [
+    {
+      "Model": "CCT_S_VN",
+      "ACC": 100.0,
+      "CER": 0.0,
+      "correct": 1886,
+      "samples": 1886,
+      "character_errors": 0,
+      "reference_characters": 15027,
+      "ACC_95CI": null,
+      "CER_95CI": null,
+      "bootstrap_unit": "dataset group_id",
+      "draws": 5000,
+      "boundary_status": "Zero errors observed; empirical bootstrap is degenerate and not used as a population uncertainty interval.",
+      "group_all_frames_correct_95CI": [
+        99.75551637284137,
+        100.0
+      ],
+      "group_interval_assumption": "Independent exchangeable groups; endpoint is all frames in a group correct.",
+      "iid_image_accuracy_95CI_sensitivity": [
+        99.80459839796092,
+        100.0
+      ],
+      "iid_sensitivity_assumption": "Independent images, which is not the primary assumption for correlated frames.",
+      "Speed": 21.721574697773065,
+      "Speed_std": 0.548890646166186,
+      "FPS": 46.03717796309316,
+      "p50_ms": 20.8474,
+      "p95_ms": 25.67739,
+      "round_mean_ms": [
+        21.83405334040297,
+        21.54300090137858,
+        22.5665295864263,
+        21.599842152704134,
+        21.06444750795334
+      ],
+      "recipe": {
+        "cct_preprocessing": "clahe_only"
+      },
+      "Rank": 1,
+      "Speedup": 32.498635716790716
+    },
+    {
+      "Model": "PP-OCRv5_mobile",
+      "ACC": 99.84093319194062,
+      "CER": 0.03327344113928263,
+      "correct": 1883,
+      "samples": 1886,
+      "character_errors": 5,
+      "reference_characters": 15027,
+      "ACC_95CI": [
+        99.6290408055114,
+        100.0
+      ],
+      "CER_95CI": [
+        0.0,
+        0.0857693761262013
+      ],
+      "bootstrap_unit": "dataset group_id",
+      "draws": 5000,
+      "Speed": 45.63877121951219,
+      "Speed_std": 0.38122840759391646,
+      "FPS": 21.911194654874155,
+      "p50_ms": 32.3768,
+      "p95_ms": 100.332955,
+      "round_mean_ms": [
+        45.9778946447508,
+        45.37740015906681,
+        45.571010763520675,
+        45.190278101802754,
+        46.07727242841994
+      ],
+      "recipe": {
+        "resize_long": 640
+      },
+      "Rank": 2,
+      "Speedup": 15.467584346271327
+    },
+    {
+      "Model": "PP-OCRv4_mobile",
+      "ACC": 99.46977730646871,
+      "CER": 0.06654688227856526,
+      "correct": 1876,
+      "samples": 1886,
+      "character_errors": 10,
+      "reference_characters": 15027,
+      "ACC_95CI": [
+        99.1080680431735,
+        99.78632763836981
+      ],
+      "CER_95CI": [
+        0.026829386901146182,
+        0.1118275750472762
+      ],
+      "bootstrap_unit": "dataset group_id",
+      "draws": 5000,
+      "Speed": 65.4931964156946,
+      "Speed_std": 0.4154503672530685,
+      "FPS": 15.26876156193169,
+      "p50_ms": 35.58455,
+      "p95_ms": 158.94087499999998,
+      "round_mean_ms": [
+        65.85187338282078,
+        65.33921876988335,
+        65.26698939554613,
+        65.99722343584305,
+        65.01067709437964
+      ],
+      "recipe": {
+        "resize_long": 960
+      },
+      "Rank": 3,
+      "Speedup": 10.778547726047773
+    },
+    {
+      "Model": "VietLPR_v1",
+      "ACC": 99.2576882290562,
+      "CER": 0.11312969987356092,
+      "correct": 1872,
+      "samples": 1886,
+      "character_errors": 17,
+      "reference_characters": 15027,
+      "ACC_95CI": [
+        98.78690382752747,
+        99.67778311189089
+      ],
+      "CER_95CI": [
+        0.04777465114942334,
+        0.18918499095593005
+      ],
+      "bootstrap_unit": "dataset group_id",
+      "draws": 5000,
+      "Speed": 1.5214086638388122,
+      "Speed_std": 0.23396616920964514,
+      "FPS": 657.2855957562408,
+      "p50_ms": 1.46645,
+      "p95_ms": 2.2320749999999996,
+      "round_mean_ms": [
+        1.8566859490986214,
+        1.221824019088017,
+        1.4112383351007423,
+        1.5279238069989396,
+        1.5893712089077412
+      ],
+      "recipe": {},
+      "Rank": 4,
+      "Speedup": 463.99206214378114
+    },
+    {
+      "Model": "PP-OCRv6_tiny",
+      "ACC": 98.93955461293743,
+      "CER": 0.27949690556997403,
+      "correct": 1866,
+      "samples": 1886,
+      "character_errors": 42,
+      "reference_characters": 15027,
+      "ACC_95CI": [
+        98.46151804670913,
+        99.36541512427287
+      ],
+      "CER_95CI": [
+        0.11372739878247715,
+        0.5098619116738146
+      ],
+      "bootstrap_unit": "dataset group_id",
+      "draws": 5000,
+      "Speed": 10.193095132555674,
+      "Speed_std": 0.2477120790694364,
+      "FPS": 98.10562807425441,
+      "p50_ms": 6.8705,
+      "p95_ms": 19.702724999999997,
+      "round_mean_ms": [
+        10.215180699893956,
+        9.886525927889714,
+        10.208067497348887,
+        10.567047667020148,
+        10.088653870625663
+      ],
+      "recipe": {
+        "resize_long": 320
+      },
+      "Rank": 5,
+      "Speedup": 69.25487637639581
+    },
+    {
+      "Model": "PP-OCRv6_small",
+      "ACC": 98.72746553552491,
+      "CER": 0.43920942303853067,
+      "correct": 1862,
+      "samples": 1886,
+      "character_errors": 66,
+      "reference_characters": 15027,
+      "ACC_95CI": [
+        98.22166412287396,
+        99.2
+      ],
+      "CER_95CI": [
+        0.23153608736655742,
+        0.6781443704148653
+      ],
+      "bootstrap_unit": "dataset group_id",
+      "draws": 5000,
+      "Speed": 705.9215432979852,
+      "Speed_std": 1.1294229426208735,
+      "FPS": 1.4165880181643327,
+      "p50_ms": 858.5341000000001,
+      "p95_ms": 1030.451875,
+      "round_mean_ms": [
+        706.4855569989395,
+        704.9818536055143,
+        705.7062973488866,
+        704.8604772004242,
+        707.5735313361612
+      ],
+      "recipe": {},
+      "Rank": 6,
+      "Speedup": 1.0
+    },
+    {
+      "Model": "LPRNet_VN",
+      "ACC": 88.22905620360551,
+      "CER": 2.8082784321554537,
+      "correct": 1664,
+      "samples": 1886,
+      "character_errors": 422,
+      "reference_characters": 15027,
+      "ACC_95CI": [
+        86.62336610501261,
+        89.83785963382738
+      ],
+      "CER_95CI": [
+        2.3216793470298396,
+        3.315870041979027
+      ],
+      "bootstrap_unit": "dataset group_id",
+      "draws": 5000,
+      "Speed": 3.3705902120890774,
+      "Speed_std": 0.21069576494325928,
+      "FPS": 296.68394467335867,
+      "p50_ms": 3.2822500000000003,
+      "p95_ms": 4.325975,
+      "round_mean_ms": [
+        3.190048515376458,
+        3.5795949628844115,
+        3.6060958642629903,
+        3.1644779957582183,
+        3.3127337221633084
+      ],
+      "recipe": {},
+      "Rank": 7,
+      "Speedup": 209.4355880955514
+    }
+  ],
+  "quantized": [
+    {
+      "variant": "int8_matmul",
+      "ACC": 99.2576882290562,
+      "CER": 0.11312969987356092,
+      "correct": 1872,
+      "samples": 1886,
+      "character_errors": 17,
+      "reference_characters": 15027,
+      "ACC_95CI": [
+        98.82666666666667,
+        99.63177275118359
+      ],
+      "CER_95CI": [
+        0.052923703955723,
+        0.18488071923631738
+      ],
+      "bootstrap_unit": "dataset group_id",
+      "draws": 5000,
+      "Speed": 1.307095249204666,
+      "Speed_std": 0.052610377266016514,
+      "FPS": 765.0551867650613,
+      "validation_quality_gate": true,
+      "precision_scope": "Eligible selected operators only; unconverted operators remain FP32.",
+      "round_mean_ms": [
+        1.258327465535525,
+        1.2449614528101802,
+        1.3222395546129375,
+        1.35800901378579,
+        1.3519387592788972
+      ]
+    },
+    {
+      "variant": "int8_conv_matmul",
+      "ACC": 99.31071049840934,
+      "CER": 0.1064750116457044,
+      "correct": 1873,
+      "samples": 1886,
+      "character_errors": 16,
+      "reference_characters": 15027,
+      "ACC_95CI": [
+        98.8817891373802,
+        99.68085530557535
+      ],
+      "CER_95CI": [
+        0.04691343139754354,
+        0.17571129282962764
+      ],
+      "bootstrap_unit": "dataset group_id",
+      "draws": 5000,
+      "Speed": 2.18556032873807,
+      "Speed_std": 0.06924144897744157,
+      "FPS": 457.5485685986048,
+      "validation_quality_gate": true,
+      "precision_scope": "Eligible selected operators only; unconverted operators remain FP32.",
+      "round_mean_ms": [
+        2.12122539766702,
+        2.2056185577942737,
+        2.296765641569459,
+        2.1482323435843056,
+        2.1559597030752915
+      ]
+    },
+    {
+      "variant": "int4_weight_only",
+      "ACC": 99.15164369034994,
+      "CER": 0.12643907632927398,
+      "correct": 1870,
+      "samples": 1886,
+      "character_errors": 19,
+      "reference_characters": 15027,
+      "ACC_95CI": [
+        98.66879659211928,
+        99.57604663487017
+      ],
+      "CER_95CI": [
+        0.06048315996637031,
+        0.2028400994818664
+      ],
+      "bootstrap_unit": "dataset group_id",
+      "draws": 5000,
+      "Speed": 1.3148940615058324,
+      "Speed_std": 0.07621317624209853,
+      "FPS": 760.5175422686053,
+      "validation_quality_gate": true,
+      "precision_scope": "Detector remains FP32; only eligible constant MatMul weights in REC are INT4.",
+      "round_mean_ms": [
+        1.299589024390244,
+        1.2216671792152705,
+        1.4336445387062566,
+        1.318571474019088,
+        1.3009980911983032
+      ]
+    }
+  ],
+  "yolo": [
+    {
+      "Model": "YOLO26n-OBB_fp32",
+      "kind": "fp32",
+      "AP50": 97.8797546444782,
+      "AP50_95": 84.70344528071581,
+      "TP": 282,
+      "FP": 14,
+      "FN": 6,
+      "Precision": 95.27027027027027,
+      "Recall": 97.91666666666667,
+      "confidence": 0.25,
+      "max_det": 20,
+      "match_iou": 0.5,
+      "Speed": 23.000124651162793,
+      "Speed_std": 0.41139070024917046,
+      "FPS": 43.47802523537385,
+      "Size_MB": 9.985144,
+      "round_mean_ms": [
+        22.93507519379845,
+        23.134403488372094,
+        23.629499224806203,
+        22.736177519379844,
+        22.565467829457365
+      ],
+      "quality_gate": true,
+      "scope": "Original architecture YOLO26n-OBB FP32, fixed640 input",
+      "images": 258,
+      "objects": 288,
+      "Rank": 1,
+      "Speedup": 1.0385194777913034
+    },
+    {
+      "Model": "YOLO26n-OBB_int8",
+      "kind": "int8",
+      "AP50": 97.87923474568055,
+      "AP50_95": 84.6916282213946,
+      "TP": 281,
+      "FP": 14,
+      "FN": 7,
+      "Precision": 95.2542372881356,
+      "Recall": 97.56944444444444,
+      "confidence": 0.25,
+      "max_det": 20,
+      "match_iou": 0.5,
+      "Speed": 23.886077441860465,
+      "Speed_std": 1.6304965985828481,
+      "FPS": 41.86539219066146,
+      "Size_MB": 6.080899,
+      "round_mean_ms": [
+        23.00071472868217,
+        26.79038992248062,
+        23.391236434108528,
+        23.19057054263566,
+        23.057475581395348
+      ],
+      "quality_gate": true,
+      "scope": "W8A8 uint8/int8 QDQ on backbone modules0-10; detector head and other ops FP32",
+      "images": 258,
+      "objects": 288,
+      "Rank": 2,
+      "Speedup": 1.0
+    },
+    {
+      "Model": "YOLO26n-OBB_int4",
+      "kind": "int4",
+      "AP50": 97.90976173050564,
+      "AP50_95": 84.6464162100261,
+      "TP": 282,
+      "FP": 12,
+      "FN": 6,
+      "Precision": 95.91836734693878,
+      "Recall": 97.91666666666667,
+      "confidence": 0.25,
+      "max_det": 20,
+      "match_iou": 0.5,
+      "Speed": 23.46154046511628,
+      "Speed_std": 0.3064568829685801,
+      "FPS": 42.62294717974069,
+      "Size_MB": 8.744686,
+      "round_mean_ms": [
+        23.945182945736434,
+        23.127631007751937,
+        23.45748023255814,
+        23.28963100775194,
+        23.487777131782945
+      ],
+      "quality_gate": true,
+      "scope": "W4A32 pointwise weights in modules19-22, block32; backbone0-10, head23 and remaining operations FP32",
+      "images": 258,
+      "objects": 288,
+      "Rank": 3,
+      "Speedup": 1.0180950171356142
+    }
+  ],
+  "supplementary_v2": {
+    "VietLPR_v1": {
+      "ACC": 76.25,
+      "CER": 3.2987654320987656,
+      "correct": 915,
+      "samples": 1200,
+      "character_errors": 334,
+      "reference_characters": 10125,
+      "ACC_95CI": [
+        73.10343373844275,
+        79.20009748172218
+      ],
+      "CER_95CI": [
+        2.863338637030641,
+        3.7683902854870373
+      ],
+      "bootstrap_unit": "dataset group_id",
+      "draws": 5000
+    },
+    "CCT_S_VN": {
+      "ACC": 97.83333333333333,
+      "CER": 0.2765432098765432,
+      "correct": 1174,
+      "samples": 1200,
+      "character_errors": 28,
+      "reference_characters": 10125,
+      "ACC_95CI": [
+        96.92898243488794,
+        98.62684515497281
+      ],
+      "CER_95CI": [
+        0.17257496611234172,
+        0.3986930649330268
+      ],
+      "bootstrap_unit": "dataset group_id",
+      "draws": 5000
+    },
+    "PP-OCRv4_mobile": {
+      "ACC": 86.25,
+      "CER": 1.9851851851851852,
+      "correct": 1035,
+      "samples": 1200,
+      "character_errors": 201,
+      "reference_characters": 10125,
+      "ACC_95CI": [
+        83.92554615863169,
+        88.35783106273018
+      ],
+      "CER_95CI": [
+        1.6339836117113782,
+        2.3924413243500906
+      ],
+      "bootstrap_unit": "dataset group_id",
+      "draws": 5000
+    },
+    "PP-OCRv6_small": {
+      "ACC": 89.5,
+      "CER": 2.093827160493827,
+      "correct": 1074,
+      "samples": 1200,
+      "character_errors": 212,
+      "reference_characters": 10125,
+      "ACC_95CI": [
+        87.51114115380862,
+        91.37931034482759
+      ],
+      "CER_95CI": [
+        1.614173460441047,
+        2.634303454440809
+      ],
+      "bootstrap_unit": "dataset group_id",
+      "draws": 5000
+    },
+    "PP-OCRv5_mobile": {
+      "ACC": 96.25,
+      "CER": 0.6222222222222222,
+      "correct": 1155,
+      "samples": 1200,
+      "character_errors": 63,
+      "reference_characters": 10125,
+      "ACC_95CI": [
+        95.01187355478362,
+        97.38925663885848
+      ],
+      "CER_95CI": [
+        0.4089571988396356,
+        0.8549578860740719
+      ],
+      "bootstrap_unit": "dataset group_id",
+      "draws": 5000
+    },
+    "PP-OCRv6_tiny": {
+      "ACC": 79.16666666666667,
+      "CER": 5.254320987654321,
+      "correct": 950,
+      "samples": 1200,
+      "character_errors": 532,
+      "reference_characters": 10125,
+      "ACC_95CI": [
+        75.65370290508488,
+        82.45047635645405
+      ],
+      "CER_95CI": [
+        4.247252289179042,
+        6.320653637417116
+      ],
+      "bootstrap_unit": "dataset group_id",
+      "draws": 5000
+    },
+    "LPRNet_VN": {
+      "ACC": 24.416666666666668,
+      "CER": 20.809876543209878,
+      "correct": 293,
+      "samples": 1200,
+      "character_errors": 2107,
+      "reference_characters": 10125,
+      "ACC_95CI": [
+        20.4279694037192,
+        28.400589171974513
+      ],
+      "CER_95CI": [
+        19.553847751269537,
+        22.123347848351155
+      ],
+      "bootstrap_unit": "dataset group_id",
+      "draws": 5000
+    }
+  },
+  "paired": {
+    "paired_micro_group_bootstrap": {
+      "CCT_S_VN": {
+        "ACC_difference_pp_95CI": [
+          -1.2130961724725293,
+          -0.3222168881091109
+        ],
+        "CER_difference_pp_95CI": [
+          0.04777465114942334,
+          0.18918499095593005
+        ],
+        "direction": "first minus second",
+        "draws": 5000,
+        "unit": "group_id",
+        "multiplicity": "exploratory unadjusted intervals; not a confirmatory significance claim"
+      },
+      "PP-OCRv4_mobile": {
+        "ACC_difference_pp_95CI": [
+          -0.7874222632312843,
+          0.3188140140710194
+        ],
+        "CER_difference_pp_95CI": [
+          -0.032743086634918234,
+          0.13020070460106514
+        ],
+        "direction": "first minus second",
+        "draws": 5000,
+        "unit": "group_id",
+        "multiplicity": "exploratory unadjusted intervals; not a confirmatory significance claim"
+      },
+      "PP-OCRv6_small": {
+        "ACC_difference_pp_95CI": [
+          -0.1079913606911447,
+          1.1985409067222512
+        ],
+        "CER_difference_pp_95CI": [
+          -0.5767527774667527,
+          -0.10636671418606357
+        ],
+        "direction": "first minus second",
+        "draws": 5000,
+        "unit": "group_id",
+        "multiplicity": "exploratory unadjusted intervals; not a confirmatory significance claim"
+      },
+      "PP-OCRv5_mobile": {
+        "ACC_difference_pp_95CI": [
+          -1.0758472296933836,
+          -0.1083379672300978
+        ],
+        "CER_difference_pp_95CI": [
+          0.0,
+          0.16344931222957992
+        ],
+        "direction": "first minus second",
+        "draws": 5000,
+        "unit": "group_id",
+        "multiplicity": "exploratory unadjusted intervals; not a confirmatory significance claim"
+      },
+      "PP-OCRv6_tiny": {
+        "ACC_difference_pp_95CI": [
+          -0.3184713375796178,
+          0.9498680738786279
+        ],
+        "CER_difference_pp_95CI": [
+          -0.4037437976779683,
+          0.019952148100295903
+        ],
+        "direction": "first minus second",
+        "draws": 5000,
+        "unit": "group_id",
+        "multiplicity": "exploratory unadjusted intervals; not a confirmatory significance claim"
+      },
+      "LPRNet_VN": {
+        "ACC_difference_pp_95CI": [
+          9.472982292608116,
+          12.618373097301765
+        ],
+        "CER_difference_pp_95CI": [
+          -3.1865425215440286,
+          -2.2222148305836438
+        ],
+        "direction": "first minus second",
+        "draws": 5000,
+        "unit": "group_id",
+        "multiplicity": "exploratory unadjusted intervals; not a confirmatory significance claim"
+      }
+    },
+    "whole_group_paired_tests": {
+      "CCT_S_VN": {
+        "viet_only_groups": 0,
+        "other_only_groups": 12,
+        "two_sided_p": 0.00048828125,
+        "estimand": "whole-group success, not micro plate accuracy",
+        "holm_adjusted_p": 0.00244140625
+      },
+      "PP-OCRv4_mobile": {
+        "viet_only_groups": 10,
+        "other_only_groups": 12,
+        "two_sided_p": 0.8318119049072266,
+        "estimand": "whole-group success, not micro plate accuracy",
+        "holm_adjusted_p": 0.8318119049072266
+      },
+      "PP-OCRv6_small": {
+        "viet_only_groups": 24,
+        "other_only_groups": 12,
+        "two_sided_p": 0.06524533522315323,
+        "estimand": "whole-group success, not micro plate accuracy",
+        "holm_adjusted_p": 0.1957360056694597
+      },
+      "PP-OCRv5_mobile": {
+        "viet_only_groups": 3,
+        "other_only_groups": 12,
+        "two_sided_p": 0.03515625,
+        "estimand": "whole-group success, not micro plate accuracy",
+        "holm_adjusted_p": 0.140625
+      },
+      "PP-OCRv6_tiny": {
+        "viet_only_groups": 20,
+        "other_only_groups": 12,
+        "two_sided_p": 0.21532714972272515,
+        "estimand": "whole-group success, not micro plate accuracy",
+        "holm_adjusted_p": 0.4306542994454503
+      },
+      "LPRNet_VN": {
+        "viet_only_groups": 180,
+        "other_only_groups": 1,
+        "two_sided_p": 1.1876054131757315e-52,
+        "estimand": "whole-group success, not micro plate accuracy",
+        "holm_adjusted_p": 7.125632479054389e-52
+      }
+    },
+    "interval_scope": "Exploratory percentile intervals; Holm correction applies to the separate whole-group tests, not these micro intervals."
+  },
+  "vietlpr_seeds": [
+    {
+      "seed": 42,
+      "scores": {
+        "ACC": 99.20466595970308,
+        "CER": 0.14640314101284355,
+        "correct": 1871,
+        "samples": 1886,
+        "character_errors": 22,
+        "reference_characters": 15027
+      }
+    },
+    {
+      "seed": 43,
+      "scores": {
+        "ACC": 99.15164369034994,
+        "CER": 0.12643907632927398,
+        "correct": 1870,
+        "samples": 1886,
+        "character_errors": 19,
+        "reference_characters": 15027
+      }
+    },
+    {
+      "seed": 44,
+      "scores": {
+        "ACC": 99.15164369034994,
+        "CER": 0.11978438810141745,
+        "correct": 1870,
+        "samples": 1886,
+        "character_errors": 18,
+        "reference_characters": 15027
+      }
+    },
+    {
+      "seed": 45,
+      "scores": {
+        "ACC": 99.2576882290562,
+        "CER": 0.11312969987356092,
+        "correct": 1872,
+        "samples": 1886,
+        "character_errors": 17,
+        "reference_characters": 15027
+      }
+    },
+    {
+      "seed": 46,
+      "scores": {
+        "ACC": 99.31071049840934,
+        "CER": 0.09982032341784787,
+        "correct": 1873,
+        "samples": 1886,
+        "character_errors": 15,
+        "reference_characters": 15027
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "ocr": {
+    "run": "ocr_vnlp/paper_release/df0eab2b32834a95",
+    "sha256": {
+      "results.json": "feafe794e39a2750f4eeb6c99e4068577b2d945fec0398be4b6bd55441a53313",
+      "selected_registry.json": "889c186fd491ec2744d8b545e8aa114f844ff326446c3127a7361af9d7bce97b",
+      "quantization_test_results.json": "46ae7af4f265c8083203a7f08da2d5fde8ca07b9eb564b6bdc0069cb97acad8d",
+      "quantization_registry.json": "cec3faca71e5d9ea3516237c733f999646258d4ddd2fc57c7a1bea0147ed983f",
+      "paired_statistics.json": "85aa561bd3f0f7bcab3991f89494f017d2bbc4016788db8e74afb496fbfc458a",
+      "test_seed_stability.json": "a7307232e73d71e877c0618339d3cd3e96f4b7caf0002df656bfe78ece8b1973",
+      "supplementary_results.json": "128671072474e54110f6e8486f76c4f5215a8c72f9da967d29f108315275f24a",
+      "execution_manifest.json": "0d5a52f07d71547743eb338ee962284545703cda6036b2d1d8461aeb25d2f16e"
+    }
+  },
+  "yolo": {
+    "run": "yolo_capacity_research_20261210/final_comparison",
+    "sha256": {
+      "results.json": "4eb11df3849079fd484acf9c3a0dfbe9d908960e3ae0893f5ba7d13ba35fd8b1",
+      "selected_models.json": "3573e334f93e18a3bac38a2c20923680b53e21ce1553f52e3d375399daa1b615",
+      "execution_manifest.json": "0a1ae0d0e5102097d24f3a5e1c06e5922a4b33472415100880c7879e1c5b777f",
+      "yolo26n_obb_capacity_checked_bundle.zip": "ea7d1e7ddd797f03ccaed5074fa6ddd56147f55954e17adcf33c2d377a666d51"
+    }
+  }
+}

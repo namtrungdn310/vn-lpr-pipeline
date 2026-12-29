@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{rlrrrrr}
+\toprule
+Rank & Model & ACC (\%) & CER (\%) & Latency $\pm$ SD (ms) & FPS & Speedup \\
+\midrule
+1 & \texttt{CCT\_S\_VN} & 100.0000 & 0.0000 & 21.722 $\pm$ 0.549 & 46.04 & 32.50\,\(\times\) \\
+2 & \texttt{PP-OCRv5\_mobile} & 99.8409 & 0.0333 & 45.639 $\pm$ 0.381 & 21.91 & 15.47\,\(\times\) \\
+3 & \texttt{PP-OCRv4\_mobile} & 99.4698 & 0.0665 & 65.493 $\pm$ 0.415 & 15.27 & 10.78\,\(\times\) \\
+4 & \texttt{VietLPR\_v1} & 99.2577 & 0.1131 & 1.521 $\pm$ 0.234 & 657.29 & 463.99\,\(\times\) \\
+5 & \texttt{PP-OCRv6\_tiny} & 98.9396 & 0.2795 & 10.193 $\pm$ 0.248 & 98.11 & 69.25\,\(\times\) \\
+6 & \texttt{PP-OCRv6\_small} & 98.7275 & 0.4392 & 705.922 $\pm$ 1.129 & 1.42 & 1.00\,\(\times\) \\
+7 & \texttt{LPRNet\_VN} & 88.2291 & 2.8083 & 3.371 $\pm$ 0.211 & 296.68 & 209.44\,\(\times\) \\
+\bottomrule
+\end{tabular}
+\caption{Validation-selected OCR pipelines on the repeated curated VNLP test set (1,886 cropped plates). FP32 ONNX Runtime CPU, Intel Core i5-14600K, four physical P cores, batch one. Latency includes preprocessing, inference and decoding. Image I/O, model initialization and YOLO are excluded. SD is across five pass means. Speedup uses the slowest pipeline as 1. Training/tuning budgets and pretraining differ. This test set has been evaluated previously.}
+\label{tab:seven-ocr-pipelines}
+\end{table*}

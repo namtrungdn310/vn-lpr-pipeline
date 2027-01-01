@@ -10,11 +10,11 @@ import zipfile
 import cv2
 import numpy as np
 
-from plate_detection.data import audit_dataset, check_prepared, load_config, ordered_quad, parse_label, prepare_dataset
+from plate_detection.data import check_prepared, load_config, parse_label, prepare_dataset
 from plate_detection.ingest import extract_zip
 from plate_detection.runtime import crop_plate, decode, letterbox
-from lpr.evaluate import load_manifest, output_dir, score_predictions
-from lpr.pipeline import Pipeline, ocr_names
+from scripts.detection_paper import evaluate, runtime
+from scripts.detection_paper.metrics import text_scores
 from plate_detection.evaluate import operating_scores
 from plate_detection.quality import REVIEW
 from plate_detection.train import compare_outputs
@@ -81,32 +81,26 @@ class DetectionTests(unittest.TestCase):
         recovered = cv2.perspectiveTransform(np.float32([[[0, 0]]]), inverse)
         np.testing.assert_allclose(recovered[0, 0], [30, 20], atol=1e-4)
 
-    def test_pipeline_uses_predicted_plate_not_ground_truth_and_maps_lines(self):
-        q = [[20, 10], [100, 10], [100, 70], [20, 70]]
-        def ocr(crop):
-            h, w = crop.shape[:2]
-            return {"text": "59-A1", "boxes": [[[0, 0], [w-1, 0], [w-1, h-1], [0, h-1]]]}
-        pipeline = Pipeline(lambda image: [{"quad": q, "confidence": .9}], ocr, padding=0)
-        prediction = pipeline(np.zeros((100, 140, 3), np.uint8))
-        self.assertEqual(prediction[0]["text"], "59A1")
-        np.testing.assert_allclose(prediction[0]["line_boxes"][0], q, atol=1e-4)
-        self.assertEqual(Pipeline(lambda image: [], ocr)(np.zeros((20, 20, 3), np.uint8)), [])
+    def test_pipeline_reads_only_predicted_crops(self):
+        image = np.arange(100 * 140 * 3, dtype=np.uint8).reshape(100, 140, 3)
+        quad = [[20, 10], [100, 10], [100, 70], [20, 70]]
+        prediction = {"quad": quad, "confidence": .9}
+        with patch.object(runtime, "detector") as detector, patch("scripts.paper_release.common.pipeline") as pipeline:
+            detector.return_value.side_effect = [[prediction], []]
+            pipeline.return_value.return_value = {"text": "59-A1"}
+            infer = runtime.full_pipeline("fp32", {"name": "VietLPR_v1"})
+            self.assertEqual(infer(image), [{**prediction, "text": "59A1"}])
+            self.assertEqual(infer(image), [])
+            pipeline.return_value.assert_called_once()
+            crop, _ = crop_plate(image, quad, runtime.config()["crop_padding"])
+            np.testing.assert_array_equal(pipeline.return_value.call_args.args[0], crop)
 
-    def test_misses_and_false_positives_are_counted_and_text_cannot_choose_matching(self):
-        q = [[0, 0], [80, 0], [80, 30], [0, 30]]
-        other = [[100, 0], [180, 0], [180, 30], [100, 30]]
-        rows = [{"plates": [{"quad": q, "text": "1234"}]}]
-        missed = score_predictions([[]], rows)
-        self.assertEqual((missed["ACC"], missed["CER"], missed["FN"]), (0, 100, 1))
-        wrong_place = score_predictions([[{"quad": other, "text": "1234"}]], rows)
-        self.assertEqual((wrong_place["ACC"], wrong_place["CER"], wrong_place["FP"]), (0, 200, 1))
-        extra = score_predictions([[{"quad": q, "text": "1234"}, {"quad": other, "text": "AA"}]], rows)
-        self.assertEqual((extra["ACC"], extra["CER"], extra["FP"]), (100, 50, 1))
-
-    def test_one_to_one_matching_does_not_reuse_a_detection(self):
-        q = [[0, 0], [80, 0], [80, 30], [0, 30]]
-        rows = [{"plates": [{"quad": q, "text": "1234"}, {"quad": q, "text": "1234"}]}]
-        scores = score_predictions([[{"quad": q, "text": "1234"}]], rows)
+    def test_unmatched_predictions_add_insertions_without_reusing_matches(self):
+        plate = {"quad": [[0, 0], [80, 0], [80, 30], [0, 30]], "text": "1234"}
+        extra = {"quad": [[100, 0], [180, 0], [180, 30], [100, 30]], "text": "AA"}
+        scores = text_scores([{"plates": [plate], "predictions": [plate, extra]}])
+        self.assertEqual((scores["ACC"], scores["CER"], scores["FP"]), (100, 50, 1))
+        scores = text_scores([{"plates": [plate, plate], "predictions": [plate]}])
         self.assertEqual((scores["ACC"], scores["CER"], scores["FN"]), (50, 50, 1))
 
     def test_zip_traversal_is_rejected_without_extracting(self):
@@ -121,10 +115,17 @@ class DetectionTests(unittest.TestCase):
                     extract_zip(archive, root / "data/raw/source")
             self.assertFalse((root / "outside.txt").exists())
 
-    def test_full_frame_protocol_uses_seven_adapted_ocr_models(self):
-        self.assertEqual(len(ocr_names()), 7)
-        self.assertEqual(len(ocr_names(include_public=False)), 7)
-        self.assertNotIn("VietLPR_v2", ocr_names())
+    def test_full_frame_protocol_covers_seven_fp32_models(self):
+        root = Path(__file__).resolve().parents[2]
+        config = json.loads((root / "configs/ocr/vnlp_training.json").read_text(encoding="utf-8"))
+        registry = {model["name"]: {} for model in config["models"]}
+        with patch.object(evaluate, "folder", return_value=root), patch.object(evaluate, "read", return_value=registry):
+            tasks = evaluate.tasks()
+        models = {task["ocr"] for task in tasks.values() if task["scope"] == "full" and task["kind"] == "fp32"}
+        self.assertEqual(models, set(registry))
+        self.assertEqual(len(models), 7)
+        self.assertIn("VietLPR_v1", models)
+        self.assertNotIn("VietLPR_v2", models)
 
     def test_detector_metrics_count_misses_and_duplicate_boxes(self):
         q = [[10, 10], [90, 10], [90, 40], [10, 40]]

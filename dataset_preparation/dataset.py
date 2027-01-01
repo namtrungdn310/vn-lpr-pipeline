@@ -33,7 +33,7 @@ class Dataset:
     rec: dict[str, str]
 
     @classmethod
-    def read(cls, root: Path, *, strict_text=True):
+    def read(cls, root: Path):
         root = Path(root).resolve(strict=True)
         det, rec = {}, {}
         for split in SPLITS:
@@ -44,8 +44,7 @@ class Dataset:
                     if name in collection:
                         raise ValueError(f"Nhãn ảnh bị lặp: {name}")
                     if branch == "rec":
-                        if strict_text:
-                            validate_text(value)
+                        validate_text(value)
                         collection[name] = value
                     else:
                         objects = json.loads(value)
@@ -54,14 +53,6 @@ class Dataset:
                         for obj in objects:
                             if not isinstance(obj, dict) or set(obj) != {"transcription", "points"}:
                                 raise ValueError(f"Schema DET sai: {name}")
-                            if strict_text:
-                                validate_text(obj["transcription"])
-                            elif not isinstance(obj["transcription"], str):
-                                raise ValueError(f"Nhãn DET phải là chuỗi: {name}")
+                            validate_text(obj["transcription"])
                         collection[name] = objects
         return cls(root, det, rec)
-
-
-def read_samples(workspace: Path) -> list[dict]:
-    path = Path(workspace) / "metadata/samples.jsonl"
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]

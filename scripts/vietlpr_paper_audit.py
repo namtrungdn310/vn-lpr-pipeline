@@ -45,7 +45,7 @@ def main():
     rows = read_split(dataset,'val','det')
     refs = [r['text'] for r in rows]
     pixels = [image(r['path']) for r in rows]
-    predictions=[]; oracle=[]; detail=[]; probs=[]
+    predictions=[]; oracle=[]; detail=[]
     from PIL import Image, ImageDraw
     errors=[]
     for i,(row,im) in enumerate(zip(rows,pixels)):

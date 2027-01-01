@@ -1,4 +1,7 @@
-# Dùng .venv-ocr; giữ nguyên Torch CUDA và thư viện OCR đã chốt.
--r ocr-torch.txt
+# Môi trường riêng cho detector gốc dùng CUDA 12.6.
+--extra-index-url https://download.pytorch.org/whl/cu126
+-r ocr-cpu.txt
+torch==2.7.1+cu126
+tqdm>=4.66,<5
 torchvision==0.22.1+cu126
 ultralytics==8.4.14

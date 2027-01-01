@@ -13,7 +13,6 @@ from onnx import TensorProto, helper
 
 from ocr.adaptation import benchmark as b
 from ocr.adaptation import common, data, preprocessing
-from ocr.adaptation import sources
 
 
 class AdaptationTests(unittest.TestCase):

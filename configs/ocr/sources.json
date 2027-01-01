@@ -10,7 +10,7 @@
   "public_vn": {
     "purpose": "source_registry_and_historical_evidence",
     "models_config": "configs/ocr/public_vn.json",
-    "notes": "Registry nguồn lịch sử; LPRNet dùng trọng số/lớp nguồn để fine-tune. CCT mới dùng Keras CCT-S-v1 global theo adaptation.json; các YOLO OCR ký tự không thuộc bảng mới."
+    "notes": "Nguồn trọng số LPRNet và các model đối chiếu cũ. Cấu hình CCT và LPRNet cho VNLP nằm trong vnlp_training.json."
   },
   "paddle_suite": {
     "models_config": "configs/ocr/paddle_suite.json",
@@ -19,17 +19,17 @@
       "commit": "4c968d30b9d0d4a693d9eaaef0881c20f8d7d0e0",
       "manifest": "third_party/PaddleOCR_suite/source_manifest.json"
     },
-    "notes": "Tiền/hậu xử lý PaddleX được dùng lại. Catalog 7 pretrained là hồ sơ cũ; bốn bản train hiện tại nằm trong adaptation.json với nguồn PaddleOCR đã pin."
+    "notes": "Giữ bộ xử lý PaddleX và danh mục 7 model pretrained để đối chiếu. Bốn bản train trên VNLP nằm trong vnlp_training.json."
   },
   "adaptation": {
     "models_config": "configs/ocr/adaptation.json",
-    "notes": "Historical v2 run: frozen VietLPR and six trained adapters; notebooks02/03."
+    "notes": "Hồ sơ thí nghiệm cũ trên vn-plate-dataset_v2."
   },
   "vnlp": {
     "models_config": "configs/ocr/vnlp_training.json",
     "train_notebook": "notebooks/09_train_vnlp_models.ipynb",
     "benchmark_notebook": "notebooks/10_evaluate_vnlp_models.ipynb",
-    "notes": "Current VNLP run: automatic val-only bounded search, all seven FP32 exports, common CPU benchmark, new VietLPR INT8/INT4 comparison.",
+    "notes": "Chọn bảy OCR FP32 trên validation. Notebook 10 và 11 đọc bảng benchmark CPU và lượng tử hóa VietLPR đã lưu trong paper/.",
     "automation_config": "configs/ocr/vnlp_automation.json",
     "quantization_notebook": "notebooks/11_quantize_vnlp_vietlpr.ipynb"
   }

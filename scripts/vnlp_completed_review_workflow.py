@@ -8,7 +8,6 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
-import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"runs/ocr_vnlp/audits/completed_models_20261130"

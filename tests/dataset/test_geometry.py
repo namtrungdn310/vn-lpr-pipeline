@@ -4,7 +4,6 @@ import unittest
 from PIL import Image, ImageDraw
 
 from dataset_preparation.geometry import intersection_area, rectify_crop, validate_quad
-from dataset_preparation.rec_preprocessing import prepare_rec_crop, resize_pad
 
 
 class GeometryTests(unittest.TestCase):
@@ -31,7 +30,7 @@ class GeometryTests(unittest.TestCase):
         draw.rectangle((12, 12, 20, 70), fill="red")
         draw.rectangle((30, 12, 38, 70), fill="blue")
         points = [[10, 10], [40, 10], [40, 75], [10, 75]]
-        crop = prepare_rec_crop(image, points)
+        crop = rectify_crop(image, points, preserve_text_order=True)
         self.assertEqual(crop.size, (30, 65))
         self.assertGreater(crop.getpixel((6, 30))[0], 200)
         self.assertGreater(crop.getpixel((25, 30))[2], 200)
@@ -48,13 +47,11 @@ class GeometryTests(unittest.TestCase):
         self.assertEqual(intersection_area(first, separate), 0.0)
         self.assertGreater(intersection_area(first, overlapping), 0.1)
 
-    def test_long_rec_keeps_last_character_after_resize(self):
+    def test_long_rec_keeps_last_character_at_right_edge(self):
         image = Image.new("RGB", (400, 40), "white")
         ImageDraw.Draw(image).rectangle((380, 0, 399, 39), fill="blue")
-        result = resize_pad(image, height=48, width=320)
-        self.assertEqual(result.size, (320, 48))
-        self.assertGreater(result.getpixel((310, 15))[2], 200)
-        self.assertLess(result.getpixel((310, 15))[0], 30)
+        result = rectify_crop(image, [[0, 0], [400, 0], [400, 40], [0, 40]])
+        self.assertEqual(result.getpixel((result.width - 1, 20)), (0, 0, 255))
 
 
 if __name__ == "__main__":

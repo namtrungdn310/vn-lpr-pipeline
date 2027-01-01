@@ -1,4 +1,3 @@
-import copy
 import pickle
 from pathlib import Path
 import tempfile
@@ -7,7 +6,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-from ocr.adaptation.paddle_recovery import carry_checkpoint,checkpoint_epoch,inherit_retry
+from ocr.adaptation.paddle_recovery import carry_checkpoint,checkpoint_epoch
 from ocr.adaptation.search import failure_kind
 from ocr.adaptation import paddle as adapter
 from ocr.adaptation.notebook import ProgressOutput

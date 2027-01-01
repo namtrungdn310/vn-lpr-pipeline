@@ -5,21 +5,18 @@ import copy
 import hashlib
 import json
 from pathlib import Path
-import random
 import tempfile
 import unittest
 from unittest.mock import patch
 
-import cv2
 import numpy as np
 import torch
 
-from ocr.config import ROOT, SOURCE_CHARS, load_config
+from ocr.config import ROOT, load_config
 from ocr.runtime import (
     Pipeline,
     crop_line,
     rec_input,
-    source_v2_runtime,
     postprocess_candidates,
 )
 from ocr.train_torch import task_rows

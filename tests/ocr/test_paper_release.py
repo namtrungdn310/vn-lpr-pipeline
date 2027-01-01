@@ -1,4 +1,3 @@
-import math
 import unittest
 from pathlib import Path
 import tempfile

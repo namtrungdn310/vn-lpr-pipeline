@@ -6,7 +6,6 @@ from datetime import datetime,timezone
 from pathlib import Path
 import hashlib
 import inspect
-import json
 import zipfile
 
 import cv2

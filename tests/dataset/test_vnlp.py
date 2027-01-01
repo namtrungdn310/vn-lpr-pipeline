@@ -12,7 +12,41 @@ import zipfile
 
 from PIL import Image, ImageDraw
 
-from dataset_preparation import vnlp
+from dataset_preparation import vnlp, vnlp_preview
+from dataset_preparation.dataset import Dataset, SPLITS
+from dataset_preparation.io import checked_path
+
+
+class LabelTests(unittest.TestCase):
+    def test_rejects_unsafe_image_paths(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for path in ("../a.jpg", "C:/outside.jpg", "/outside.jpg", "images/../a.jpg"):
+                with self.subTest(path=path), self.assertRaises(ValueError):
+                    checked_path(Path(directory), path)
+
+    def test_reader_checks_both_label_types_and_repeated_images(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for split in SPLITS:
+                for branch in ("det", "rec"):
+                    folder = root / split / branch
+                    (folder / "images").mkdir(parents=True)
+                    (folder / f"{branch}_labels.txt").touch()
+                    (folder / "images/a.jpg").touch()
+            det = root / "train/det/det_labels.txt"
+            rec = root / "train/rec/rec_labels.txt"
+            line = "images/a.jpg\t001A\n"
+            det.write_text('images/a.jpg\t[{"transcription":"001A","points":[]}]\n', encoding="utf-8")
+            rec.write_text(line, encoding="utf-8")
+            self.assertEqual(Dataset.read(root).rec["train/rec/images/a.jpg"], "001A")
+            for bad in (line * 2, line.replace("001A", "A-1"), "../det/images/a.jpg\t001A\n"):
+                rec.write_text(bad, encoding="utf-8")
+                with self.subTest(label=bad), self.assertRaises(ValueError):
+                    Dataset.read(root)
+            rec.write_text(line, encoding="utf-8")
+            det.write_text('images/a.jpg\t[{"transcription":123,"points":[]}]\n', encoding="utf-8")
+            with self.assertRaises(ValueError):
+                Dataset.read(root)
 
 
 class GroupTests(unittest.TestCase):
@@ -105,6 +139,24 @@ class PreparationTests(unittest.TestCase):
         self.assertEqual(status["pending"],3)
         self.assertFalse(status["ready_for_training"])
 
+    def test_notebook_preview_uses_current_proposals_and_approved_crops(self):
+        self.approve_fixture()
+        source = vnlp_preview.source_grid(self.planned, self.cfg, count=1)
+        crops = vnlp_preview.proposal_grid(self.planned, self.proposals, self.cfg, count=1)
+        for grid in (source, crops):
+            with Image.open(io.BytesIO(vnlp_preview.jpeg_bytes(grid))) as image:
+                image.verify()
+        proposal = self.proposals["images"][0]
+        decision = vnlp.read_decisions(self.cfg)[proposal["sample_id"]]
+        label, _, objects = vnlp_preview._review_summary(proposal, decision)
+        self.assertEqual(label, "ĐÃ DUYỆT")
+        self.assertEqual(objects, decision["objects"])
+        for signature in ("changed", None):
+            changed = dict(proposal, proposal_signature=signature)
+            label, _, objects = vnlp_preview._review_summary(changed, decision)
+            self.assertEqual(label, "ĐỀ XUẤT")
+            self.assertEqual(objects, proposal["objects"])
+
     def test_only_incomplete_final_checkpoint_record_is_recovered(self):
         ledger=self.root/"partial_rows.jsonl"
         ledger.write_bytes(b'{"sample_id":"complete"}\n{"sample_id":"unfinished')
@@ -174,7 +226,7 @@ class PreparationTests(unittest.TestCase):
 
     def test_refinement_does_not_replace_approved_geometry(self):
         self.approve_fixture()
-        with patch('dataset_preparation.normalization.db_detector',side_effect=AssertionError('must not load DB')):
+        with patch.object(vnlp, "proposal_one", side_effect=AssertionError("Box đã duyệt bị tính lại")):
             refined=vnlp.refine_db([r['sample_id'] for r in self.planned['images']],self.planned,self.cfg)
         self.assertTrue(all(r['status']=='approved_unchanged' for r in refined['refinement']))
 

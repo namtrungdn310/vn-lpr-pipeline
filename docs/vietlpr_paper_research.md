@@ -1,5 +1,7 @@
 # Kiểm chứng VietLPR trên VNLP
 
+Khi ACC trên validation gần nhau, ưu tiên CER thấp hơn. Chưa chốt ngưỡng chênh lệch ACC cụ thể. Nghiên cứu này xếp theo CER tăng dần, sau đó theo ACC giảm dần.
+
 ## Bằng chứng ban đầu — chỉ validation
 
 | Luồng | ACC (%) | CER (%) | Đúng / tổng | Lỗi ký tự |
